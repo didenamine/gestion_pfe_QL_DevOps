@@ -17,3 +17,5 @@ yarn-error.log*
 
 # Report files
 /uploads
+
+.DS_Store
