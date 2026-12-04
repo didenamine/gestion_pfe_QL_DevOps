@@ -1,0 +1,14 @@
+#21 | dashboard | Dashboard
+#17 | last_fixes | fixed
+#16 | last-fixes | fixing variables upcase problems
+#15 | team-d-v2 | Updated swagger.js
+#14 | Weddou-dummy-branch | Update README with Team C deadlines
+#13 | team-d-v2 | adding deadlines to readme file
+#12 | team-d-v2 | last fixed, adding the only access for university supervisors
+#10 | diden | fixed some services
+#9 | my-fix-branch | Added swagger for tasks - from beldi
+#8 | diden_test | added some fixes and completed all the functions 
+#7 | team-d | applying fixes and improvements
+#6 | diden_test | sorry i forgot i m in main (but accept the pr :') )
+#4 | taskRoutes | Task routes
+#1 | diden | Added authentication middleware and update the task services

@@ -1,0 +1,6 @@
+== F-06 v0 : MongoDB arrêté (11:53:32)
+ | HTTP 000 | 15.004128s
+ | HTTP 000 | 15.004400s
+ | HTTP 000 | 15.004909s
+process API toujours actif
+{"success":false,"error":"connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017"} | HTTP 500 | 30.010516s

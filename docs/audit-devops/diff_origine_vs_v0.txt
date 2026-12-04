@@ -1,0 +1,40 @@
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/README.md and ./README.md differ
+Only in .: adamishere.txt
+Only in ./docs: audit-devops
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/package-lock.json and ./package-lock.json differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/package.json and ./package.json differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/server.js and ./server.js differ
+Only in ./src: events
+Only in ./src: factories
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Authentication/models/compSupervisor.model.js and ./src/modules/Authentication/models/compSupervisor.model.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Authentication/routes/auth.routes.js and ./src/modules/Authentication/routes/auth.routes.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Authentication/services/auth.service.js and ./src/modules/Authentication/services/auth.service.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_A/controllers/project.controller.js and ./src/modules/Team_A/controllers/project.controller.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_A/controllers/sprint.controller.js and ./src/modules/Team_A/controllers/sprint.controller.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_A/routes/dashboard.routes.js and ./src/modules/Team_A/routes/dashboard.routes.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_A/services/project.service.js and ./src/modules/Team_A/services/project.service.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_A/services/sprint.service.js and ./src/modules/Team_A/services/sprint.service.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_B/controllers/Report.controller.js and ./src/modules/Team_B/controllers/Report.controller.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_B/models/UserStory.model.js and ./src/modules/Team_B/models/UserStory.model.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_B/services/Report.service.js and ./src/modules/Team_B/services/Report.service.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_B/services/UserStory.service.js and ./src/modules/Team_B/services/UserStory.service.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_C/controllers/task.controller.js and ./src/modules/Team_C/controllers/task.controller.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_C/controllers/taskHistory.controller.js and ./src/modules/Team_C/controllers/taskHistory.controller.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_C/models/task.model.js and ./src/modules/Team_C/models/task.model.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_C/models/taskValidator.model.js and ./src/modules/Team_C/models/taskValidator.model.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_C/routes/task.routes.js and ./src/modules/Team_C/routes/task.routes.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_C/services/task.service.js and ./src/modules/Team_C/services/task.service.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_C/services/taskHistory.service.js and ./src/modules/Team_C/services/taskHistory.service.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_C/validators/task.validator.js and ./src/modules/Team_C/validators/task.validator.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_D/controllers/meeting.controller.js and ./src/modules/Team_D/controllers/meeting.controller.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_D/controllers/validation.controller.js and ./src/modules/Team_D/controllers/validation.controller.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_D/models/meeting.model.js and ./src/modules/Team_D/models/meeting.model.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_D/services/validation.service.js and ./src/modules/Team_D/services/validation.service.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/modules/Team_D/validators/meeting.validator.js and ./src/modules/Team_D/validators/meeting.validator.js differ
+Only in ./src/modules: facades
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/shared/config/index.js and ./src/shared/config/index.js differ
+Files /Users/didenamine/Desktop/old-pfe/gestion_PFE/backend/src/shared/services/email.service.js and ./src/shared/services/email.service.js differ
+Only in ./src: states
+Only in ./src: validators
+Only in .: tests
+Only in .: uploads

@@ -1,0 +1,3 @@
+javascript:S9383 — Promises should not be left unhandled
+javascript:S7773 — Number static methods and properties should be preferred over global equivalents
+javascript:S6544 — Promises should not be misused

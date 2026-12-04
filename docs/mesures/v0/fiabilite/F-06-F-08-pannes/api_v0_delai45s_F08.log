@@ -1,0 +1,125 @@
+[dotenv@17.2.2] injecting env (0) from .env -- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "PASSWORD_RESET_REQUESTED"
+[EventBus] Subscribed to "PASSWORD_RESET_REQUESTED"
+[EventBus] Subscribed to "EMAIL_VERIFICATION_REQUESTED"
+[EventBus] Subscribed to "EMAIL_VERIFICATION_REQUESTED"
+[Bootstrap] Observer pattern initialized
+❌ Nodemailer configuration error: Error: Missing credentials for "PLAIN"
+    at SMTPConnection._formatError (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/nodemailer/lib/smtp-connection/index.js:809:19)
+    at SMTPConnection.login (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/nodemailer/lib/smtp-connection/index.js:454:38)
+    at /Users/didenamine/Desktop/DevOpsQL/v0/node_modules/nodemailer/lib/smtp-transport/index.js:375:32
+    at SMTPConnection.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/nodemailer/lib/smtp-connection/index.js:215:17)
+    at Object.onceWrapper (node:events:633:28)
+    at SMTPConnection.emit (node:events:519:28)
+    at SMTPConnection._actionEHLO (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/nodemailer/lib/smtp-connection/index.js:1376:14)
+    at SMTPConnection._processResponse (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/nodemailer/lib/smtp-connection/index.js:993:20)
+    at SMTPConnection._onData (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/nodemailer/lib/smtp-connection/index.js:774:14)
+    at SMTPConnection._onSocketData (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/nodemailer/lib/smtp-connection/index.js:195:44) {
+  code: 'EAUTH',
+  command: 'API'
+}
+DB connection error: MongooseServerSelectionError: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+Server is running on port 3000
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:02:55 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:03:10 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:03:25 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:03:40 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:03:56 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:04:11 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:04:26 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:04:41 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:04:56 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:05:11 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:05:26 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:05:41 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:05:57 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:06:12 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:06:27 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:06:42 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:06:57 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:07:12 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:07:27 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
+MongooseError: Operation `users.findOne()` buffering timed out after 10000ms
+    at Timeout.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/v0/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js:187:23)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+::1 - - [04/Dec/2026:11:07:43 +0000] "POST /api/auth/login HTTP/1.1" 500 89 "-" "curl/8.7.1"
