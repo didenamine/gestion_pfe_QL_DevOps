@@ -1,0 +1,111 @@
+45b4624|Mohamed Ali Hosni|2026-03-29 09:43:14 +0100|Merge pull request #21 from MA-Hosni/dashboard
+f7c9ec2|Mohamed Ali Hosni|2026-03-29 09:32:29 +0100|add dashboard visualization components with Recharts for project and sprint progress tracking
+8626a0e|Mohamed Ali Hosni|2026-03-28 08:21:35 +0100|implement dashboard module with analytics components and backend API routes
+b12e147|Mohamed Ali Hosni|2026-03-27 23:16:18 +0100|Implement comprehensive project management features including backlog, reports, and meeting calendar.
+b739bb8|Mohamed Ali Hosni|2026-03-27 15:56:29 +0100|fixed some issues
+1b09ba6|Mohamed Ali Hosni|2026-03-27 15:05:53 +0100|Implement full report management functionality including creation, editing, deletion, and listing with a dedicated reports page and supporting API.
+b3eb01a|Mohamed Ali Hosni|2026-03-26 23:50:12 +0100|Implement project board for comprehensive task management with dedicated frontend components, pages, hooks, and backend API.
+1fa0a82|Mohamed Ali Hosni|2026-03-26 21:39:38 +0100|Enhance project and user story management features
+3416aa9|Mohamed Ali Hosni|2026-03-24 15:37:51 +0100|implement user authentication context and routes
+5c2157e|Mohamed Ali Hosni|2026-03-21 10:03:16 +0100|Add calendar header components and functionality
+5de9a7f|Mohamed Ali Hosni|2026-03-21 06:41:57 +0100|Introduce ProjectDetailsPage with editable title/description and tabbed views, along with sprint table column definitions.
+9530dc5|Mohamed Ali Hosni|2026-03-20 19:34:29 +0100|Implement project backlog feature with user story, sprint, and task management components.
+078c0c5|Mohamed Ali Hosni|2026-03-20 13:52:05 +0100|Implement project backlog page with draggable and expandable sprints, including search, add sprint functionality, and nested user stories.
+4832e4a|Mohamed Ali Hosni|2026-03-19 21:34:14 +0100|Initialize frontend project with project details, Kanban board, and reporting capabilities.
+607cb73|Mohamed Ali Hosni|2026-03-19 07:07:02 +0100|feat: implement multi-select component and related UI enhancements
+72994dd|Mohamed Ali Hosni|2026-03-17 18:28:03 +0100|feat: add UI components and pages for improved user experience
+e75e076|mohamed ali|2026-02-01 22:24:07 +0100|Refactor validation and error handling in report and user story services; update package-lock.json and remove unused peer dependencies
+e6a0810|Mohamed Ali Hosni|2026-02-01 22:12:49 +0100|Merge pull request #17 from MA-Hosni/last_fixes
+6c59ad6|Mohamed Ali Hosni|2026-02-01 22:11:22 +0100|Merge pull request #16 from MA-Hosni/last-fixes
+334d953|Mohamed Ali Hosni|2026-02-01 22:10:25 +0100|Merge pull request #15 from MA-Hosni/team-d-v2
+0deab77|mohamed ali|2026-02-01 21:56:04 +0100|Delete obsolete Postman collections: REPORTS, SPRINTS, TASKS, USER STORIES
+5c86c85|Diden|2025-12-11 21:59:57 +0100|fixed
+743b230|malek|2025-12-10 12:51:40 +0100|fixing variables upcase problems
+7f68960|Adam Kacem|2025-12-07 21:33:55 +0100|Updated swagger.js
+f4560fd|Mohamed Ali Hosni|2025-12-07 18:31:23 +0100|Merge pull request #14 from MA-Hosni/Weddou-dummy-branch Update README with Team C deadlines
+ad236ff|Weddou|2025-12-07 18:27:57 +0100|Update README with Team C deadlines
+bfabbf8|Mohamed Ali Hosni|2025-12-07 18:14:27 +0100|Merge pull request #13 from MA-Hosni/team-d-v2 adding deadlines to readme file
+8474508|malek|2025-12-07 17:57:21 +0100|adding deadlines to readme file
+84852a4|Mohamed Ali Hosni|2025-12-07 15:52:22 +0100|Merge pull request #12 from MA-Hosni/team-d-v2 last fixed, adding the only access for university supervisors
+61a67db|malek|2025-12-07 15:42:41 +0100|last fixed, adding the only access for university supervisors
+314069d|Mohamed Ali Hosni|2025-12-07 08:34:56 +0100|Add CRUD operations for User Stories and Reports in Postman collections; update README with deadlines
+4212b33|Mohamed Ali Hosni|2025-12-07 08:33:05 +0100|Added Class diagram
+ca9631e|ghayaammari|2025-12-06 16:05:26 +0100|postman collection & readme
+e0b9004|ghayaammari|2025-12-06 14:47:43 +0100|report & us
+073c6d7|ghayaammari|2025-12-06 08:42:48 +0100|merge main on gerer report
+7d89310|ghayaammari|2025-12-06 08:39:54 +0100|br before merge
+9e28bda|Mohamed Ali Hosni|2025-12-06 08:02:51 +0100|Refactor report management: implement create, get, and delete report functionalities; add validation schema and upload middleware
+fe4281c|ghayaammari|2025-12-06 00:01:22 +0100|create -report
+54c64d9|bahrimongia012-beep|2025-12-05 20:48:30 +0100|ajout validators et mise à jour
+54b7997|Mohamed Ali Hosni|2025-12-05 18:14:04 +0100|Merge branch 'diden'
+e73ab06|Mohamed Ali Hosni|2025-12-05 18:08:02 +0100|Merge branch 'hosni'
+f85ccba|Diden|2025-12-05 18:01:41 +0100|added tasks to the postman folder
+60d2b44|Mohamed Ali Hosni|2025-12-05 17:46:45 +0100|Merge pull request #10 from MA-Hosni/diden
+8141391|Mohamed Ali Hosni|2025-12-05 17:46:18 +0100|Merge branch 'main' into diden
+83ee0ff|Mohamed Ali Hosni|2025-12-05 17:44:51 +0100|Merge pull request #9 from MA-Hosni/my-fix-branch
+cf15293|Mohamed Ali Hosni|2025-12-05 17:44:07 +0100|Merge branch 'main' into my-fix-branch
+23985a7|Mohamed Ali Hosni|2025-12-05 17:40:35 +0100|Update README with project structure, database setup, and API enhancements
+2ec4601|Diden|2025-12-04 21:44:27 +0100|fixed some services
+f4d670a|bahrimongia012-beep|2025-12-04 14:41:19 +0100|version mise à jour report
+2dd9296|Mohamed Ali Hosni|2025-12-03 23:28:48 +0100|feat: Enhance API documentation with Swagger for various routes
+3574a18|Diden|2025-12-03 22:44:28 +0100|Added swagger for tasks - from beldi
+b628f40|Mohamed Ali Hosni|2025-12-03 22:44:18 +0100|Merge branch 'gerer-report'
+1e974de|Mohamed Ali Hosni|2025-12-03 22:43:30 +0100|Merge branch 'gere_us'
+d73fa06|Mohamed Ali Hosni|2025-12-03 22:06:33 +0100|Add Postman collections for PROJECT and SPRINTS APIs with CRUD operations and sample responses
+bfe2c8b|ghayaammari|2025-12-03 20:15:08 +0100|fix
+3f5c0d5|bahrimongia012-beep|2025-12-03 19:06:35 +0100|version 0 report
+203ec4c|mohamed ali|2025-12-03 00:19:58 +0100|Enable Team D router and refactor error handling in auth middleware to use throw instead of next for better error propagation.
+7e98e97|mohamed ali|2025-12-03 00:19:35 +0100|Merge branch 'main' into gere_us
+c8e9a38|Mohamed Ali Hosni|2025-12-02 23:23:09 +0100|Merge branch 'diden_test'
+6a6fadf|ghayaammari|2025-12-02 23:20:49 +0100|joi : json format
+5b4f2c0|Mohamed Ali Hosni|2025-12-02 23:19:23 +0100|Merge branch 'diden'
+cf5119d|Diden Amine|2025-12-02 23:13:03 +0100|Merge branch 'main' into diden_test
+665e310|Mohamed Ali Hosni|2025-12-02 23:12:23 +0100|Merge branch 'team-d'
+1e85062|Mohamed Ali Hosni|2025-12-02 23:05:38 +0100|Merge branch 'main' of https://github.com/MA-Hosni/gestion_PFE
+9899b13|Mohamed Ali Hosni|2025-12-02 23:03:11 +0100|Add getProgress function to retrieve project progress details
+b7c6263|Diden|2025-12-02 22:59:20 +0100|Team_c functions are done : added and fixed: ///////// createTask getAllTasksForCompSupvisor getAllTasksForUnivSupervisor deleteTask getAllTasksForUserStory updateTaskStatus validateTaskStatus makeSprintReport makeFullReport //////
+80749ea|ghayaammari|2025-12-02 22:50:21 +0100|swagger-us
+a3e484e|ghayaammari|2025-12-02 22:25:28 +0100|update , delete
+e470bc2|MalekAbdelkhalek|2025-12-02 21:31:04 +0100|applying fixes and improvements (#7)
+4fc7e37|Diden Amine|2025-12-02 21:29:34 +0100|sorry i forgot i m in main (but accept the pr :') ) (#6)
+6f53122|malek|2025-12-02 18:03:42 +0100|applying fixes and improvements
+4ae3087|Diden|2025-12-02 00:52:02 +0100|added taskvalidator model , service , controller ..
+1387bb4|Diden|2025-12-02 00:03:25 +0100|added a new function getalltaskbyuniversupervisor , fixed some routes and returned the package.json to it old verson
+ce1e4c1|Diden|2025-12-01 23:28:38 +0100|sorry i forgot i m in main (but accept the pr :') )
+d9771cd|Mohamed Ali Hosni|2025-11-30 18:20:00 +0100|Refactor project structure and enhance functionality
+18ce31f|Mohamed Ali Hosni|2025-11-28 00:10:21 +0100|Merge branch 'team-d'
+e00c523|Mohamed Ali Hosni|2025-11-27 23:59:49 +0100|test
+c0804d6|mohamed ali|2025-11-27 23:40:27 +0100|Refactor authentication middleware, and enhance project routes - Removed obsolete authentication middleware files from Team_A, Team_C, and Team_D. - Refactored authentication middleware imports in various route files to use a shared middleware. - Adjusted project routes to streamline authorization checks and improve code organization.
+2cc7548|Diden|2025-11-27 21:29:12 +0100|fixed taskHistory.routes refactored to ES module syntax instead of require (again for some reasons -.-"
+4f50199|mohamed ali|2025-11-27 21:11:37 +0100|Merge branch 'diden'
+334afe7|mohamed ali|2025-11-27 21:10:43 +0100|Merge branch 'taskRoutes'
+0cfc44b|mohamed ali|2025-11-27 21:09:24 +0100|Merge branch 'gere_us'
+7e887db|Diden Amine|2025-11-27 20:56:42 +0100|Task routes (#4)
+a2ecdca|Mohamed Ali Hosni|2025-11-27 20:56:14 +0100|Merge branch 'main' into taskRoutes
+016a414|Diden Amine|2025-11-27 20:51:16 +0100|Added authentication middleware and update the task services (#1)
+7f996b2|ghayaammari|2025-11-27 20:19:38 +0100|report-m
+62966be|ghayaammari|2025-11-26 19:35:49 +0100|update ...
+49ef9b9|Diden|2025-11-26 18:57:10 +0100|fixed an error withen the auth middleware
+916b3ec|Diden|2025-11-26 18:47:59 +0100|taskRoutes file -changed the authorizeStudent, authorizeSupervisor path -commented the routes 🤷‍
+b98cd00|Diden|2025-11-26 18:38:32 +0100|task.controller.js file fixed
+337ad94|Diden|2025-11-26 18:29:04 +0100|Diden : -Fixed the tasks service file (import error from team B) -added the verifyUserStoryExists function
+ebc2e98|Diden|2025-11-26 17:19:12 +0100|Added authentication middleware and update the task services -added middlewares folder nd the auth file -added a task validator -fixed an import error within taskHistory.model
+7868a66|ghayaammari|2025-11-25 23:50:31 +0100|get all us related to project
+a14ec54|ghayaammari|2025-11-25 22:40:53 +0100|solving OverwriteModelError of  Mongoose
+b43a8c2|ghayaammari|2025-11-25 21:36:06 +0100|addUS
+ab51254|Mohamed Ali Hosni|2025-11-25 08:16:09 +0100|fix: Uncomment sprint routes in Team_A module
+e9829a7|Mohamed Ali Hosni|2025-11-25 08:15:02 +0100|Merge branch 'gere_us'
+de4a1f1|Mohamed Ali Hosni|2025-11-25 08:01:29 +0100|Merge branch 'hosni' implemented sprint routes,controllers and services for Team A module
+862cb91|Mohamed Ali Hosni|2025-11-25 07:58:39 +0100|feat: Implement project and sprint management with update and delete functionalities
+60024f8|ghayaammari|2025-11-24 16:46:33 +0100|gere-u v-0
+8f739ff|ghayaammari|2025-11-24 13:37:12 +0100|j'ai commentée les endpoints qui ne sont pas encore devloppée Team_A & j'ai changer l'utilisation de auth_middelware dans Team_C : task.routes
+7dfd9d2|Mohamed Ali Hosni|2025-11-24 11:30:05 +0100|refactor(models): rename fields to camelCase style in meeting and validation schemas
+ce55cab|Mohamed Ali Hosni|2025-11-24 11:24:04 +0100|Merge branch 'team-d' we must merge works from team-d into main branch
+c5fe828|Mohamed Ali Hosni|2025-11-24 11:22:07 +0100|Merge branch 'diden'
+53db044|Mohamed Ali Hosni|2025-11-24 11:18:22 +0100|chore(server): enable all team API routes
+c3f4f31|Mohamed Ali Hosni|2025-11-24 11:18:02 +0100|Merge branch 'hosni'
+b3ee93a|malek|2025-11-21 20:42:09 +0100|Add Team D module structure
+f1edad9|Mohamed Ali Hosni|2025-11-05 12:00:36 +0100|feat: integrate Swagger for API documentation
+e2b5537|mohamed ali|2025-11-05 00:50:58 +0100|feat: Add task management module with CRUD operations and task history tracking
+21f9a1f|mohamed ali|2025-11-04 23:21:27 +0100|feat: Add project management functionality with CRUD operations and authorization middleware
+a4be972|mohamed ali|2025-11-04 23:12:16 +0100|feat: Implement project and sprint management modules with validation and email services
