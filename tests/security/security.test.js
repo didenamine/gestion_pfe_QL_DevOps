@@ -59,9 +59,9 @@ const MOUNTS = [
 const ALLOWED = { authorizeStudent: ["Student"], authorizeSupervisor: ["CompSupervisor", "UniSupervisor"], authorizeUniversitySupervisor: ["UniSupervisor"] };
 const routes = [];
 for (const [file, prefix] of MOUNTS) {
-  const s = fs.readFileSync(path.join(ROOT, "src/modules", file), "utf8").replace(/\/\*[\s\S]*?\*\//g, (c) => (c.includes("router.") && !c.startsWith("/**") ? "" : c)).replace(/^\s*\/\/.*$/gm, "");
+  const s = fs.readFileSync(path.join(ROOT, "src/modules", file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
   const useAll = /router\.use\(\s*authenticateToken/.test(s);
-  for (const m of s.matchAll(/router\.(get|post|put|patch|delete)\(\s*["']([^"']+)["']([^;]*?)\);/gs)) {
+  for (const m of s.matchAll(/router\.(get|post|put|patch|delete)\(\s*["']([^"']+)["']([\s\S]*?)(?=\brouter\.|\bexport\b|$)/g)) {
     const authz = [...m[3].matchAll(/authorize\w+/g)].map((x) => x[0]);
     routes.push({ file, method: m[1], url: (prefix + (m[2] === "/" ? "" : m[2])).replace(/:\w+/g, OID),
       authn: useAll || m[3].includes("authenticateToken"), authz });
