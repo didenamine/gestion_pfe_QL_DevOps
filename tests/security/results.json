@@ -60,8 +60,6 @@
   "S06": {
     "seuil_objectif": 10,
     "tentatives_avant_blocage": 10,
-    "premier_429_a_la_tentative": 11,
-    "limite_configuree": 500,
-    "fenetre_minutes": 15
+    "premier_429_a_la_tentative": 11
   }
 }

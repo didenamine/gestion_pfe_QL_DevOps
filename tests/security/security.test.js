@@ -129,7 +129,7 @@ test("S-06 : nombre de tentatives de connexion échouées avant blocage (429)", 
     const res = await request(app).post("/api/auth/login").set("X-Forwarded-For", "10.0.0.6").send({ email: "x@test.tn", password: "wrongPass1" });
     if (res.status === 429) { blocked = i; break; }
   }
-  report.S06 = { seuil_objectif: 10, tentatives_avant_blocage: blocked === null ? "aucun blocage en 600 tentatives" : blocked - 1, premier_429_a_la_tentative: blocked, limite_configuree: 500, fenetre_minutes: 15 };
+  report.S06 = { seuil_objectif: 10, tentatives_avant_blocage: blocked === null ? "aucun blocage en 600 tentatives" : blocked - 1, premier_429_a_la_tentative: blocked };
   expect(blocked !== null && blocked - 1 <= 10).toBe(true);
 }, 120000);
 
