@@ -16,4 +16,6 @@ yarn-error.log*
 .env*
 
 # Report files
-/uploads.DS_Store
+/uploads
+
+.DS_Store
