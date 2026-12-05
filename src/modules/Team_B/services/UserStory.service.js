@@ -8,6 +8,13 @@ import Task from "../../Team_C/models/task.model.js"
 
 import { TaskFactory } from "../../../factories/TaskFactory.js";
 
+import {
+  computeIsSprintChanging,
+  assertSprintBelongsToProject,
+  assertValidDateRange,
+  buildUpdateFields
+} from "./userStory.rules.js";
+
 // 📌 CREATE USER STORY
 
 export const createUserStory = async (data, studentId) => {
@@ -290,9 +297,6 @@ export const updateUserStory = async (userStoryId, updateData, studentId) => {
   try {
     const {
       storyName,
-      description,
-      priority,
-      storyPointEstimate,
       startDate,
       dueDate,
       sprintId
@@ -343,17 +347,17 @@ export const updateUserStory = async (userStoryId, updateData, studentId) => {
       throw error;
     }
 
-    if (String(currentSprint.projectId) !== String(student.project)) {
-      const error = new Error("User story does not belong to your project");
-      error.statusCode = 403;
-      throw error;
-    }
+    assertSprintBelongsToProject(
+      currentSprint,
+      student.project,
+      "User story does not belong to your project"
+    );
 
     /** ----------------------------------------------------
      * 4. If sprintId is being changed, validate new sprint
      * ---------------------------------------------------- */
     let newSprint = null;
-    const isSprintChanging = sprintId && String(sprintId) !== String(userStory.sprintId);
+    const isSprintChanging = computeIsSprintChanging(sprintId, userStory.sprintId);
 
     if (isSprintChanging) {
       newSprint = await Sprint.findOne({
@@ -368,11 +372,11 @@ export const updateUserStory = async (userStoryId, updateData, studentId) => {
       }
 
       // Validate new sprint belongs to the same project
-      if (String(newSprint.projectId) !== String(student.project)) {
-        const error = new Error("New sprint does not belong to your project");
-        error.statusCode = 403;
-        throw error;
-      }
+      assertSprintBelongsToProject(
+        newSprint,
+        student.project,
+        "New sprint does not belong to your project"
+      );
     }
 
     /** ----------------------------------------------------
@@ -408,24 +412,12 @@ export const updateUserStory = async (userStoryId, updateData, studentId) => {
     const finalStartDate = startDate ? new Date(startDate) : userStory.startDate;
     const finalDueDate = dueDate ? new Date(dueDate) : userStory.dueDate;
 
-    if (finalDueDate <= finalStartDate) {
-      const error = new Error("Due date must be after start date");
-      error.statusCode = 400;
-      throw error;
-    }
+    assertValidDateRange(finalStartDate, finalDueDate);
 
     /** ----------------------------------------------------
      * 7. Update user story
      * ---------------------------------------------------- */
-    const updateFields = {};
-
-    if (storyName !== undefined) updateFields.storyName = storyName;
-    if (description !== undefined) updateFields.description = description;
-    if (priority !== undefined) updateFields.priority = priority;
-    if (storyPointEstimate !== undefined) updateFields.storyPointEstimate = storyPointEstimate;
-    if (startDate !== undefined) updateFields.startDate = finalStartDate;
-    if (dueDate !== undefined) updateFields.dueDate = finalDueDate;
-    if (sprintId !== undefined) updateFields.sprintId = sprintId;
+    const updateFields = buildUpdateFields(updateData, userStory);
 
     const updatedUserStory = await UserStory.findByIdAndUpdate(
       userStoryId,
