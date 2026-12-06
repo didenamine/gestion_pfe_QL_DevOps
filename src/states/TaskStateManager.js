@@ -12,7 +12,7 @@ const STATES = {
 };
 
 function buildState(status) {
-  const state = STATES[status];
+  const state = Object.hasOwn(STATES, status) ? STATES[status] : undefined;
   if (!state) {
     const error = new Error(`Unknown task status "${status}".`);
     error.status = 400;
