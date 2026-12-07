@@ -62,7 +62,7 @@ for (const [file, prefix] of MOUNTS) {
   const s = fs.readFileSync(path.join(ROOT, "src/modules", file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
   const useAll = /router\.use\(\s*authenticateToken/.test(s);
   for (const m of s.matchAll(/router\.(get|post|put|patch|delete)\(\s*["']([^"']+)["']([\s\S]*?)(?=\brouter\.|\bexport\b|$)/g)) {
-    const authz = [...m[3].matchAll(/authorize\w+/g)].map((x) => x[0]);
+    const authz = [...m[3].matchAll(/authorize(?:Student|Supervisor|UniversitySupervisor)\b/g)].map((x) => x[0]);
     routes.push({ file, method: m[1], url: (prefix + (m[2] === "/" ? "" : m[2])).replace(/:\w+/g, OID),
       authn: useAll || m[3].includes("authenticateToken"), authz });
   }

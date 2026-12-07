@@ -1,5 +1,6 @@
 import express from "express";
 import { authenticateToken, authorizeStudent, authorizeSupervisor } from "../../../shared/middlewares/auth.middleware.js";
+import { authorizeTaskAccess } from "../../../shared/middlewares/taskAccess.middleware.js";
 import * as taskController from "../controllers/task.controller.js";
 import taskhistory from "./taskHistory.routes.js";
 import { validate } from "../../../shared/middlewares/validate.js";
@@ -76,7 +77,7 @@ router.post("/", authenticateToken, authorizeStudent, validate(TaskSchema), task
  *       404:
  *         description: Task not found
  */
-router.get("/:id", authenticateToken, taskController.getTaskById);
+router.get("/:id", authenticateToken, authorizeTaskAccess, taskController.getTaskById);
 
 /**
  * @swagger
@@ -128,7 +129,7 @@ router.get("/:id", authenticateToken, taskController.getTaskById);
  *       404:
  *         description: Task not found
  */
-router.delete("/:id", authenticateToken, authorizeStudent, taskController.deleteTask);
+router.delete("/:id", authenticateToken, authorizeStudent, authorizeTaskAccess, taskController.deleteTask);
 
 
 // Get all tasks for a specific company supervisor
