@@ -55,6 +55,13 @@ export const createMeeting = async (data, studentId) => {
     return { success: false, code: 400, message: "Unable to determine project" };
   }
 
+  // Vérifier l'étudiant AVANT de créer la réunion : sinon une réunion
+  // orpheline reste en base quand l'étudiant est introuvable.
+  const student = await Student.findById(studentId);
+  if (!student) {
+    return { success: false, code: 404, message: "Student not found" };
+  }
+
   // CREATE MEETING
   const newMeeting = await Meeting.create({
     scheduledDate,
@@ -64,11 +71,6 @@ export const createMeeting = async (data, studentId) => {
     projectId,
     createdBy: studentId
   });
-
-  const student = await Student.findById(studentId);
-  if (!student) {
-    return { success: false, code: 404, message: "Student not found" };
-  }
 
   student.meetings.push(newMeeting._id);
   await student.save();
