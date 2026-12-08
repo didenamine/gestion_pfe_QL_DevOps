@@ -1,0 +1,2 @@
+{"success":false,"error":"Service temporairement indisponible, veuillez réessayer."} | HTTP 503 | 0.002766s
+{"status":"degraded","db":"down","uptime":93} | HTTP 503

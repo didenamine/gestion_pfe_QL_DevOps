@@ -2,6 +2,7 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import logger from "morgan";
 import errorMiddleware from "./src/shared/middlewares/error.middleware.js";
+import { requireDb, dbErrorMiddleware, healthHandler } from "./src/shared/middlewares/dbAvailability.middleware.js";
 import { PORT } from "./src/shared/config/index.js";
 import { connectDB } from "./src/shared/db/db_config.js";
 import authRouter from "./src/modules/Authentication/index.js";
@@ -43,7 +44,7 @@ app.use(cookieParser());
 app.use(logger("combined"));
 app.use(cors());
 
-await connectDB();
+app.get("/health", healthHandler);
 
 app.use(
   "/docs",
@@ -54,14 +55,20 @@ app.use(
   }),
 );
 
+app.use("/api", requireDb);
 app.use("/api", authRouter);
 app.use("/api", teamARouter);
 app.use("/api", teamBRouter);
 app.use("/api", teamCRouter);
 app.use("/api", teamDRouter);
 
+app.use(dbErrorMiddleware);
 app.use(errorMiddleware);
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
+
+// Connexion en arrière-plan, avec nouvelles tentatives : l'API répond (503)
+// pendant que la base démarre, puis fonctionne dès que la connexion est établie.
+connectDB();

@@ -1,0 +1,3 @@
+F-07 apres essai 1 : 5.5 s
+F-07 apres essai 2 : 5.5 s
+F-07 apres essai 3 : 5.5 s
