@@ -52,7 +52,7 @@ export const createSprint = async (sprintData, studentId) => {
     await session.abortTransaction();
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };
 
@@ -129,7 +129,7 @@ export const updateSprint = async (sprintId, updateData, studentId) => {
     await session.abortTransaction();
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };
 
@@ -187,7 +187,7 @@ export const deleteSprint = async (sprintId, studentId) => {
     await session.abortTransaction();
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };
 
@@ -265,6 +265,6 @@ export const reorderSprints = async (sprintsOrder, studentId) => {
     if (!error.status) error.status = StatusCodes.BAD_REQUEST;
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };

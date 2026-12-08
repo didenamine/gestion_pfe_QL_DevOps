@@ -136,7 +136,7 @@ export const createReport = async (studentId, data, file) => {
     
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };
 
@@ -225,7 +225,7 @@ export const updateReport = async (studentId, reportId, data) => {
     await session.abortTransaction();
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };
 
@@ -575,6 +575,6 @@ export const deleteReport = async (studentId, reportId) => {
     await session.abortTransaction();
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };
