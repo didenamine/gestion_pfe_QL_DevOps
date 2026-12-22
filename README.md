@@ -298,6 +298,26 @@ Lancer ESLint :
 npm run lint
 ```
 
+## Staging Local Et Deploiement
+
+Le staging tourne sur le poste local avec Docker Compose (API sur le port 3001,
+MongoDB 7.0 en replica set, non expose). Ce n'est pas un serveur distant.
+
+```bash
+scripts/deploy.sh
+```
+
+Le script cree `.env.staging` au premier lancement (secret aleatoire, fichier
+ignore par Git), construit une image etiquetee avec le commit, la demarre et
+lance `scripts/smoke_test.sh`. En cas d'echec, il remet l'image precedente.
+Chaque deploiement est ajoute a `deploiements/staging.csv`.
+
+Arreter le staging en gardant ses donnees :
+
+```bash
+ENV_FILE=.env.example docker compose down
+```
+
 ## Documentation
 
 - Swagger UI : `http://localhost:3000/docs` si `PORT=3000`
