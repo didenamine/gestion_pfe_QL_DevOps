@@ -1,0 +1,44 @@
+src/modules/Team_C/services/task.service.js:22:export const createTask = async (data) => {
+src/modules/Team_C/services/task.service.js:39:  const newTask = await Task.create(data);
+src/modules/Team_C/services/task.service.js:42:  await UserStory.findByIdAndUpdate(userStoryId, {
+src/modules/Team_C/services/task.service.js:48:export const getAllTasks = async () => {
+src/modules/Team_C/services/task.service.js:54:export const getAllTasksForCompSupvisor = async (compSupervisorId) => {
+src/modules/Team_C/services/task.service.js:71:export const getAllTasksForUnivSupervisor = async (univSupervisorId) => {
+src/modules/Team_C/services/task.service.js:94:export const getTaskById = async (id) => {
+src/modules/Team_C/services/task.service.js:106:  const task = await Task.findByIdAndUpdate(id, data, { new: true });
+src/modules/Team_C/services/task.service.js:115:export const deleteTask = async (id) => {
+src/modules/Team_C/services/task.service.js:116:  const task = await Task.findByIdAndDelete(id);
+src/modules/Team_C/services/task.service.js:123:  await TaskValidator.deleteMany({ taskId: id });
+src/modules/Team_C/services/task.service.js:126:  await UserStory.findByIdAndUpdate(task.userStoryId, {
+src/modules/Team_C/services/task.service.js:135:export const getAllTasksForUserStory = async (userStoryId) => {
+src/modules/Team_C/services/task.service.js:146:export const updateTaskStatus = async (id, data) => {
+src/modules/Team_C/services/task.service.js:157:  const taskValidator = await TaskValidator.create({
+src/modules/Team_C/services/task.service.js:169:export const validateTaskStatus = async (id, data, validatorRole) => {
+src/modules/Team_C/services/task.service.js:195:    await task.save();
+src/modules/Team_C/services/task.service.js:197:    await TaskHistory.create({
+src/modules/Team_C/services/task.service.js:205:    await TaskValidator.findByIdAndDelete(id);
+src/modules/Team_C/services/task.service.js:209:    await taskValidator.save();
+src/modules/Team_C/services/task.service.js:216:export const makeFullReport = async (projectId) => {
+src/modules/Team_C/services/task.service.js:265:export const makeSprintReport = async (sprintId) => {
+src/modules/Team_D/services/meeting.service.js:14:export const createMeeting = async (data, studentId) => {
+src/modules/Team_D/services/meeting.service.js:66:  const newMeeting = await Meeting.create({
+src/modules/Team_D/services/meeting.service.js:76:  await student.save();
+src/modules/Team_D/services/meeting.service.js:89:export const updateMeeting = async (meetingId, studentId, data) => {
+src/modules/Team_D/services/meeting.service.js:125:  await meeting.save();
+src/modules/Team_D/services/meeting.service.js:138:export const deleteMeeting = async (meetingId, studentId) => {
+src/modules/Team_D/services/meeting.service.js:158:  await meeting.save();
+src/modules/Team_D/services/meeting.service.js:167:export const completeMeeting = async (meetingId, studentId, data) => {
+src/modules/Team_D/services/meeting.service.js:185:  await meeting.save();
+src/modules/Team_D/services/meeting.service.js:198:export const validateMeeting = async (meetingId, validatorId, status) => {
+src/modules/Team_D/services/meeting.service.js:215:  await meeting.save();
+src/modules/Team_D/services/meeting.service.js:228:export const listMeetingsByStudent = async (studentId) => {
+src/modules/Team_D/services/meeting.service.js:246:export const listMeetingsByProject = async (projectId) => {
+src/modules/Team_D/services/meeting.service.js:264:export const listMeetingsByReference = async (referenceType, referenceId) => {
+src/modules/Team_D/services/meeting.service.js:300:export const changeReference = async (meetingId, studentId, data) => {
+src/modules/Team_D/services/meeting.service.js:333:  await meeting.save();
+src/modules/Team_D/services/meeting.service.js:346:export const listPendingValidation = async (projectId) => {
+src/modules/Team_D/services/validation.service.js:7:export const createValidation = async (data, validatorId, validatorRole) => {
+src/modules/Team_D/services/validation.service.js:51:  const validation = await Validation.create({
+src/modules/Team_D/services/validation.service.js:68:export const getValidationsByTask = async (taskId) => {
+src/modules/Team_D/services/validation.service.js:96:export const deleteValidation = async (id, requestingValidatorId) => {
+src/modules/Team_D/services/validation.service.js:125:  await validation.save();
