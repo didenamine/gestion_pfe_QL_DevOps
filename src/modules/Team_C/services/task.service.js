@@ -8,9 +8,10 @@ import TaskHistory from "../models/taskHistory.model.js"
 import Sprint from "../../Team_A/models/sprint.model.js"
 import ValidatorFactory from "../../../validators/ValidatorFactory.js"
 import TaskStateManager from "../../../states/TaskStateManager.js"
+import { runInTransaction } from "../../../shared/db/transaction.js"
 
-async function verifyUserStoryExists(userStoryId) {
-  const userStory = await UserStory.findById(userStoryId);
+async function verifyUserStoryExists(userStoryId, session) {
+  const userStory = await UserStory.findById(userStoryId).session(session);
   if (!userStory) {
     const error = new Error("User story not found.");
     error.status = 404;
@@ -27,22 +28,24 @@ export const createTask = async (data) => {
     throw error;
   }
 
-  await verifyUserStoryExists(userStoryId);
+  return runInTransaction(async (session) => {
+    await verifyUserStoryExists(userStoryId, session);
 
-  const existing = await Task.findOne({ title, userStoryId });
-  if (existing) {
-    const error = new Error("Task with this title already exists for this user story.");
-    error.status = 409;
-    throw error;
-  }
+    const existing = await Task.findOne({ title, userStoryId }).session(session);
+    if (existing) {
+      const error = new Error("Task with this title already exists for this user story.");
+      error.status = 409;
+      throw error;
+    }
 
-  const newTask = await Task.create(data);
+    const [newTask] = await Task.create([data], { session });
 
-  // Add the created task to the UserStory's tasks array
-  await UserStory.findByIdAndUpdate(userStoryId, {
-    $push: { tasks: newTask._id }
+    // Add the created task to the UserStory's tasks array
+    await UserStory.findByIdAndUpdate(userStoryId, {
+      $push: { tasks: newTask._id }
+    }, { session });
+    return newTask;
   });
-  return newTask;
 };
 
 export const getAllTasks = async () => {
@@ -112,23 +115,23 @@ export const getTaskById = async (id) => {
   return { message: "Task updated successfully", task };
 };
 */
-export const deleteTask = async (id) => {
-  const task = await Task.findByIdAndDelete(id);
+export const deleteTask = async (id) => runInTransaction(async (session) => {
+  const task = await Task.findByIdAndDelete(id, { session });
   if (!task) {
     const error = new Error("Task not found.");
     error.status = 404;
     throw error;
   }
   // Delete all associated TaskValidator entries
-  await TaskValidator.deleteMany({ taskId: id });
+  await TaskValidator.deleteMany({ taskId: id }, { session });
 
   // Remove the task from its associated UserStory's tasks array
   await UserStory.findByIdAndUpdate(task.userStoryId, {
     $pull: { tasks: id }
-  });
+  }, { session });
 
   return { message: "Task deleted successfully", task };
-};
+});
 
 
 // make a function that retreive all the tasks for a specific user story by it ID 
@@ -165,20 +168,44 @@ export const updateTaskStatus = async (id, data) => {
   return { message: "Task status validation request created successfully", taskValidator };
 };
 
-//function that allows the supervisor to validate the status of the task
-export const validateTaskStatus = async (id, data, validatorRole) => {
-  const taskValidator = await TaskValidator.findById(id);
+async function loadValidationRequest(id, session = null) {
+  const taskValidator = await TaskValidator.findById(id).session(session);
   if (!taskValidator) {
     const error = new Error("Task validator not found.");
     error.status = 404;
     throw error;
   }
-  const task = await Task.findById(taskValidator.taskId);
+  const task = await Task.findById(taskValidator.taskId).session(session);
   if (!task) {
     const error = new Error("Task not found.");
     error.status = 404;
     throw error;
   }
+  return { taskValidator, task };
+}
+
+// Applies an approved status change: task, history and validation request together.
+const applyApprovedStatus = (id) => runInTransaction(async (session) => {
+  const { taskValidator, task } = await loadValidationRequest(id, session);
+  const oldStatus = task.status;
+  TaskStateManager.transition(task, taskValidator.taskStatus);
+  await task.save({ session });
+
+  await TaskHistory.create([{
+    taskId: task._id,
+    modifiedBy: taskValidator.validatorId,
+    oldValue: { status: oldStatus },
+    newValue: { status: taskValidator.taskStatus },
+    fieldChanged: "status"
+  }], { session });
+
+  await TaskValidator.findByIdAndDelete(id, { session });
+  return task;
+});
+
+//function that allows the supervisor to validate the status of the task
+export const validateTaskStatus = async (id, data, validatorRole) => {
+  const { taskValidator, task } = await loadValidationRequest(id);
 
   // Check authorization
   const validator = ValidatorFactory.get(validatorRole, data.validatorId);
@@ -190,20 +217,8 @@ export const validateTaskStatus = async (id, data, validatorRole) => {
   }
 
   if (data.validatorStatus === "valid") {
-    const oldStatus = task.status;
-    TaskStateManager.transition(task, taskValidator.taskStatus);
-    await task.save();
-
-    await TaskHistory.create({
-      taskId: task._id,
-      modifiedBy: taskValidator.validatorId,
-      oldValue: { status: oldStatus },
-      newValue: { status: taskValidator.taskStatus },
-      fieldChanged: "status"
-    });
-
-    await TaskValidator.findByIdAndDelete(id);
-    return { message: "Task status updated and validated successfully", task };
+    const updatedTask = await applyApprovedStatus(id);
+    return { message: "Task status updated and validated successfully", task: updatedTask };
   } else {
     taskValidator.validatorStatus = data.validatorStatus;
     await taskValidator.save();
