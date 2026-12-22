@@ -1,0 +1,5 @@
+date_utc,commit,duree_s,resultat,detail
+2026-12-22T14:14:38Z,5b6cc95,14,succes,test de fumee reussi
+2026-12-22T14:15:10Z,430b762,14,succes,test de fumee reussi
+2026-12-22T14:15:25Z,e719cc3,19,echec,retour a 430b762 reussi
+2026-12-22T14:21:45Z,83534eb,17,succes,test de fumee reussi

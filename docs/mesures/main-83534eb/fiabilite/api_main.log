@@ -1,0 +1,266 @@
+[dotenv@17.2.2] injecting env (0) from .env -- tip: 📡 observe env with Radar: https://dotenvx.com/radar
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "PASSWORD_RESET_REQUESTED"
+[EventBus] Subscribed to "PASSWORD_RESET_REQUESTED"
+[EventBus] Subscribed to "EMAIL_VERIFICATION_REQUESTED"
+[EventBus] Subscribed to "EMAIL_VERIFICATION_REQUESTED"
+[Bootstrap] Observer pattern initialized
+Server is running on port 3000
+Connected to DB: localhost (tentative 1)
+❌ Nodemailer configuration error: Error: Missing credentials for "PLAIN"
+    at SMTPConnection._formatError (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:809:19)
+    at SMTPConnection.login (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:454:38)
+    at /Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-transport/index.js:375:32
+    at SMTPConnection.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:215:17)
+    at Object.onceWrapper (node:events:633:28)
+    at SMTPConnection.emit (node:events:519:28)
+    at SMTPConnection._actionEHLO (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:1376:14)
+    at SMTPConnection._processResponse (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:993:20)
+    at SMTPConnection._onData (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:774:14)
+    at SMTPConnection._onSocketData (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:195:44) {
+  code: 'EAUTH',
+  command: 'API'
+}
+::1 - - [22/Dec/2026:14:19:48 +0000] "GET /health HTTP/1.1" 200 36 "-" "curl/8.7.1"
+[EventBus] Publishing "USER_REGISTERED"
+[LOG][INFO][2026-12-22T14:19:48.979Z] NEW USER REGISTERED — email: f05.uni.9188882@example.com
+[SMS][SMS] Sending SMS to f05.uni.9188882@example.com — Welcome! Please verify your account.
+❌ Error sending verification email: Error: Missing credentials for "PLAIN"
+    at SMTPConnection._formatError (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:809:19)
+    at SMTPConnection.login (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:454:38)
+    at /Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-transport/index.js:272:32
+    at SMTPConnection.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:215:17)
+    at Object.onceWrapper (node:events:633:28)
+    at SMTPConnection.emit (node:events:519:28)
+    at SMTPConnection._actionEHLO (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:1376:14)
+    at SMTPConnection._processResponse (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:993:20)
+    at SMTPConnection._onData (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:774:14)
+    at SMTPConnection._onSocketData (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:195:44) {
+  code: 'EAUTH',
+  command: 'API'
+}
+[EventBus] Error in observer for "USER_REGISTERED": Error: Failed to send verification email: Missing credentials for "PLAIN"
+    at sendVerificationEmail (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/shared/services/email.service.js:49:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async EmailNotificationObserver.notify (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/events/observers/EmailNotificationObserver.js:19:9)
+    at async Promise.all (index 0)
+    at async EventBus.publish (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/events/EventBus.js:24:5)
+    at async Module.registerUniversitySupervisor (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:289:7)
+    at async signupUniversitySupervisor (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:48:20)
+✅ Verification email sent to f05.uni.9188882@example.com
+::1 - - [22/Dec/2026:14:19:49 +0000] "POST /api/auth/signup/supervisor-university HTTP/1.1" 201 229 "-" "node"
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [22/Dec/2026:14:19:49 +0000] "POST /api/auth/login HTTP/1.1" 401 53 "-" "node"
+[EventBus] Publishing "USER_REGISTERED"
+[LOG][INFO][2026-12-22T14:19:49.360Z] NEW USER REGISTERED — email: f05.comp.9188882@example.com
+[SMS][SMS] Sending SMS to f05.comp.9188882@example.com — Welcome! Please verify your account.
+❌ Error sending verification email: Error: Missing credentials for "PLAIN"
+    at SMTPConnection._formatError (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:809:19)
+    at SMTPConnection.login (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:454:38)
+    at /Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-transport/index.js:272:32
+    at SMTPConnection.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:215:17)
+    at Object.onceWrapper (node:events:633:28)
+    at SMTPConnection.emit (node:events:519:28)
+    at SMTPConnection._actionEHLO (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:1376:14)
+    at SMTPConnection._processResponse (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:993:20)
+    at SMTPConnection._onData (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:774:14)
+    at SMTPConnection._onSocketData (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:195:44) {
+  code: 'EAUTH',
+  command: 'API'
+}
+[EventBus] Error in observer for "USER_REGISTERED": Error: Failed to send verification email: Missing credentials for "PLAIN"
+    at sendVerificationEmail (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/shared/services/email.service.js:49:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async EmailNotificationObserver.notify (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/events/observers/EmailNotificationObserver.js:19:9)
+    at async Promise.all (index 0)
+    at async EventBus.publish (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/events/EventBus.js:24:5)
+    at async Module.registerCompanySupervisor (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:223:7)
+    at async signupCompanySupervisor (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:28:20)
+✅ Verification email sent to f05.comp.9188882@example.com
+::1 - - [22/Dec/2026:14:19:49 +0000] "POST /api/auth/signup/supervisor-company HTTP/1.1" 201 228 "-" "node"
+[EventBus] Publishing "USER_REGISTERED"
+[LOG][INFO][2026-12-22T14:19:49.703Z] NEW USER REGISTERED — email: f05.etu.9188882@example.com
+[SMS][SMS] Sending SMS to f05.etu.9188882@example.com — Welcome! Please verify your account.
+❌ Error sending verification email: Error: Missing credentials for "PLAIN"
+    at SMTPConnection._formatError (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:809:19)
+    at SMTPConnection.login (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:454:38)
+    at /Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-transport/index.js:272:32
+    at SMTPConnection.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:215:17)
+    at Object.onceWrapper (node:events:633:28)
+    at SMTPConnection.emit (node:events:519:28)
+    at SMTPConnection._actionEHLO (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:1376:14)
+    at SMTPConnection._processResponse (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:993:20)
+    at SMTPConnection._onData (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:774:14)
+    at SMTPConnection._onSocketData (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:195:44) {
+  code: 'EAUTH',
+  command: 'API'
+}
+[EventBus] Error in observer for "USER_REGISTERED": Error: Failed to send verification email: Missing credentials for "PLAIN"
+    at sendVerificationEmail (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/shared/services/email.service.js:49:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async EmailNotificationObserver.notify (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/events/observers/EmailNotificationObserver.js:19:9)
+    at async Promise.all (index 0)
+    at async EventBus.publish (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/events/EventBus.js:24:5)
+    at async Module.registerStudent (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:155:7)
+    at async signupStudent (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:8:20)
+✅ Verification email sent to f05.etu.9188882@example.com
+::1 - - [22/Dec/2026:14:19:49 +0000] "POST /api/auth/signup/student HTTP/1.1" 201 209 "-" "node"
+::1 - - [22/Dec/2026:14:19:50 +0000] "POST /api/auth/login HTTP/1.1" 200 737 "-" "node"
+::1 - - [22/Dec/2026:14:19:50 +0000] "POST /api/auth/login HTTP/1.1" 200 869 "-" "node"
+::1 - - [22/Dec/2026:14:19:50 +0000] "POST /api/auth/login HTTP/1.1" 400 82 "-" "node"
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [22/Dec/2026:14:19:50 +0000] "POST /api/auth/login HTTP/1.1" 401 53 "-" "node"
+CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "Task"
+    at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:251:11)
+    at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+    at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+    at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+    at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+    at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+    at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+    at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async Module.getTaskById (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_C/services/task.service.js:98:16) {
+  stringValue: '"identifiant-invalide"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'identifiant-invalide',
+  path: '_id',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/bson/lib/bson.cjs:2538:23)
+      at castObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast/objectid.js:25:12)
+      at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:249:12)
+      at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+      at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+      at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+      at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+      at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+      at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+      at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80),
+  valueType: 'string'
+}
+::1 - - [22/Dec/2026:14:19:50 +0000] "GET /api/tasks/identifiant-invalide HTTP/1.1" 404 46 "-" "node"
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [22/Dec/2026:14:19:50 +0000] "POST /api/auth/login HTTP/1.1" 401 53 "-" "node"
+Error: User already exists with this email or phone number
+    at Module.registerUniversitySupervisor (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:256:21)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async signupUniversitySupervisor (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:48:20) {
+  status: 409
+}
+::1 - - [22/Dec/2026:14:19:50 +0000] "POST /api/auth/signup/supervisor-university HTTP/1.1" 409 79 "-" "node"
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [22/Dec/2026:14:19:50 +0000] "POST /api/auth/login HTTP/1.1" 401 53 "-" "node"
+Error: Only PDF/DOC files are allowed
+    at fileFilter (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_B/middlewares/UploadReport.middleware.js:16:19)
+    at wrappedFileFilter (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/multer/index.js:45:7)
+    at Multipart.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/multer/lib/make-middleware.js:183:7)
+    at Multipart.emit (node:events:519:28)
+    at HeaderParser.cb (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/busboy/lib/types/multipart.js:358:14)
+    at HeaderParser.push (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/busboy/lib/types/multipart.js:162:20)
+    at SBMH.ssCb [as _cb] (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/busboy/lib/types/multipart.js:394:37)
+    at feed (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/streamsearch/lib/sbmh.js:200:10)
+    at SBMH.push (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/streamsearch/lib/sbmh.js:104:16)
+    at Multipart._write (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/busboy/lib/types/multipart.js:567:19) {
+  statusCode: 415,
+  storageErrors: []
+}
+::1 - - [22/Dec/2026:14:19:50 +0000] "POST /api/report HTTP/1.1" 415 58 "-" "node"
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [22/Dec/2026:14:19:50 +0000] "POST /api/auth/login HTTP/1.1" 401 53 "-" "node"
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:358:19)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [22/Dec/2026:14:19:50 +0000] "POST /api/auth/login HTTP/1.1" 401 53 "-" "node"
+[DB] connexion perdue
+::1 - - [22/Dec/2026:14:19:52 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:19:52 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:19:52 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:19:52 +0000] "GET /health HTTP/1.1" 503 44 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:19:52 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:19:53 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:19:54 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:19:55 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:19:56 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:19:58 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:19:59 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:20:00 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+[DB] connexion rétablie
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [22/Dec/2026:14:20:01 +0000] "POST /api/auth/login HTTP/1.1" 401 53 "-" "curl/8.7.1"
+[DB] connexion perdue
+::1 - - [22/Dec/2026:14:20:06 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:20:07 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:20:08 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:20:09 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:20:10 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+[DB] connexion rétablie
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [22/Dec/2026:14:20:11 +0000] "POST /api/auth/login HTTP/1.1" 401 53 "-" "curl/8.7.1"
+[DB] connexion perdue
+::1 - - [22/Dec/2026:14:20:17 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:20:18 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:20:19 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:20:20 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:20:21 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+[DB] connexion rétablie
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [22/Dec/2026:14:20:22 +0000] "POST /api/auth/login HTTP/1.1" 401 53 "-" "curl/8.7.1"
+[DB] connexion perdue
+::1 - - [22/Dec/2026:14:20:27 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:20:28 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:20:29 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:20:30 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [22/Dec/2026:14:20:31 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+[DB] connexion rétablie
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [22/Dec/2026:14:20:33 +0000] "POST /api/auth/login HTTP/1.1" 401 53 "-" "curl/8.7.1"

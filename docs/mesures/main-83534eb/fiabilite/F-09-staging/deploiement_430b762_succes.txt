@@ -1,0 +1,19 @@
+== Déploiement de 430b762 (version précédente : 5b6cc95)
+ Image gestion-pfe-api:430b762 Building 
+ Image gestion-pfe-api:430b762 Built 
+ Container gestion-pfe-staging-mongo-1 Running 
+ Container gestion-pfe-staging-api-1 Recreate 
+ Container gestion-pfe-staging-api-1 Recreated 
+ Container gestion-pfe-staging-mongo-1 Waiting 
+ Container gestion-pfe-staging-mongo-1 Healthy 
+ Container gestion-pfe-staging-api-1 Starting 
+ Container gestion-pfe-staging-api-1 Started 
+ Container gestion-pfe-staging-api-1 Waiting 
+ Container gestion-pfe-staging-mongo-1 Waiting 
+ Container gestion-pfe-staging-mongo-1 Healthy 
+ Container gestion-pfe-staging-api-1 Healthy 
+OK    | /health, base connectée | HTTP 200
+OK    | connexion avec des identifiants incorrects | HTTP 401
+OK    | route protégée sans jeton | HTTP 401
+F-09 : 3/3 vérifications réussies
+== Succès : 430b762 sur http://localhost:3001
