@@ -124,15 +124,13 @@ export const createUserStory = async (data, studentId) => {
 
 // get User Stories for student's project
 export const getUserStories = async (projectId) => {
+  if (!projectId) {
+    const error = new Error("No project assigned to your account");
+    error.statusCode = 404;
+    throw error;
+  }
+
   try {
-
-    if (!projectId) {
-      return res.status(StatusCodes.NOT_FOUND).json({
-        success: false,
-        message: "No project assigned to your account"
-      });
-    }
-
     // 1️⃣ Vérifier que le projet existe
     const project = await Project.findOne({ _id: projectId, deletedAt: null }).populate({
       path: 'sprints',
