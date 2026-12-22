@@ -6,6 +6,7 @@ import Project from "../../Team_A/models/project.model.js";
 import Report from "../../Team_B/models/report.model.js";
 import UserStory from "../../Team_B/models/UserStory.model.js";
 import Student from "../../Authentication/models/student.model.js";
+import { runInTransaction } from "../../../shared/db/transaction.js";
 
 //
 // =========================================================
@@ -55,31 +56,34 @@ export const createMeeting = async (data, studentId) => {
     return { success: false, code: 400, message: "Unable to determine project" };
   }
 
-  // Vérifier l'étudiant AVANT de créer la réunion : sinon une réunion
-  // orpheline reste en base quand l'étudiant est introuvable.
-  const student = await Student.findById(studentId);
-  if (!student) {
-    return { success: false, code: 404, message: "Student not found" };
-  }
+  // Réunion et rattachement à l'étudiant : enregistrés ensemble ou pas du tout.
+  return runInTransaction(async (session) => {
+    // Vérifier l'étudiant AVANT de créer la réunion : sinon une réunion
+    // orpheline reste en base quand l'étudiant est introuvable.
+    const student = await Student.findById(studentId).session(session);
+    if (!student) {
+      return { success: false, code: 404, message: "Student not found" };
+    }
 
-  // CREATE MEETING
-  const newMeeting = await Meeting.create({
-    scheduledDate,
-    agenda,
-    referenceType,
-    referenceId,
-    projectId,
-    createdBy: studentId
+    // CREATE MEETING
+    const [newMeeting] = await Meeting.create([{
+      scheduledDate,
+      agenda,
+      referenceType,
+      referenceId,
+      projectId,
+      createdBy: studentId
+    }], { session });
+
+    student.meetings.push(newMeeting._id);
+    await student.save({ session });
+
+    return {
+      success: true,
+      message: "Meeting created successfully",
+      data: newMeeting
+    };
   });
-
-  student.meetings.push(newMeeting._id);
-  await student.save();
-
-  return {
-    success: true,
-    message: "Meeting created successfully",
-    data: newMeeting
-  };
 };
 
 //
