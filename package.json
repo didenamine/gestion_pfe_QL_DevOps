@@ -12,7 +12,7 @@
     "test": "node --test",
     "test:integration": "node --test \"tests/integration/**/*.int.js\"",
     "test:coverage": "c8 --all --include \"src/states/**/*.js\" --check-coverage --lines 100 --functions 100 --reporter=text --reporter=json-summary --reports-dir coverage/states node --test",
-    "lint": "eslint"
+    "lint": "eslint ."
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
