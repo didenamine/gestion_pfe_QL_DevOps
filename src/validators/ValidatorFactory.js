@@ -1,6 +1,3 @@
-import CompanyValidator from "./CompanyValidator.js";
-import UniversityValidator from "./UniversityValidator.js";
-
 export default class ValidatorFactory {
   static validators = new Map();
 

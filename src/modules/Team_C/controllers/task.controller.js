@@ -74,11 +74,9 @@ export const getAllTasksForCompSupervisor = async (req, res, next) => {
 
     // Check if the supervisor is a company supervisor
     let supervisor = await CompSupervisor.findById(compSupervisorId);
-    let supervisorType = "Company Supervisor";
     if (!supervisor) {
       // If not found, check if the supervisor is a university supervisor
       supervisor = await UniSupervisor.findById(compSupervisorId);
-      supervisorType = "University Supervisor";
 
       if (!supervisor) {
         return res.status(404).json({ message: "Supervisor not found." });
@@ -100,11 +98,9 @@ export const getAllTasksForUnivSupervisor = async (req, res, next) => {
 
     // Check if the supervisor is a university supervisor
     let supervisor = await UniSupervisor.findById(univSupervisorId);
-    let supervisorType = "University Supervisor";
     if (!supervisor) {
       // If not found, check if the supervisor is a university supervisor
       supervisor = await CompSupervisor.findById(univSupervisorId);
-      supervisorType = "Company Supervisor";
 
       if (!supervisor) {
         return res.status(404).json({ message: "Supervisor not found." });

@@ -1,6 +1,5 @@
 import Validation from "../models/validation.model.js";
 import Task from "../../Team_C/models/task.model.js";
-import Meeting from "../models/meeting.model.js";
 import mongoose from "mongoose";
 import ValidatorFactory from "../../../validators/ValidatorFactory.js";
 

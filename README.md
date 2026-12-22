@@ -298,6 +298,21 @@ Lancer ESLint :
 npm run lint
 ```
 
+Lancer les tests d'integration (MongoDB en replica set sur le port 27017, base
+`gestion_pfe_itest` videe a chaque execution) :
+
+```bash
+npm run test:integration
+```
+
+La CI GitHub Actions bloque sur le lint, les tests, la couverture de
+`src/states`, les tests d'integration et le deploiement avec test de fumee.
+SonarQube tourne en local ; avec `SONAR_TOKEN` dans l'environnement :
+
+```bash
+scripts/sonar_gate.sh
+```
+
 ## Staging Local Et Deploiement
 
 Le staging tourne sur le poste local avec Docker Compose (API sur le port 3001,

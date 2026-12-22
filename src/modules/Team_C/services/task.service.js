@@ -209,7 +209,7 @@ export const validateTaskStatus = async (id, data, validatorRole) => {
 
   // Check authorization
   const validator = ValidatorFactory.get(validatorRole, data.validatorId);
-  const canValidate = await validator.canValidate(task._id, data.validatorId);
+  const canValidate = await validator.canValidate(task._id);
   if (!canValidate) {
     const error = new Error("You are not authorized to validate this task.");
     error.status = 403;
