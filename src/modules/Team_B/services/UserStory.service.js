@@ -118,7 +118,7 @@ export const createUserStory = async (data, studentId) => {
     await session.abortTransaction();
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };
 
@@ -466,7 +466,7 @@ export const updateUserStory = async (userStoryId, updateData, studentId) => {
     await session.abortTransaction();
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };
 
@@ -580,6 +580,6 @@ export const deleteUserStory = async (userStoryId, studentId) => {
     await session.abortTransaction();
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };

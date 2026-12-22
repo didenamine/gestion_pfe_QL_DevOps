@@ -120,7 +120,7 @@ export const deleteTask = async (id) => {
     throw error;
   }
   // Delete all associated TaskValidator entries
-  await TaskValidator.deleteMany({ task_id: id });
+  await TaskValidator.deleteMany({ taskId: id });
 
   // Remove the task from its associated UserStory's tasks array
   await UserStory.findByIdAndUpdate(task.userStoryId, {
@@ -205,7 +205,7 @@ export const validateTaskStatus = async (id, data, validatorRole) => {
     await TaskValidator.findByIdAndDelete(id);
     return { message: "Task status updated and validated successfully", task };
   } else {
-    taskValidator.status = data.validatorStatus;
+    taskValidator.validatorStatus = data.validatorStatus;
     await taskValidator.save();
     return { message: "Task validation request updated", taskValidator };
   }
