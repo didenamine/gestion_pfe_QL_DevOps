@@ -45,14 +45,14 @@ export default class IValidator {
       }
     }
 
-    return await this.canValidate(taskId, this.supervisorId);
+    return await this.canValidate(taskId);
   }
 
   getType() {
     throw new Error("getType() must be implemented by a concrete validator.");
   }
 
-  async canValidate(taskId, supervisorId) {
+  async canValidate() {
     throw new Error("canValidate() must be implemented by a concrete validator.");
   }
 
