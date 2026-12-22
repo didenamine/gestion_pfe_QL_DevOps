@@ -1,5 +1,5 @@
 import express from "express";
-import upload from "../middlewares/UploadReport.middleware.js";
+import { uploadReportFile } from "../middlewares/UploadReport.middleware.js";
 import { authenticateToken, authorizeStudent, authorizeSupervisor } from "../../../shared/middlewares/auth.middleware.js"; 
 import { validate } from "../../../shared/middlewares/validate.js";
 import { createReportSchema, updateReportSchema } from "../validators/Report.validator.js";
@@ -70,7 +70,7 @@ const router = express.Router();
  *       409:
  *         description: Version label already exists for this project
  */
-router.post("/", authenticateToken, authorizeStudent, upload.single("file"), validate(createReportSchema), reportController.createReport);
+router.post("/", authenticateToken, authorizeStudent, uploadReportFile, validate(createReportSchema), reportController.createReport);
 
 // Update Report
 /**
