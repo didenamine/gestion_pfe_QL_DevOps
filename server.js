@@ -71,4 +71,4 @@ app.listen(PORT, () => {
 
 // Connexion en arrière-plan, avec nouvelles tentatives : l'API répond (503)
 // pendant que la base démarre, puis fonctionne dès que la connexion est établie.
-connectDB();
+void connectDB();
