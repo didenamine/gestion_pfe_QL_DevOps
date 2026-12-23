@@ -1,0 +1,25 @@
+# Environnement de MESURE (SonarQube + scanner). Ne sert ni à l'exécution ni au déploiement.
+# À lancer avec : bash infra/scripts/sonar-run.sh . reports/sonar-metrics.json
+name: gestion-pfe-measure
+
+services:
+  sonarqube:
+    # Même version que la mesure v0 : SonarQube Community Build 26.10.0.133078, figée par empreinte.
+    image: ${SONARQUBE_IMAGE:-sonarqube@sha256:2e378f7852b67d43507d3d383ee8fb5a522b8b0f920be9803f74f72952fce8f1}
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    ports:
+      - "127.0.0.1:${SONAR_PORT:-9000}:9000"
+
+  analyse:
+    # Même empreinte que la mesure v0 (docs/mesures/v0/fiabilite/F-01-F-02-sonarqube/scanner_image.txt).
+    image: sonarsource/sonar-scanner-cli@sha256:8bb84373f00346f9a579adb7ccb2999f8cd050ab7167fa9ae08a16069de03c84
+    profiles: ["analyse"]
+    working_dir: /usr/src
+    volumes:
+      # Lecture seule : l'analyse ne modifie jamais le code mesuré.
+      - "${ANALYSE_SRC:-.}:/usr/src:ro"
+    environment:
+      SONAR_HOST_URL: http://sonarqube:9000
+      # Jeton éphémère créé par sonar-run.sh, jamais écrit sur disque.
+      SONAR_TOKEN: ${SONAR_TOKEN:-}
