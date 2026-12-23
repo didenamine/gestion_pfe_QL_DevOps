@@ -1,0 +1,92 @@
+
+> mini-projet-backend@1.0.0 test:integration
+> node --test "tests/integration/**/*.int.js"
+
+TAP version 13
+# Subtest: createTask : la tâche est créée et rattachée à la user story
+ok 1 - createTask : la tâche est créée et rattachée à la user story
+  ---
+  duration_ms: 128.040375
+  type: 'test'
+  ...
+# Subtest: createTask : aucune tâche ne reste si le rattachement échoue
+ok 2 - createTask : aucune tâche ne reste si le rattachement échoue
+  ---
+  duration_ms: 7.471375
+  type: 'test'
+  ...
+# Subtest: createTask : codes 404 et 409 conservés
+ok 3 - createTask : codes 404 et 409 conservés
+  ---
+  duration_ms: 10.198042
+  type: 'test'
+  ...
+# Subtest: createTask : 10 créations simultanées sur la même user story réussissent
+ok 4 - createTask : 10 créations simultanées sur la même user story réussissent
+  ---
+  duration_ms: 61.50625
+  type: 'test'
+  ...
+# Subtest: deleteTask : supprime la tâche, ses demandes et la référence
+ok 5 - deleteTask : supprime la tâche, ses demandes et la référence
+  ---
+  duration_ms: 10.383375
+  type: 'test'
+  ...
+# Subtest: deleteTask : rien n'est supprimé si une écriture suivante échoue
+ok 6 - deleteTask : rien n'est supprimé si une écriture suivante échoue
+  ---
+  duration_ms: 10.182333
+  type: 'test'
+  ...
+# Subtest: deleteTask : code 404 conservé
+ok 7 - deleteTask : code 404 conservé
+  ---
+  duration_ms: 5.328125
+  type: 'test'
+  ...
+# Subtest: validateTaskStatus : statut, historique et demande mis à jour ensemble
+ok 8 - validateTaskStatus : statut, historique et demande mis à jour ensemble
+  ---
+  duration_ms: 17.712292
+  type: 'test'
+  ...
+# Subtest: validateTaskStatus : rien n'est modifié si une écriture suivante échoue
+ok 9 - validateTaskStatus : rien n'est modifié si une écriture suivante échoue
+  ---
+  duration_ms: 22.008042
+  type: 'test'
+  ...
+# Subtest: validateTaskStatus : un refus est enregistré sans modifier la tâche
+ok 10 - validateTaskStatus : un refus est enregistré sans modifier la tâche
+  ---
+  duration_ms: 25.766959
+  type: 'test'
+  ...
+# Subtest: createMeeting : la réunion est créée et rattachée à l'étudiant
+ok 11 - createMeeting : la réunion est créée et rattachée à l'étudiant
+  ---
+  duration_ms: 11.764917
+  type: 'test'
+  ...
+# Subtest: createMeeting : aucune réunion ne reste si le rattachement échoue
+ok 12 - createMeeting : aucune réunion ne reste si le rattachement échoue
+  ---
+  duration_ms: 9.602416
+  type: 'test'
+  ...
+# Subtest: createMeeting : étudiant inexistant, code 404 et aucune réunion
+ok 13 - createMeeting : étudiant inexistant, code 404 et aucune réunion
+  ---
+  duration_ms: 8.802958
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 441.551917
