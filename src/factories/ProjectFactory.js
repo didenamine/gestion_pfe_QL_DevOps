@@ -13,7 +13,7 @@ export class ProjectFactory {
     }
     const start = new Date(startDate);
     const end   = new Date(endDate);
-    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
       const err = new Error("Project dates must be valid ISO dates"); err.status = 400; throw err;
     }
     if (end <= start) {
@@ -42,7 +42,7 @@ export class ProjectFactory {
     }
     const sStart = new Date(startDate);
     const sEnd   = new Date(endDate);
-    if (isNaN(sStart.getTime()) || isNaN(sEnd.getTime())) {
+    if (Number.isNaN(sStart.getTime()) || Number.isNaN(sEnd.getTime())) {
       const err = new Error("Sprint dates must be valid ISO dates"); err.status = 400; throw err;
     }
     if (sStart < new Date(project.startDate)) {

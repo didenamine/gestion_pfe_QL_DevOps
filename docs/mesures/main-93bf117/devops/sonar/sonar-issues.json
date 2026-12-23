@@ -1,0 +1,34 @@
+[
+  {
+    "type": "VULNERABILITY",
+    "rule": "javascript:S5689",
+    "severity": "MINOR",
+    "file": "server.js",
+    "line": 39,
+    "message": "This framework implicitly discloses version information by default. Make sure it is safe here."
+  },
+  {
+    "type": "VULNERABILITY",
+    "rule": "javascript:S5122",
+    "severity": "MAJOR",
+    "file": "server.js",
+    "line": 45,
+    "message": "Make sure that enabling CORS is safe here."
+  },
+  {
+    "type": "VULNERABILITY",
+    "rule": "javascript:S5693",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_B/middlewares/UploadReport.middleware.js",
+    "line": 26,
+    "message": "Make sure the content length limit is safe here."
+  },
+  {
+    "type": "VULNERABILITY",
+    "rule": "javascript:S5332",
+    "severity": "MINOR",
+    "file": "src/shared/config/nodemailer.js",
+    "line": 4,
+    "message": "Using http protocol is insecure. Use https instead."
+  }
+]
