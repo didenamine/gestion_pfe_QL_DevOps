@@ -23,19 +23,73 @@ jobs:
       - name: Installation des dépendances
         run: npm ci
 
+      - name: Vérifier que l'application se charge
+        env:
+          NODE_ENV: test
+          JWT_SECRET: build-check
+        run: node --input-type=module -e "await import('./src/app.js'); console.log('application chargée'); process.exit(0)"
+
       - name: Lint
         run: npm run lint
+
+      - name: Rapport ESLint JSON
+        if: always()
+        run: npm run lint:report
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-eslint
+          path: reports/eslint.json
 
       - name: Tests automatisés
         run: npm test
 
+      - name: Couverture et rapport JUnit des tests unitaires
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          npm run cov:unit 2>&1 | tee reports/unit-console.txt
+
+      - name: Publier le résumé des tests unitaires
+        if: always()
+        run: |
+          { echo '### Tests unitaires et couverture'; echo '```'; tail -n 45 reports/unit-console.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-unit
+          path: |
+            coverage/unit/lcov.info
+            reports/unit-junit.xml
+
       - name: Couverture de src/states (seuil 100 %)
         run: npm run test:coverage
 
-      # Non bloquant : des vulnérabilités connues restent à corriger dans main.
-      - name: Audit des dépendances (information)
-        run: npm audit --omit=dev
-        continue-on-error: true
+      # Le rapport est produit ici ; le verdict bloquant est rendu par le Quality Gate (QG-05).
+      - name: Rapport npm audit JSON (dépendances de production)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          npm audit --omit=dev --json > reports/npm-audit.json || true
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const report = JSON.parse(readFileSync("reports/npm-audit.json", "utf8"));
+            const vulns = report.metadata?.vulnerabilities;
+            if (!vulns || typeof vulns.critical !== "number" || typeof vulns.high !== "number") {
+              console.error("Rapport npm audit inexploitable :", JSON.stringify(report).slice(0, 500));
+              process.exit(1);
+            }
+            console.log("Vulnérabilités npm (production) :", vulns);
+          '
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-npm-audit
+          path: reports/npm-audit.json
 
   integration:
     runs-on: ubuntu-latest
@@ -67,8 +121,79 @@ jobs:
           docker logs mongo --tail 50
           exit 1
 
-      - name: Tests d'intégration
-        run: npm run test:integration
+      - name: Tests d'intégration avec couverture
+        shell: bash
+        env:
+          NODE_ENV: test
+          JWT_SECRET: secret-de-test-non-sensible
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          npm run cov:integration 2>&1 | tee reports/integration-console.txt
+
+      - name: Publier le résumé des tests d'intégration
+        if: always()
+        run: |
+          { echo '### Tests d’intégration'; echo '```'; tail -n 45 reports/integration-console.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Journaux MongoDB en cas d'échec
+        if: failure()
+        run: docker logs mongo --tail 50
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-integration
+          path: |
+            coverage/integration/lcov.info
+            reports/integration-junit.xml
+
+  quality-gate:
+    name: Quality Gate
+    needs: [build-test, integration]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Vérifier que toutes les étapes amont ont réussi
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Résultats amont : $RESULTS"
+          for result in $RESULTS; do
+            if [ "$result" != "success" ]; then
+              echo "Étape amont non réussie : $result" >&2
+              exit 1
+            fi
+          done
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: report-*
+          merge-multiple: true
+          path: reports
+
+      - name: Normaliser les mesures Sonar disponibles
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          if [ -f reports/sonar-measures.json ]; then
+            node infra/scripts/sonar-metrics-adapter.mjs reports/sonar-measures.json reports/sonar-metrics.json
+          elif [ -f reports/sonar-metrics.json ]; then
+            node infra/scripts/sonar-metrics-adapter.mjs reports/sonar-metrics.json reports/sonar-metrics.json
+          fi
+
+      - name: Appliquer les seuils du contrat de qualité (BLOQUANT)
+        run: npm run quality-gate
 
   staging:
     runs-on: ubuntu-latest
