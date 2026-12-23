@@ -1,0 +1,218 @@
+[
+  {
+    "type": "BUG",
+    "rule": "javascript:S6544",
+    "severity": "MAJOR",
+    "file": "src/events/observers/EmailNotificationObserver.js",
+    "line": 16,
+    "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'IEmailObserver'."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S6544",
+    "severity": "MAJOR",
+    "file": "src/events/observers/LogObserver.js",
+    "line": 8,
+    "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'ILogObserver'."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S6544",
+    "severity": "MAJOR",
+    "file": "src/events/observers/SMSObserver.js",
+    "line": 8,
+    "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'INotificationObserver'."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Authentication/services/auth.service.js",
+    "line": 151,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Authentication/services/auth.service.js",
+    "line": 173,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Authentication/services/auth.service.js",
+    "line": 219,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Authentication/services/auth.service.js",
+    "line": 241,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Authentication/services/auth.service.js",
+    "line": 285,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Authentication/services/auth.service.js",
+    "line": 307,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_A/services/project.service.js",
+    "line": 112,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_A/services/project.service.js",
+    "line": 312,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_A/services/project.service.js",
+    "line": 439,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_A/services/project.service.js",
+    "line": 541,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_A/services/sprint.service.js",
+    "line": 55,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_A/services/sprint.service.js",
+    "line": 132,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_A/services/sprint.service.js",
+    "line": 190,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_A/services/sprint.service.js",
+    "line": 268,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_B/services/Report.service.js",
+    "line": 139,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_B/services/Report.service.js",
+    "line": 228,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_B/services/Report.service.js",
+    "line": 578,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_B/services/UserStory.service.js",
+    "line": 114,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_B/services/UserStory.service.js",
+    "line": 477,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "BUG",
+    "rule": "javascript:S9383",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_B/services/UserStory.service.js",
+    "line": 591,
+    "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+  },
+  {
+    "type": "VULNERABILITY",
+    "rule": "javascript:S5689",
+    "severity": "MINOR",
+    "file": "server.js",
+    "line": 38,
+    "message": "This framework implicitly discloses version information by default. Make sure it is safe here."
+  },
+  {
+    "type": "VULNERABILITY",
+    "rule": "javascript:S5122",
+    "severity": "MAJOR",
+    "file": "server.js",
+    "line": 44,
+    "message": "Make sure that enabling CORS is safe here."
+  },
+  {
+    "type": "VULNERABILITY",
+    "rule": "javascript:S5693",
+    "severity": "MAJOR",
+    "file": "src/modules/Team_B/middlewares/UploadReport.middleware.js",
+    "line": 24,
+    "message": "Make sure the content length limit is safe here."
+  },
+  {
+    "type": "VULNERABILITY",
+    "rule": "javascript:S5332",
+    "severity": "MINOR",
+    "file": "src/shared/config/nodemailer.js",
+    "line": 4,
+    "message": "Using http protocol is insecure. Use https instead."
+  }
+]
