@@ -109,7 +109,7 @@ export const createProject = async (projectData, studentId) => {
     await session.abortTransaction();
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };
 
@@ -309,7 +309,7 @@ export const deleteProject = async (projectId) => {
     await session.abortTransaction();
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };
 
@@ -436,7 +436,7 @@ export const addContributors = async ({ projectId, studentIds, requestingStudent
     await session.abortTransaction();
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };
 
@@ -538,6 +538,6 @@ export const removeContributors = async ({ projectId, studentIds, requestingStud
     }
     throw error;
   } finally {
-    session.endSession();
+    await session.endSession();
   }
 };

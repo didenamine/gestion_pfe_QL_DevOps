@@ -1,0 +1,97 @@
+F-05 — exécution 9188882 — API http://localhost:3000
+
+OK    | S6 Messagerie indisponible (inscription) | attendu 201 | obtenu 201 en 369 ms | détail interne : non | processus : actif
+        réponse : {"success":true,"message":"University supervisor registered successfully. Please check your email to verify your account.","data":{"userId":"6b2a8704fef05babb5b80079","email":"f05.uni.9188882@example.
+OK    | S1 Entrée invalide (e-mail mal formé) | attendu 400 | obtenu 400 en 1 ms | détail interne : non | processus : actif
+        réponse : {"message":"Validation failed","details":["Please provide a valid email address"]}
+OK    | S2 Identifiant mal formé (tâche) | attendu 400/404 | obtenu 404 en 6 ms | détail interne : non | processus : actif
+        réponse : {"success":false,"error":"Resource not found"}
+OK    | S3 Doublon (inscription avec un e-mail existant) | attendu 409 | obtenu 409 en 4 ms | détail interne : non | processus : actif
+        réponse : {"success":false,"error":"User already exists with this email or phone number"}
+OK    | S4 Fichier refusé (rapport .txt) | attendu 400/415 | obtenu 415 en 7 ms | détail interne : non | processus : actif
+        réponse : {"success":false,"error":"Only PDF/DOC files are allowed"}
+ECHEC | S5 Base de données indisponible | voir F-06 : HTTP 500 après 30,0 s, détail interne exposé
+
+Complément | identifiants incorrects | attendu 401 | obtenu 401 | réponse : {"success":false,"error":"Invalid email or password"}
+
+F-05 : 5/6 scénarios correctement traités (83.3 %) — seuil du contrat : 100 %
+
+JSON :
+{
+  "execution": "9188882",
+  "api": "http://localhost:3000",
+  "score": "5/6",
+  "pourcentage": 83.3,
+  "scenarios": [
+    {
+      "id": "S6",
+      "label": "Messagerie indisponible (inscription)",
+      "attendu": "201",
+      "obtenu": 201,
+      "ms": 369,
+      "fuite_detail_interne": false,
+      "processus_actif": true,
+      "verdict": "OK",
+      "reponse": "{\"success\":true,\"message\":\"University supervisor registered successfully. Please check your email to verify your account.\",\"data\":{\"userId\":\"6b2a8704fef05babb5b80079\",\"email\":\"f05.uni.9188882@example.com\",\"role\":\"UniSupervisor\"}}"
+    },
+    {
+      "id": "S1",
+      "label": "Entrée invalide (e-mail mal formé)",
+      "attendu": "400",
+      "obtenu": 400,
+      "ms": 1,
+      "fuite_detail_interne": false,
+      "processus_actif": true,
+      "verdict": "OK",
+      "reponse": "{\"message\":\"Validation failed\",\"details\":[\"Please provide a valid email address\"]}"
+    },
+    {
+      "id": "S2",
+      "label": "Identifiant mal formé (tâche)",
+      "attendu": "400/404",
+      "obtenu": 404,
+      "ms": 6,
+      "fuite_detail_interne": false,
+      "processus_actif": true,
+      "verdict": "OK",
+      "reponse": "{\"success\":false,\"error\":\"Resource not found\"}"
+    },
+    {
+      "id": "S3",
+      "label": "Doublon (inscription avec un e-mail existant)",
+      "attendu": "409",
+      "obtenu": 409,
+      "ms": 4,
+      "fuite_detail_interne": false,
+      "processus_actif": true,
+      "verdict": "OK",
+      "reponse": "{\"success\":false,\"error\":\"User already exists with this email or phone number\"}"
+    },
+    {
+      "id": "S4",
+      "label": "Fichier refusé (rapport .txt)",
+      "attendu": "400/415",
+      "obtenu": 415,
+      "ms": 7,
+      "fuite_detail_interne": false,
+      "processus_actif": true,
+      "verdict": "OK",
+      "reponse": "{\"success\":false,\"error\":\"Only PDF/DOC files are allowed\"}"
+    },
+    {
+      "id": "S5",
+      "label": "Base de données indisponible",
+      "attendu": "503",
+      "obtenu": 500,
+      "ms": 30010,
+      "fuite_detail_interne": true,
+      "processus_actif": true,
+      "verdict": "ECHEC",
+      "reponse": "voir F-06_v0.txt"
+    }
+  ],
+  "complement_identifiants_incorrects": {
+    "attendu": 401,
+    "obtenu": 401
+  }
+}

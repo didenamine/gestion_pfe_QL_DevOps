@@ -148,7 +148,7 @@ export const registerStudent = async (userData) => {
     );
 
     await session.commitTransaction();
-    session.endSession();
+    await session.endSession();
 
     // ── Observer : publish au lieu d'appel direct email ──
     try {
@@ -170,7 +170,7 @@ export const registerStudent = async (userData) => {
     };
   } catch (error) {
     await session.abortTransaction();
-    session.endSession();
+    await session.endSession();
     throw error;
   }
 };
@@ -216,7 +216,7 @@ export const registerCompanySupervisor = async (userData) => {
 
     await newCompSupervisor.save({ session });
     await session.commitTransaction();
-    session.endSession();
+    await session.endSession();
 
     // ── Observer : publish au lieu d'appel direct email ──
     try {
@@ -238,7 +238,7 @@ export const registerCompanySupervisor = async (userData) => {
     };
   } catch (error) {
     await session.abortTransaction();
-    session.endSession();
+    await session.endSession();
     throw error;
   }
 };
@@ -282,7 +282,7 @@ export const registerUniversitySupervisor = async (userData) => {
 
     await newUniSupervisor.save({ session });
     await session.commitTransaction();
-    session.endSession();
+    await session.endSession();
 
     // ── Observer : publish au lieu d'appel direct email ──
     try {
@@ -304,7 +304,7 @@ export const registerUniversitySupervisor = async (userData) => {
     };
   } catch (error) {
     await session.abortTransaction();
-    session.endSession();
+    await session.endSession();
     throw error;
   }
 };

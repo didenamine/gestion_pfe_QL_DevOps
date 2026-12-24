@@ -13,6 +13,7 @@ versions de rapports et dashboard d'avancement.
 - [Design patterns et principes](#design-patterns-et-principes)
 - [Structure du projet](#structure-du-projet)
 - [Installation](#installation)
+- [Regles de contribution et de branches](#regles-de-contribution-et-de-branches)
 - [Execution et tests](#execution-et-tests)
 - [Documentation](#documentation)
 
@@ -244,9 +245,9 @@ dans le code :
 
 ### Prerequis
 
-- Node.js 18+
+- Node.js 22 (version fixee dans `.nvmrc`)
 - npm
-- MongoDB accessible localement ou via une URI distante
+- MongoDB en replica set (l'application utilise des transactions), local ou distant
 
 ### Etapes
 
@@ -272,6 +273,14 @@ FRONTEND_URL=http://localhost:5173
 EMAIL_FROM_NAME=PFE Management Team
 ```
 
+## Regles De Contribution Et De Branches
+
+`main` est protegee et `develop` sert d'integration. Une branche `feature/*` ou
+`refactor/*` par action, des messages au format Conventional Commits, une pull
+request relue par un autre membre et un pipeline vert avant la fusion. Le detail
+est dans [CONTRIBUTING.md](CONTRIBUTING.md), et l'usage de l'IA se declare dans
+[docs/IA.md](docs/IA.md).
+
 ## Execution Et Tests
 
 Demarrer en developpement :
@@ -296,6 +305,41 @@ Lancer ESLint :
 
 ```bash
 npm run lint
+```
+
+Lancer les tests d'integration (MongoDB en replica set sur le port 27017, base
+`gestion_pfe_itest` videe a chaque execution) :
+
+```bash
+npm run test:integration
+```
+
+La CI GitHub Actions bloque sur le lint, les tests, la couverture de
+`src/states`, les tests d'integration et le deploiement avec test de fumee.
+SonarQube tourne en local ; avec `SONAR_TOKEN` dans l'environnement :
+
+```bash
+scripts/sonar_gate.sh
+```
+
+## Staging Local Et Deploiement
+
+Le staging tourne sur le poste local avec Docker Compose (API sur le port 3001,
+MongoDB 7.0 en replica set, non expose). Ce n'est pas un serveur distant.
+
+```bash
+scripts/deploy.sh
+```
+
+Le script cree `.env.staging` au premier lancement (secret aleatoire, fichier
+ignore par Git), construit une image etiquetee avec le commit, la demarre et
+lance `scripts/smoke_test.sh`. En cas d'echec, il remet l'image precedente.
+Chaque deploiement est ajoute a `deploiements/staging.csv`.
+
+Arreter le staging en gardant ses donnees :
+
+```bash
+ENV_FILE=.env.example docker compose down
 ```
 
 ## Documentation

@@ -1,0 +1,8 @@
+date: 2026-12-04 11:28 CET
+os: macOS 26.6.2 (arm64)
+cpu: Apple M4 Pro
+ram_go: 48
+node: v22.22.0
+npm: 10.9.4
+docker: Docker version 29.8.2, build 7fc2dff
+commit: 5372e3d410a0b11da84d08ea04a1ec9ac25836fa

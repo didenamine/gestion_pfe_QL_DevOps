@@ -18,7 +18,7 @@ export default class UniversityValidator extends IValidator {
     return supervisor.studentsId.map((studentId) => studentId.toString());
   }
 
-  async canValidate(taskId, supervisorId = null) {
+  async canValidate(taskId) {
     const context = await this._loadTaskProject(taskId);
     if (!context) {
       return false;

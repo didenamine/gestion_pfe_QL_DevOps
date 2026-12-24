@@ -1,0 +1,3 @@
+F-08 v0 (MongoDB démarré 45 s après l'API) : pas de rétablissement après 300 s ; redémarrage manuel de l'API nécessaire
+DB connection error: MongooseServerSelectionError: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+Server is running on port 3000

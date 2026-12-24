@@ -1,0 +1,33 @@
+javascript:S6544 | src/events/observers/EmailNotificationObserver.js:16 | Promise-returning method provided where a void return was expected by extended/implemented type 'IEmailObserver'.
+javascript:S6544 | src/events/observers/LogObserver.js:8 | Promise-returning method provided where a void return was expected by extended/implemented type 'ILogObserver'.
+javascript:S6544 | src/events/observers/SMSObserver.js:8 | Promise-returning method provided where a void return was expected by extended/implemented type 'INotificationObserver'.
+javascript:S7773 | src/factories/ProjectFactory.js:16 | Prefer `Number.isNaN` over `isNaN`.
+javascript:S7773 | src/factories/ProjectFactory.js:16 | Prefer `Number.isNaN` over `isNaN`.
+javascript:S7773 | src/factories/ProjectFactory.js:45 | Prefer `Number.isNaN` over `isNaN`.
+javascript:S7773 | src/factories/ProjectFactory.js:45 | Prefer `Number.isNaN` over `isNaN`.
+javascript:S7773 | src/factories/TaskFactory.js:49 | Prefer `Number.isNaN` over `isNaN`.
+javascript:S7773 | src/factories/TaskFactory.js:49 | Prefer `Number.isNaN` over `isNaN`.
+javascript:S7773 | src/modules/Team_A/controllers/dashboard.controller.js:55 | Prefer `Number.parseInt` over `parseInt`.
+javascript:S7773 | src/modules/Team_A/controllers/dashboard.controller.js:56 | Prefer `Number.parseInt` over `parseInt`.
+javascript:S7773 | src/modules/Team_A/controllers/dashboard.controller.js:89 | Prefer `Number.parseInt` over `parseInt`.
+javascript:S7773 | src/modules/Team_A/controllers/dashboard.controller.js:90 | Prefer `Number.parseInt` over `parseInt`.
+javascript:S9383 | src/modules/Authentication/services/auth.service.js:151 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Authentication/services/auth.service.js:173 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Authentication/services/auth.service.js:219 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Authentication/services/auth.service.js:241 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Authentication/services/auth.service.js:285 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Authentication/services/auth.service.js:307 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_A/services/project.service.js:112 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_A/services/project.service.js:312 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_A/services/project.service.js:439 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_A/services/project.service.js:541 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_A/services/sprint.service.js:132 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_A/services/sprint.service.js:190 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_A/services/sprint.service.js:268 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_A/services/sprint.service.js:55 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_B/services/Report.service.js:139 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_B/services/Report.service.js:228 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_B/services/Report.service.js:578 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_B/services/UserStory.service.js:114 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_B/services/UserStory.service.js:477 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+javascript:S9383 | src/modules/Team_B/services/UserStory.service.js:591 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.

@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installation des dépendances
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests automatisés
+        run: npm test
+
+      - name: Couverture de src/states (seuil 100 %)
+        run: npm run test:coverage
+
+      # Non bloquant : des vulnérabilités connues restent à corriger dans main.
+      - name: Audit des dépendances (information)
+        run: npm audit --omit=dev
+        continue-on-error: true
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MONGO_IMAGE: mongo@sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installation des dépendances
+        run: npm ci
+
+      - name: MongoDB en replica set
+        run: |
+          docker run -d --name mongo -p 27017:27017 "$MONGO_IMAGE" --replSet rs0 --bind_ip_all
+          for _ in $(seq 1 30); do
+            docker exec mongo mongosh --quiet --eval '
+              try { rs.status() } catch (e) {
+                rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "localhost:27017" }] })
+              }
+              if (!db.hello().isWritablePrimary) quit(1)' && exit 0
+            sleep 1
+          done
+          docker logs mongo --tail 50
+          exit 1
+
+      - name: Tests d'intégration
+        run: npm run test:integration
+
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Déploiement et test de fumée
+        run: scripts/deploy.sh
+
+      - name: Journaux en cas d'échec
+        if: failure()
+        run: docker compose logs --tail 100
+        env:
+          ENV_FILE: .env.example

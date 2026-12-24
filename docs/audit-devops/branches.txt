@@ -1,0 +1,15 @@
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/authentication
+  remotes/origin/backlog
+  remotes/origin/backlog-contributors
+  remotes/origin/board-page
+  remotes/origin/dashboard
+  remotes/origin/generate-report
+  remotes/origin/last-fixes
+  remotes/origin/last_fixes
+  remotes/origin/main
+  remotes/origin/meeting-calendar
+  remotes/origin/meetings
+  remotes/origin/static-front
+  remotes/origin/team-d-v2

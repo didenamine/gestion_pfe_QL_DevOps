@@ -1,0 +1,188 @@
+
+> mini-projet-backend@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: ITaskState cannot be instantiated directly
+ok 1 - ITaskState cannot be instantiated directly
+  ---
+  duration_ms: 0.784167
+  type: 'test'
+  ...
+# Subtest: ITaskState.canTransitionTo() must be implemented by subclasses
+ok 2 - ITaskState.canTransitionTo() must be implemented by subclasses
+  ---
+  duration_ms: 0.095917
+  type: 'test'
+  ...
+# Subtest: TaskStateManager rejects missing or non-object task arguments
+ok 3 - TaskStateManager rejects missing or non-object task arguments
+  ---
+  duration_ms: 0.126333
+  type: 'test'
+  ...
+# Subtest: TaskStateManager rejects task objects without a status property
+ok 4 - TaskStateManager rejects task objects without a status property
+  ---
+  duration_ms: 0.11725
+  type: 'test'
+  ...
+# Subtest: LSP: all concrete states are substitutable for ITaskState
+ok 5 - LSP: all concrete states are substitutable for ITaskState
+  ---
+  duration_ms: 0.396833
+  type: 'test'
+  ...
+# Subtest: TaskStateManager enforces allowed transitions
+ok 6 - TaskStateManager enforces allowed transitions
+  ---
+  duration_ms: 0.125625
+  type: 'test'
+  ...
+# Subtest: TaskStateManager validates transitions without mutating the task
+ok 7 - TaskStateManager validates transitions without mutating the task
+  ---
+  duration_ms: 0.052625
+  type: 'test'
+  ...
+# Subtest: TaskStateManager blocks forbidden transitions
+ok 8 - TaskStateManager blocks forbidden transitions
+  ---
+  duration_ms: 0.265041
+  type: 'test'
+  ...
+# Subtest: TaskStateManager rejects unknown statuses
+ok 9 - TaskStateManager rejects unknown statuses
+  ---
+  duration_ms: 0.06225
+  type: 'test'
+  ...
+# Subtest: TaskStateManager rejects blank target status
+ok 10 - TaskStateManager rejects blank target status
+  ---
+  duration_ms: 0.0405
+  type: 'test'
+  ...
+# Subtest: computeIsSprintChanging returns a falsy value when sprintId is undefined
+ok 11 - computeIsSprintChanging returns a falsy value when sprintId is undefined
+  ---
+  duration_ms: 0.881209
+  type: 'test'
+  ...
+# Subtest: computeIsSprintChanging is false when the same id is represented by strings
+ok 12 - computeIsSprintChanging is false when the same id is represented by strings
+  ---
+  duration_ms: 0.141833
+  type: 'test'
+  ...
+# Subtest: computeIsSprintChanging is true when the ids differ
+ok 13 - computeIsSprintChanging is true when the ids differ
+  ---
+  duration_ms: 0.051042
+  type: 'test'
+  ...
+# Subtest: computeIsSprintChanging compares ObjectId-like values through String conversion
+ok 14 - computeIsSprintChanging compares ObjectId-like values through String conversion
+  ---
+  duration_ms: 0.053167
+  type: 'test'
+  ...
+# Subtest: assertSprintBelongsToProject accepts a sprint from the same project
+ok 15 - assertSprintBelongsToProject accepts a sprint from the same project
+  ---
+  duration_ms: 0.085625
+  type: 'test'
+  ...
+# Subtest: assertSprintBelongsToProject rejects a sprint from another project with 403
+ok 16 - assertSprintBelongsToProject rejects a sprint from another project with 403
+  ---
+  duration_ms: 0.15425
+  type: 'test'
+  ...
+# Subtest: assertSprintBelongsToProject preserves the caller-supplied message
+ok 17 - assertSprintBelongsToProject preserves the caller-supplied message
+  ---
+  duration_ms: 0.095583
+  type: 'test'
+  ...
+# Subtest: assertValidDateRange rejects a due date before the start date with 400
+ok 18 - assertValidDateRange rejects a due date before the start date with 400
+  ---
+  duration_ms: 0.052
+  type: 'test'
+  ...
+# Subtest: assertValidDateRange rejects a due date equal to the start date with 400
+ok 19 - assertValidDateRange rejects a due date equal to the start date with 400
+  ---
+  duration_ms: 0.200625
+  type: 'test'
+  ...
+# Subtest: assertValidDateRange accepts a due date after the start date
+ok 20 - assertValidDateRange accepts a due date after the start date
+  ---
+  duration_ms: 0.225708
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields returns an empty object when every field is undefined
+ok 21 - buildUpdateFields returns an empty object when every field is undefined
+  ---
+  duration_ms: 0.401792
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields updates only the single supplied field
+ok 22 - buildUpdateFields updates only the single supplied field
+  ---
+  duration_ms: 0.085167
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields updates multiple supplied fields
+ok 23 - buildUpdateFields updates multiple supplied fields
+  ---
+  duration_ms: 0.034708
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields preserves an empty description string
+ok 24 - buildUpdateFields preserves an empty description string
+  ---
+  duration_ms: 0.027042
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields preserves a zero story point estimate
+ok 25 - buildUpdateFields preserves a zero story point estimate
+  ---
+  duration_ms: 0.026083
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields converts a supplied start date to a Date object
+ok 26 - buildUpdateFields converts a supplied start date to a Date object
+  ---
+  duration_ms: 0.663833
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields converts a supplied due date to a Date object
+ok 27 - buildUpdateFields converts a supplied due date to a Date object
+  ---
+  duration_ms: 0.060833
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields passes sprintId through unchanged
+ok 28 - buildUpdateFields passes sprintId through unchanged
+  ---
+  duration_ms: 0.040125
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields does not leak existing values for omitted fields
+ok 29 - buildUpdateFields does not leak existing values for omitted fields
+  ---
+  duration_ms: 0.035416
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.558083

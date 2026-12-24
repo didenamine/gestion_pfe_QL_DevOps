@@ -1,0 +1,15 @@
+45b4624|Mohamed Ali Hosni|2026-03-29|Merge pull request #21 from MA-Hosni/dashboard
+e6a0810|Mohamed Ali Hosni|2026-02-01|Merge pull request #17 from MA-Hosni/last_fixes
+6c59ad6|Mohamed Ali Hosni|2026-02-01|Merge pull request #16 from MA-Hosni/last-fixes
+334d953|Mohamed Ali Hosni|2026-02-01|Merge pull request #15 from MA-Hosni/team-d-v2
+f4560fd|Mohamed Ali Hosni|2025-12-07|Merge pull request #14 from MA-Hosni/Weddou-dummy-branch Update README with Team C deadlines
+bfabbf8|Mohamed Ali Hosni|2025-12-07|Merge pull request #13 from MA-Hosni/team-d-v2 adding deadlines to readme file
+84852a4|Mohamed Ali Hosni|2025-12-07|Merge pull request #12 from MA-Hosni/team-d-v2 last fixed, adding the only access for university supervisors
+314069d|Mohamed Ali Hosni|2025-12-07|Add CRUD operations for User Stories and Reports in Postman collections; update README with deadlines
+073c6d7|ghayaammari|2025-12-06|merge main on gerer report
+7e98e97|mohamed ali|2025-12-03|Merge branch 'main' into gere_us
+e9829a7|Mohamed Ali Hosni|2025-11-25|Merge branch 'gere_us'
+de4a1f1|Mohamed Ali Hosni|2025-11-25|Merge branch 'hosni' implemented sprint routes,controllers and services for Team A module
+ce55cab|Mohamed Ali Hosni|2025-11-24|Merge branch 'team-d' we must merge works from team-d into main branch
+c5fe828|Mohamed Ali Hosni|2025-11-24|Merge branch 'diden'
+c3f4f31|Mohamed Ali Hosni|2025-11-24|Merge branch 'hosni'

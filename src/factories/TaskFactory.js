@@ -46,7 +46,7 @@ export class TaskFactory {
     }
     const start = new Date(startDate);
     const due   = new Date(dueDate);
-    if (isNaN(start.getTime()) || isNaN(due.getTime())) {
+    if (Number.isNaN(start.getTime()) || Number.isNaN(due.getTime())) {
       const err = new Error("UserStory dates must be valid ISO dates"); err.status = 400; throw err;
     }
     if (due <= start) {

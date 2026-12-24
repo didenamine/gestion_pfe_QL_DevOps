@@ -1,0 +1,104 @@
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+10:37:34.434 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+10:37:34.436 INFO  Project root configuration file: NONE
+10:37:34.455 INFO  SonarScanner CLI 8.5.0.16571
+10:37:34.473 INFO  Linux 7.0.14-linuxkit amd64
+10:37:35.581 INFO  Communicating with SonarQube Community Build 26.10.0.133078
+10:37:35.582 INFO  JRE provisioning: os[linux], arch[x86_64]
+10:37:37.960 INFO  Starting SonarScanner Engine...
+10:37:37.960 INFO  Java 21.0.12.1 Eclipse Adoptium (64-bit)
+10:37:39.321 INFO  Load global settings
+10:37:39.533 INFO  Load global settings (done) | time=210ms
+10:37:39.537 INFO  Server id: 147B411E-AaFV9bF3HAePLDomYIIt
+10:37:39.576 INFO  Loading required plugins
+10:37:39.576 INFO  Load plugins index
+10:37:39.597 INFO  Load plugins index (done) | time=21ms
+10:37:39.598 INFO  Load/download plugins
+10:37:39.850 INFO  Load/download plugins (done) | time=251ms
+10:37:40.232 INFO  Load project settings for component key: 'gestion_pfe'
+10:37:40.261 INFO  Process project properties
+10:37:40.275 INFO  Process project properties (done) | time=14ms
+10:37:40.285 INFO  Project key: gestion_pfe
+10:37:40.286 INFO  Base dir: /usr/src
+10:37:40.286 INFO  Working dir: /tmp/.scannerwork
+10:37:40.453 INFO  Load quality profiles
+10:37:40.484 INFO  Load quality profiles (done) | time=32ms
+10:37:40.537 INFO  Load active rules
+10:37:40.753 INFO  Load active rules (done) | time=215ms
+10:37:40.772 INFO  Load analysis cache
+10:37:40.781 INFO  Load analysis cache (404) | time=9ms
+10:37:40.910 INFO  Preprocessing files...
+10:37:41.021 INFO  1 language detected in 100 preprocessed files (done) | time=110ms
+10:37:41.022 INFO  0 files ignored because of inclusion/exclusion patterns
+10:37:41.027 INFO  Loading plugins for detected languages
+10:37:41.028 INFO  Load/download plugins
+10:37:41.624 INFO  Load/download plugins (done) | time=596ms
+10:37:41.797 INFO  Load project repositories
+10:37:41.808 INFO  Load project repositories (done) | time=11ms
+10:37:41.851 INFO  Indexing files...
+10:37:41.851 INFO  Project configuration:
+10:37:41.851 INFO    Excluded sources: node_modules/**
+10:37:41.873 INFO  100 files indexed (done) | time=21ms
+10:37:41.875 INFO  Quality profile for js: Sonar way core
+10:37:41.876 INFO  ------------- Run sensors on module gestion_pfe
+10:37:41.933 INFO  Load metrics repository
+10:37:41.960 INFO  Load metrics repository (done) | time=27ms
+10:37:42.489 INFO  Reflections took 90 ms to scan 1 urls, producing 30 keys and 303 values
+10:37:42.589 INFO  Sensor IaC YAML File Type Classification Sensor [iac]
+10:37:42.600 INFO  Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=9ms
+10:37:42.600 INFO  Sensor IaC hadolint report Sensor [iac]
+10:37:42.600 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+10:37:42.600 INFO  Sensor Java Config Sensor [iac]
+10:37:42.601 INFO  There are no files to be analyzed for the Java language
+10:37:42.601 INFO  Sensor Java Config Sensor [iac] (done) | time=0ms
+10:37:42.601 INFO  Sensor IaC Docker Sensor [iac]
+10:37:42.612 INFO  There are no files to be analyzed for the Docker language
+10:37:42.612 INFO  Sensor IaC Docker Sensor [iac] (done) | time=8ms
+10:37:42.613 INFO  Sensor HTML [web]
+10:37:42.620 INFO  Sensor HTML [web] (done) | time=9ms
+10:37:42.620 INFO  Sensor TextAndSecretsSensor [text]
+10:37:42.639 INFO  Available processors: 14
+10:37:42.639 INFO  Using 14 threads for analysis.
+10:37:42.945 INFO  Start fetching files for the text and secrets analysis
+10:37:42.983 INFO  Using Git CLI to retrieve dirty files
+10:37:43.015 WARN  Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+10:37:43.016 INFO  Starting the text and secrets analysis
+10:37:43.018 INFO  100 source files to be analyzed for the text and secrets analysis
+10:37:43.495 INFO  100/100 source files have been analyzed for the text and secrets analysis
+10:37:43.511 INFO  Sensor TextAndSecretsSensor [text] (done) | time=889ms
+10:37:43.521 INFO  ------------- Run sensors on project
+10:37:43.706 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript]
+10:37:43.885 INFO  Detected os: Linux arch: amd64 alpine: false. Platform: LINUX_X64
+10:37:43.886 INFO  Deploy location /opt/sonar-scanner/.sonar/js/node-runtime, tagetRuntime: /opt/sonar-scanner/.sonar/js/node-runtime/node,  version: /opt/sonar-scanner/.sonar/js/node-runtime/version.txt
+10:37:45.714 INFO  Using embedded Node.js runtime.
+10:37:45.715 INFO  Using Node.js executable: '/opt/sonar-scanner/.sonar/js/node-runtime/node'.
+10:37:47.603 INFO  Memory configuration: OS (7933 MB), Node.js (2240 MB).
+10:37:47.616 INFO  gRPC analyze-project server listening on 127.0.0.1:46591
+10:37:47.844 INFO  Plugin version: [14.0.0.46108]
+10:37:48.986 INFO  Found 0 tsconfig.json file(s): []
+10:37:53.764 INFO  100 source files to be analyzed
+10:37:53.766 INFO  Analyzing 100 file(s) using default options [lib: lib.esnext.d.ts, lib.dom.d.ts]
+10:37:53.767 INFO  100/100 source files have been analyzed
+10:37:53.781 INFO  Hit the cache for 0 out of 100
+10:37:53.784 INFO  Miss the cache for 100 out of 100: ANALYSIS_MODE_INELIGIBLE [100/100]
+10:37:53.785 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=10078ms
+10:37:53.785 INFO  Sensor IaC Project Sensor [iac]
+10:37:53.792 INFO  Sensor IaC Project Sensor [iac] (done) | time=7ms
+10:37:53.792 INFO  Sensor Zero Coverage Sensor
+10:37:53.816 INFO  Sensor Zero Coverage Sensor (done) | time=23ms
+10:37:53.817 INFO  ------------- Gather SCA dependencies on project
+10:37:53.883 INFO  Dependency analysis skipped
+10:37:53.886 INFO  SCM Publisher is disabled
+10:37:53.901 INFO  CPD Executor 29 files had no CPD blocks
+10:37:53.901 INFO  CPD Executor Calculating CPD for 70 files
+10:37:53.946 INFO  CPD Executor CPD calculation finished (done) | time=45ms
+10:37:54.111 INFO  Analysis report generated in 151ms, dir size=1.1 MB
+10:37:54.189 INFO  Analysis report compressed in 76ms, zip size=555.7 kB
+10:37:54.383 INFO  Analysis report uploaded in 194ms
+10:37:54.387 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://host.docker.internal:9000/dashboard?id=gestion_pfe
+10:37:54.387 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+10:37:54.388 INFO  More about the report processing at http://host.docker.internal:9000/api/ce/task?id=93bc38d1-46c3-4bc8-9c2f-173df5e5cc8f
+10:37:54.544 INFO  Analysis total time: 16.534 s
+10:37:54.546 INFO  SonarScanner Engine completed successfully
+10:37:54.565 INFO  EXECUTION SUCCESS
+10:37:54.566 INFO  Total time: 20.134s
