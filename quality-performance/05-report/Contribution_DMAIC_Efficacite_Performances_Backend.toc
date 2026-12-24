@@ -1,0 +1,22 @@
+\contentsline {section}{Résumé exécutif}{3}{}%
+\contentsline {section}{\numberline {1}Contexte, périmètre et architecture backend}{3}{}%
+\contentsline {subsection}{\numberline {1.1}Référence Git et gouvernance}{3}{}%
+\contentsline {subsection}{\numberline {1.2}Périmètre ISO/IEC 25010 et place des métriques orientées objet}{4}{}%
+\contentsline {subsection}{\numberline {1.3}Architecture backend et parcours étudiés}{4}{}%
+\contentsline {section}{\numberline {2}Phase MEASURE --- Mesures initiales (\texttt {v0-baseline})}{5}{}%
+\contentsline {subsection}{\numberline {2.1}Environnement expérimental et jeux de données}{5}{}%
+\contentsline {subsection}{\numberline {2.2}Métriques orientées objet (CK) et structurelles}{5}{}%
+\contentsline {subsection}{\numberline {2.3}Mesures initiales : comportement temporel, ressources et capacité}{5}{}%
+\contentsline {subsection}{\numberline {2.4}Profilage CPU V8 et plans d'exécution MongoDB initiaux}{6}{}%
+\contentsline {section}{\numberline {3}Phase ANALYZE --- Diagnostic, Pareto, Ishikawa et hotspots}{7}{}%
+\contentsline {subsection}{\numberline {3.1}Analyse de Pareto}{7}{}%
+\contentsline {subsection}{\numberline {3.2}Diagramme d'Ishikawa}{7}{}%
+\contentsline {subsection}{\numberline {3.3}Hotspots identifiés et lien avec les métriques OO}{8}{}%
+\contentsline {section}{\numberline {4}Phase IMPROVE --- Optimisations appliquées}{8}{}%
+\contentsline {section}{\numberline {5}Phase CONTROL --- Mesures finales et comparaison avant/après}{9}{}%
+\contentsline {subsection}{\numberline {5.1}Comparaison du comportement temporel}{9}{}%
+\contentsline {subsection}{\numberline {5.2}Comparaison de la capacité multi-volumes}{11}{}%
+\contentsline {subsection}{\numberline {5.3}Ressources, stabilité mémoire, profilage CPU et MongoDB}{12}{}%
+\contentsline {subsection}{\numberline {5.4}Plan de contrôle continu}{13}{}%
+\contentsline {section}{\numberline {6}Synthèse, limites et perspectives}{13}{}%
+\contentsline {section}{\numberline {A}Traçabilité des artefacts et commandes clés}{14}{}%

@@ -127,11 +127,13 @@ export const getUserStories = async (projectId) => {
     }
 
     // 1️⃣ Vérifier que le projet existe
-    const project = await Project.findOne({ _id: projectId, deletedAt: null }).populate({
-      path: 'sprints',
-      match: { deletedAt: null }, // ignorer les sprints supprimés
-      select: '_id title orderIndex'
-    });
+    const project = await Project.findOne({ _id: projectId, deletedAt: null })
+      .populate({
+        path: 'sprints',
+        match: { deletedAt: null }, // ignorer les sprints supprimés
+        select: '_id title orderIndex'
+      })
+      .lean();
 
     if (!project) {
       return {
@@ -161,7 +163,8 @@ export const getUserStories = async (projectId) => {
         path: 'sprintId',
         select: 'title'
       })
-      .sort({ startDate: 1 }); // optionnel : trier par date de début
+      .sort({ startDate: 1 })
+      .lean();
 
     return {
       success: true,

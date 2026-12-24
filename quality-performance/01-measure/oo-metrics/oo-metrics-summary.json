@@ -1,0 +1,1615 @@
+{
+  "totalFilesInSrc": 98,
+  "totalClasses": 22,
+  "totalClassMethodsWithCtor": 74,
+  "totalClassMethodsNoCtor": 65,
+  "meanMethodsPerClass": 3.36,
+  "statelessClassesCount": 17,
+  "statefulClassesCount": 5,
+  "maxDit": 2,
+  "maxNoc": 4,
+  "dependencyCyclesCount": 0,
+  "dependencyCycles": [],
+  "totalModuleFunctionsAnalyzed": 179,
+  "top10ComplexModuleFunctions": [
+    {
+      "file": "src/modules/Team_B/services/UserStory.service.js",
+      "name": "updateUserStory",
+      "line": 286,
+      "cc": 28,
+      "cognitive": 30,
+      "loc": 194
+    },
+    {
+      "file": "src/modules/Team_D/services/meeting.service.js",
+      "name": "updateMeeting",
+      "line": 87,
+      "cc": 14,
+      "cognitive": 25,
+      "loc": 44
+    },
+    {
+      "file": "src/modules/Team_D/services/meeting.service.js",
+      "name": "createMeeting",
+      "line": 14,
+      "cc": 14,
+      "cognitive": 21,
+      "loc": 68
+    },
+    {
+      "file": "src/modules/Team_A/services/project.service.js",
+      "name": "createProject",
+      "line": 6,
+      "cc": 13,
+      "cognitive": 20,
+      "loc": 109
+    },
+    {
+      "file": "src/modules/Team_A/services/sprint.service.js",
+      "name": "updateSprint",
+      "line": 59,
+      "cc": 15,
+      "cognitive": 18,
+      "loc": 76
+    },
+    {
+      "file": "src/modules/Team_D/services/meeting.service.js",
+      "name": "changeReference",
+      "line": 298,
+      "cc": 11,
+      "cognitive": 16,
+      "loc": 41
+    },
+    {
+      "file": "src/modules/Team_A/services/dashboard.service.js",
+      "name": "fetchProjectEvents",
+      "line": 278,
+      "cc": 1,
+      "cognitive": 15,
+      "loc": 153
+    },
+    {
+      "file": "src/modules/Team_D/services/meeting.service.js",
+      "name": "listMeetingsByReference",
+      "line": 262,
+      "cc": 9,
+      "cognitive": 14,
+      "loc": 31
+    },
+    {
+      "file": "src/modules/Authentication/services/auth.service.js",
+      "name": "registerStudent",
+      "line": 16,
+      "cc": 13,
+      "cognitive": 13,
+      "loc": 161
+    },
+    {
+      "file": "src/modules/Team_B/services/Report.service.js",
+      "name": "createReport",
+      "line": 16,
+      "cc": 10,
+      "cognitive": 10,
+      "loc": 126
+    }
+  ],
+  "classes": [
+    {
+      "className": "EventBus",
+      "file": "src/events/EventBus.js",
+      "superClass": "",
+      "instanceFieldsCount": 1,
+      "isStateless": false,
+      "wmc1": 4,
+      "wmcNoCtor": 3,
+      "wmcCC": 7,
+      "totalCognitive": 3,
+      "dit": 0,
+      "noc": 0,
+      "cboClasses": 0,
+      "cboInternalModules": 0,
+      "cboTotalEfferent": 0,
+      "fanInFiles": 2,
+      "rfc": 12,
+      "remoteCallsCount": 8,
+      "lcom1": 0,
+      "lcom4": 1,
+      "loc": 35,
+      "methods": [
+        {
+          "name": "constructor",
+          "isConstructor": true,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [
+            "_listeners"
+          ],
+          "externalCalls": []
+        },
+        {
+          "name": "subscribe",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 2,
+          "cognitive": 1,
+          "loc": 7,
+          "fieldsUsed": [
+            "_listeners"
+          ],
+          "externalCalls": [
+            "this._listeners.has",
+            "this._listeners.set",
+            "this._listeners.get",
+            "console.log"
+          ]
+        },
+        {
+          "name": "unsubscribe",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 2,
+          "cognitive": 1,
+          "loc": 5,
+          "fieldsUsed": [
+            "_listeners"
+          ],
+          "externalCalls": [
+            "this._listeners.has",
+            "this._listeners.get"
+          ]
+        },
+        {
+          "name": "publish",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 2,
+          "cognitive": 1,
+          "loc": 15,
+          "fieldsUsed": [
+            "_listeners"
+          ],
+          "externalCalls": [
+            "console.log",
+            "this._listeners.has",
+            "this._listeners.get",
+            "Promise.all",
+            "Promise.resolve",
+            "observer.notify",
+            "console.error"
+          ]
+        }
+      ],
+      "coupledTargets": []
+    },
+    {
+      "className": "IEventObserver",
+      "file": "src/events/IEventObserver.js",
+      "superClass": "",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 1,
+      "wmcNoCtor": 1,
+      "wmcCC": 1,
+      "totalCognitive": 0,
+      "dit": 0,
+      "noc": 3,
+      "cboClasses": 0,
+      "cboInternalModules": 0,
+      "cboTotalEfferent": 0,
+      "fanInFiles": 3,
+      "rfc": 1,
+      "remoteCallsCount": 0,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 7,
+      "methods": [
+        {
+          "name": "notify",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 5,
+          "fieldsUsed": [],
+          "externalCalls": []
+        }
+      ],
+      "coupledTargets": []
+    },
+    {
+      "className": "IEmailObserver",
+      "file": "src/events/interfaces/IEmailObserver.js",
+      "superClass": "IEventObserver",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 2,
+      "wmcNoCtor": 2,
+      "wmcCC": 2,
+      "totalCognitive": 0,
+      "dit": 1,
+      "noc": 1,
+      "cboClasses": 1,
+      "cboInternalModules": 1,
+      "cboTotalEfferent": 1,
+      "fanInFiles": 1,
+      "rfc": 2,
+      "remoteCallsCount": 0,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 13,
+      "methods": [
+        {
+          "name": "notify",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 5,
+          "fieldsUsed": [],
+          "externalCalls": []
+        },
+        {
+          "name": "getSupportedEmailEvents",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 5,
+          "fieldsUsed": [],
+          "externalCalls": []
+        }
+      ],
+      "coupledTargets": [
+        "src/events/IEventObserver.js"
+      ]
+    },
+    {
+      "className": "ILogObserver",
+      "file": "src/events/interfaces/ILogObserver.js",
+      "superClass": "IEventObserver",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 2,
+      "wmcNoCtor": 2,
+      "wmcCC": 2,
+      "totalCognitive": 0,
+      "dit": 1,
+      "noc": 1,
+      "cboClasses": 1,
+      "cboInternalModules": 1,
+      "cboTotalEfferent": 1,
+      "fanInFiles": 1,
+      "rfc": 2,
+      "remoteCallsCount": 0,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 11,
+      "methods": [
+        {
+          "name": "notify",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 5,
+          "fieldsUsed": [],
+          "externalCalls": []
+        },
+        {
+          "name": "getLogLevel",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": []
+        }
+      ],
+      "coupledTargets": [
+        "src/events/IEventObserver.js"
+      ]
+    },
+    {
+      "className": "INotificationObserver",
+      "file": "src/events/interfaces/INotificationObserver.js",
+      "superClass": "IEventObserver",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 2,
+      "wmcNoCtor": 2,
+      "wmcCC": 2,
+      "totalCognitive": 0,
+      "dit": 1,
+      "noc": 1,
+      "cboClasses": 1,
+      "cboInternalModules": 1,
+      "cboTotalEfferent": 1,
+      "fanInFiles": 1,
+      "rfc": 2,
+      "remoteCallsCount": 0,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 11,
+      "methods": [
+        {
+          "name": "notify",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 5,
+          "fieldsUsed": [],
+          "externalCalls": []
+        },
+        {
+          "name": "getChannel",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": []
+        }
+      ],
+      "coupledTargets": [
+        "src/events/IEventObserver.js"
+      ]
+    },
+    {
+      "className": "EmailNotificationObserver",
+      "file": "src/events/observers/EmailNotificationObserver.js",
+      "superClass": "IEmailObserver",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 2,
+      "wmcNoCtor": 2,
+      "wmcCC": 5,
+      "totalCognitive": 1,
+      "dit": 2,
+      "noc": 0,
+      "cboClasses": 1,
+      "cboInternalModules": 2,
+      "cboTotalEfferent": 2,
+      "fanInFiles": 1,
+      "rfc": 5,
+      "remoteCallsCount": 3,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 37,
+      "methods": [
+        {
+          "name": "getSupportedEmailEvents",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 7,
+          "fieldsUsed": [],
+          "externalCalls": []
+        },
+        {
+          "name": "notify",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 4,
+          "cognitive": 1,
+          "loc": 27,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "sendVerificationEmail",
+            "sendPasswordResetEmail",
+            "console.warn"
+          ]
+        }
+      ],
+      "coupledTargets": [
+        "src/events/interfaces/IEmailObserver.js",
+        "src/shared/services/email.service.js"
+      ]
+    },
+    {
+      "className": "LogObserver",
+      "file": "src/events/observers/LogObserver.js",
+      "superClass": "ILogObserver",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 2,
+      "wmcNoCtor": 2,
+      "wmcCC": 6,
+      "totalCognitive": 2,
+      "dit": 2,
+      "noc": 0,
+      "cboClasses": 1,
+      "cboInternalModules": 1,
+      "cboTotalEfferent": 1,
+      "fanInFiles": 1,
+      "rfc": 4,
+      "remoteCallsCount": 2,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 36,
+      "methods": [
+        {
+          "name": "getLogLevel",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": []
+        },
+        {
+          "name": "notify",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 5,
+          "cognitive": 2,
+          "loc": 30,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "console.log",
+            "console.warn"
+          ]
+        }
+      ],
+      "coupledTargets": [
+        "src/events/interfaces/ILogObserver.js"
+      ]
+    },
+    {
+      "className": "SMSObserver",
+      "file": "src/events/observers/SMSObserver.js",
+      "superClass": "INotificationObserver",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 2,
+      "wmcNoCtor": 2,
+      "wmcCC": 6,
+      "totalCognitive": 2,
+      "dit": 2,
+      "noc": 0,
+      "cboClasses": 1,
+      "cboInternalModules": 1,
+      "cboTotalEfferent": 1,
+      "fanInFiles": 1,
+      "rfc": 4,
+      "remoteCallsCount": 2,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 35,
+      "methods": [
+        {
+          "name": "getChannel",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": []
+        },
+        {
+          "name": "notify",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 5,
+          "cognitive": 2,
+          "loc": 29,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "console.log",
+            "console.warn"
+          ]
+        }
+      ],
+      "coupledTargets": [
+        "src/events/interfaces/INotificationObserver.js"
+      ]
+    },
+    {
+      "className": "ProjectFactory",
+      "file": "src/factories/ProjectFactory.js",
+      "superClass": "",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 3,
+      "wmcNoCtor": 3,
+      "wmcCC": 22,
+      "totalCognitive": 19,
+      "dit": 0,
+      "noc": 0,
+      "cboClasses": 0,
+      "cboInternalModules": 3,
+      "cboTotalEfferent": 3,
+      "fanInFiles": 3,
+      "rfc": 16,
+      "remoteCallsCount": 13,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 89,
+      "methods": [
+        {
+          "name": "create",
+          "isConstructor": false,
+          "isStatic": true,
+          "cc": 7,
+          "cognitive": 6,
+          "loc": 25,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "title.trim",
+            "start.getTime",
+            "end.getTime",
+            "description.trim",
+            "contributors.map"
+          ]
+        },
+        {
+          "name": "createSprint",
+          "isConstructor": false,
+          "isStatic": true,
+          "cc": 9,
+          "cognitive": 8,
+          "loc": 39,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "title.trim",
+            "goal.trim",
+            "sStart.getTime",
+            "sEnd.getTime",
+            "sStart.toISOString",
+            "sEnd.toISOString"
+          ]
+        },
+        {
+          "name": "createReport",
+          "isConstructor": false,
+          "isStatic": true,
+          "cc": 6,
+          "cognitive": 5,
+          "loc": 20,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "Number.isInteger",
+            "notes.trim",
+            "filePath.trim"
+          ]
+        }
+      ],
+      "coupledTargets": [
+        "src/modules/Team_A/models/project.model.js",
+        "src/modules/Team_A/models/sprint.model.js",
+        "src/modules/Team_B/models/report.model.js"
+      ]
+    },
+    {
+      "className": "TaskFactory",
+      "file": "src/factories/TaskFactory.js",
+      "superClass": "",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 2,
+      "wmcNoCtor": 2,
+      "wmcCC": 15,
+      "totalCognitive": 13,
+      "dit": 0,
+      "noc": 0,
+      "cboClasses": 0,
+      "cboInternalModules": 2,
+      "cboTotalEfferent": 2,
+      "fanInFiles": 1,
+      "rfc": 13,
+      "remoteCallsCount": 11,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 58,
+      "methods": [
+        {
+          "name": "create",
+          "isConstructor": false,
+          "isStatic": true,
+          "cc": 6,
+          "cognitive": 5,
+          "loc": 22,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "title.trim",
+            "VALID_STATUSES.includes",
+            "VALID_STATUSES.join",
+            "VALID_PRIORITIES_TASK.includes",
+            "VALID_PRIORITIES_TASK.join",
+            "description.trim"
+          ]
+        },
+        {
+          "name": "createUserStory",
+          "isConstructor": false,
+          "isStatic": true,
+          "cc": 9,
+          "cognitive": 8,
+          "loc": 32,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "storyName.trim",
+            "VALID_PRIORITIES_US.includes",
+            "VALID_PRIORITIES_US.join",
+            "start.getTime",
+            "due.getTime",
+            "description.trim"
+          ]
+        }
+      ],
+      "coupledTargets": [
+        "src/modules/Team_C/models/task.model.js",
+        "src/modules/Team_B/models/UserStory.model.js"
+      ]
+    },
+    {
+      "className": "ProjectFacade",
+      "file": "src/modules/facades/ProjectFacade.js",
+      "superClass": "",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 21,
+      "wmcNoCtor": 21,
+      "wmcCC": 21,
+      "totalCognitive": 0,
+      "dit": 0,
+      "noc": 1,
+      "cboClasses": 0,
+      "cboInternalModules": 5,
+      "cboTotalEfferent": 5,
+      "fanInFiles": 0,
+      "rfc": 42,
+      "remoteCallsCount": 21,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 88,
+      "methods": [
+        {
+          "name": "bootstrapProject",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "projectService.createProject"
+          ]
+        },
+        {
+          "name": "addSprint",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "sprintService.createSprint"
+          ]
+        },
+        {
+          "name": "assignTask",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "taskService.createTask"
+          ]
+        },
+        {
+          "name": "validateTask",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 6,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "taskService.updateTaskStatus"
+          ]
+        },
+        {
+          "name": "generateReport",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "reportService.createReport"
+          ]
+        },
+        {
+          "name": "getProject",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "projectService.getProject"
+          ]
+        },
+        {
+          "name": "updateProject",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "projectService.updateProject"
+          ]
+        },
+        {
+          "name": "deleteProject",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "projectService.deleteProject"
+          ]
+        },
+        {
+          "name": "getStudentsWithoutProject",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "projectService.getStudentsWithoutProject"
+          ]
+        },
+        {
+          "name": "addContributors",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "projectService.addContributors"
+          ]
+        },
+        {
+          "name": "removeContributors",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "projectService.removeContributors"
+          ]
+        },
+        {
+          "name": "getAllTasks",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "taskService.getAllTasks"
+          ]
+        },
+        {
+          "name": "getTaskById",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "taskService.getTaskById"
+          ]
+        },
+        {
+          "name": "deleteTask",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "taskService.deleteTask"
+          ]
+        },
+        {
+          "name": "getAllTasksForCompSupervisor",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "taskService.getAllTasksForCompSupvisor"
+          ]
+        },
+        {
+          "name": "getAllTasksForUnivSupervisor",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "taskService.getAllTasksForUnivSupervisor"
+          ]
+        },
+        {
+          "name": "getAllTasksForUserStory",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "taskService.getAllTasksForUserStory"
+          ]
+        },
+        {
+          "name": "validateTaskStatus",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "taskService.validateTaskStatus"
+          ]
+        },
+        {
+          "name": "makeFullReport",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "taskService.makeFullReport"
+          ]
+        },
+        {
+          "name": "makeSprintReport",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "taskService.makeSprintReport"
+          ]
+        },
+        {
+          "name": "getTaskHistory",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "taskHistoryService.getTaskHistory"
+          ]
+        }
+      ],
+      "coupledTargets": [
+        "src/modules/Team_A/services/project.service.js",
+        "src/modules/Team_A/services/sprint.service.js",
+        "src/modules/Team_C/services/task.service.js",
+        "src/modules/Team_C/services/taskHistory.service.js",
+        "src/modules/Team_B/services/Report.service.js"
+      ]
+    },
+    {
+      "className": "ArchivableProjectFacade",
+      "file": "src/modules/facades/ProjectFacade.js",
+      "superClass": "ProjectFacade",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 1,
+      "wmcNoCtor": 1,
+      "wmcCC": 2,
+      "totalCognitive": 1,
+      "dit": 1,
+      "noc": 0,
+      "cboClasses": 1,
+      "cboInternalModules": 2,
+      "cboTotalEfferent": 2,
+      "fanInFiles": 0,
+      "rfc": 3,
+      "remoteCallsCount": 2,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 26,
+      "methods": [
+        {
+          "name": "archiveProject",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 2,
+          "cognitive": 1,
+          "loc": 24,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "Project.findOne",
+            "project.save"
+          ]
+        }
+      ],
+      "coupledTargets": [
+        "class:ProjectFacade",
+        "src/modules/Team_A/models/project.model.js"
+      ]
+    },
+    {
+      "className": "DoneState",
+      "file": "src/states/DoneState.js",
+      "superClass": "ITaskState",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 2,
+      "wmcNoCtor": 1,
+      "wmcCC": 2,
+      "totalCognitive": 0,
+      "dit": 1,
+      "noc": 0,
+      "cboClasses": 1,
+      "cboInternalModules": 2,
+      "cboTotalEfferent": 2,
+      "fanInFiles": 1,
+      "rfc": 3,
+      "remoteCallsCount": 1,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 9,
+      "methods": [
+        {
+          "name": "constructor",
+          "isConstructor": true,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "super()"
+          ]
+        },
+        {
+          "name": "canTransitionTo",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": []
+        }
+      ],
+      "coupledTargets": [
+        "src/states/ITaskState.js",
+        "src/states/taskStatuses.js"
+      ]
+    },
+    {
+      "className": "ITaskState",
+      "file": "src/states/ITaskState.js",
+      "superClass": "",
+      "instanceFieldsCount": 1,
+      "isStateless": false,
+      "wmc1": 4,
+      "wmcNoCtor": 3,
+      "wmcCC": 6,
+      "totalCognitive": 2,
+      "dit": 0,
+      "noc": 4,
+      "cboClasses": 0,
+      "cboInternalModules": 0,
+      "cboTotalEfferent": 0,
+      "fanInFiles": 4,
+      "rfc": 4,
+      "remoteCallsCount": 0,
+      "lcom1": 1,
+      "lcom4": 1,
+      "loc": 26,
+      "methods": [
+        {
+          "name": "constructor",
+          "isConstructor": true,
+          "isStatic": false,
+          "cc": 2,
+          "cognitive": 1,
+          "loc": 6,
+          "fieldsUsed": [
+            "name"
+          ],
+          "externalCalls": []
+        },
+        {
+          "name": "getStatus",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [
+            "name"
+          ],
+          "externalCalls": []
+        },
+        {
+          "name": "canTransitionTo",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": []
+        },
+        {
+          "name": "assertCanTransitionTo",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 2,
+          "cognitive": 1,
+          "loc": 9,
+          "fieldsUsed": [
+            "name"
+          ],
+          "externalCalls": []
+        }
+      ],
+      "coupledTargets": []
+    },
+    {
+      "className": "InProgressState",
+      "file": "src/states/InProgressState.js",
+      "superClass": "ITaskState",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 2,
+      "wmcNoCtor": 1,
+      "wmcCC": 2,
+      "totalCognitive": 0,
+      "dit": 1,
+      "noc": 0,
+      "cboClasses": 1,
+      "cboInternalModules": 2,
+      "cboTotalEfferent": 2,
+      "fanInFiles": 1,
+      "rfc": 4,
+      "remoteCallsCount": 2,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 9,
+      "methods": [
+        {
+          "name": "constructor",
+          "isConstructor": true,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "super()"
+          ]
+        },
+        {
+          "name": "canTransitionTo",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "ALLOWED_TRANSITIONS.has"
+          ]
+        }
+      ],
+      "coupledTargets": [
+        "src/states/ITaskState.js",
+        "src/states/taskStatuses.js"
+      ]
+    },
+    {
+      "className": "StandbyState",
+      "file": "src/states/StandbyState.js",
+      "superClass": "ITaskState",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 2,
+      "wmcNoCtor": 1,
+      "wmcCC": 2,
+      "totalCognitive": 0,
+      "dit": 1,
+      "noc": 0,
+      "cboClasses": 1,
+      "cboInternalModules": 2,
+      "cboTotalEfferent": 2,
+      "fanInFiles": 1,
+      "rfc": 4,
+      "remoteCallsCount": 2,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 9,
+      "methods": [
+        {
+          "name": "constructor",
+          "isConstructor": true,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "super()"
+          ]
+        },
+        {
+          "name": "canTransitionTo",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "ALLOWED_TRANSITIONS.has"
+          ]
+        }
+      ],
+      "coupledTargets": [
+        "src/states/ITaskState.js",
+        "src/states/taskStatuses.js"
+      ]
+    },
+    {
+      "className": "TaskStateManager",
+      "file": "src/states/TaskStateManager.js",
+      "superClass": "",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 3,
+      "wmcNoCtor": 3,
+      "wmcCC": 6,
+      "totalCognitive": 3,
+      "dit": 0,
+      "noc": 0,
+      "cboClasses": 0,
+      "cboInternalModules": 0,
+      "cboTotalEfferent": 0,
+      "fanInFiles": 1,
+      "rfc": 6,
+      "remoteCallsCount": 3,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 35,
+      "methods": [
+        {
+          "name": "assertCanTransition",
+          "isConstructor": false,
+          "isStatic": true,
+          "cc": 3,
+          "cognitive": 2,
+          "loc": 18,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "newStatus.trim",
+            "currentState.assertCanTransitionTo"
+          ]
+        },
+        {
+          "name": "canTransition",
+          "isConstructor": false,
+          "isStatic": true,
+          "cc": 2,
+          "cognitive": 1,
+          "loc": 8,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "TaskStateManager.assertCanTransition"
+          ]
+        },
+        {
+          "name": "transition",
+          "isConstructor": false,
+          "isStatic": true,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 5,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "TaskStateManager.assertCanTransition"
+          ]
+        }
+      ],
+      "coupledTargets": []
+    },
+    {
+      "className": "ToDoState",
+      "file": "src/states/ToDoState.js",
+      "superClass": "ITaskState",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 2,
+      "wmcNoCtor": 1,
+      "wmcCC": 2,
+      "totalCognitive": 0,
+      "dit": 1,
+      "noc": 0,
+      "cboClasses": 1,
+      "cboInternalModules": 2,
+      "cboTotalEfferent": 2,
+      "fanInFiles": 1,
+      "rfc": 4,
+      "remoteCallsCount": 2,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 9,
+      "methods": [
+        {
+          "name": "constructor",
+          "isConstructor": true,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "super()"
+          ]
+        },
+        {
+          "name": "canTransitionTo",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "ALLOWED_TRANSITIONS.has"
+          ]
+        }
+      ],
+      "coupledTargets": [
+        "src/states/ITaskState.js",
+        "src/states/taskStatuses.js"
+      ]
+    },
+    {
+      "className": "CompanyValidator",
+      "file": "src/validators/CompanyValidator.js",
+      "superClass": "IValidator",
+      "instanceFieldsCount": 1,
+      "isStateless": false,
+      "wmc1": 4,
+      "wmcNoCtor": 3,
+      "wmcCC": 6,
+      "totalCognitive": 2,
+      "dit": 1,
+      "noc": 0,
+      "cboClasses": 1,
+      "cboInternalModules": 2,
+      "cboTotalEfferent": 2,
+      "fanInFiles": 2,
+      "rfc": 9,
+      "remoteCallsCount": 5,
+      "lcom1": 3,
+      "lcom4": 2,
+      "loc": 29,
+      "methods": [
+        {
+          "name": "constructor",
+          "isConstructor": true,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "super()"
+          ]
+        },
+        {
+          "name": "getType",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": []
+        },
+        {
+          "name": "_getSupervisedStudentIds",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 2,
+          "cognitive": 1,
+          "loc": 7,
+          "fieldsUsed": [
+            "supervisorId"
+          ],
+          "externalCalls": [
+            "CompSupervisor.findById",
+            "studentId.toString"
+          ]
+        },
+        {
+          "name": "canValidate",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 2,
+          "cognitive": 1,
+          "loc": 11,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "projectStudentIds.some",
+            "supervisedStudentIds.includes"
+          ]
+        }
+      ],
+      "coupledTargets": [
+        "src/validators/IValidator.js",
+        "src/modules/Authentication/models/compSupervisor.model.js"
+      ]
+    },
+    {
+      "className": "IValidator",
+      "file": "src/validators/IValidator.js",
+      "superClass": "",
+      "instanceFieldsCount": 1,
+      "isStateless": false,
+      "wmc1": 5,
+      "wmcNoCtor": 4,
+      "wmcCC": 22,
+      "totalCognitive": 18,
+      "dit": 0,
+      "noc": 2,
+      "cboClasses": 0,
+      "cboInternalModules": 5,
+      "cboTotalEfferent": 6,
+      "fanInFiles": 2,
+      "rfc": 10,
+      "remoteCallsCount": 5,
+      "lcom1": 6,
+      "lcom4": 3,
+      "loc": 79,
+      "methods": [
+        {
+          "name": "constructor",
+          "isConstructor": true,
+          "isStatic": false,
+          "cc": 3,
+          "cognitive": 2,
+          "loc": 11,
+          "fieldsUsed": [
+            "supervisorId"
+          ],
+          "externalCalls": []
+        },
+        {
+          "name": "validate",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 11,
+          "cognitive": 11,
+          "loc": 29,
+          "fieldsUsed": [
+            "supervisorId"
+          ],
+          "externalCalls": [
+            "Task.findById",
+            "Meeting.findById"
+          ]
+        },
+        {
+          "name": "getType",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": []
+        },
+        {
+          "name": "canValidate",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": []
+        },
+        {
+          "name": "_loadTaskProject",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 6,
+          "cognitive": 5,
+          "loc": 27,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "Task.findById",
+            "UserStory.findById",
+            "Sprint.findById",
+            "Project.findById"
+          ]
+        }
+      ],
+      "coupledTargets": [
+        "pkg:mongoose",
+        "src/modules/Team_C/models/task.model.js",
+        "src/modules/Team_B/models/UserStory.model.js",
+        "src/modules/Team_A/models/sprint.model.js",
+        "src/modules/Team_A/models/project.model.js",
+        "src/modules/Team_D/models/meeting.model.js"
+      ]
+    },
+    {
+      "className": "UniversityValidator",
+      "file": "src/validators/UniversityValidator.js",
+      "superClass": "IValidator",
+      "instanceFieldsCount": 1,
+      "isStateless": false,
+      "wmc1": 4,
+      "wmcNoCtor": 3,
+      "wmcCC": 6,
+      "totalCognitive": 2,
+      "dit": 1,
+      "noc": 0,
+      "cboClasses": 1,
+      "cboInternalModules": 2,
+      "cboTotalEfferent": 2,
+      "fanInFiles": 2,
+      "rfc": 9,
+      "remoteCallsCount": 5,
+      "lcom1": 3,
+      "lcom4": 2,
+      "loc": 29,
+      "methods": [
+        {
+          "name": "constructor",
+          "isConstructor": true,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "super()"
+          ]
+        },
+        {
+          "name": "getType",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": []
+        },
+        {
+          "name": "_getSupervisedStudentIds",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 2,
+          "cognitive": 1,
+          "loc": 7,
+          "fieldsUsed": [
+            "supervisorId"
+          ],
+          "externalCalls": [
+            "UniSupervisor.findById",
+            "studentId.toString"
+          ]
+        },
+        {
+          "name": "canValidate",
+          "isConstructor": false,
+          "isStatic": false,
+          "cc": 2,
+          "cognitive": 1,
+          "loc": 11,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "projectStudentIds.some",
+            "supervisedStudentIds.includes"
+          ]
+        }
+      ],
+      "coupledTargets": [
+        "src/validators/IValidator.js",
+        "src/modules/Authentication/models/uniSupervisor.model.js"
+      ]
+    },
+    {
+      "className": "ValidatorFactory",
+      "file": "src/validators/ValidatorFactory.js",
+      "superClass": "",
+      "instanceFieldsCount": 0,
+      "isStateless": true,
+      "wmc1": 2,
+      "wmcNoCtor": 2,
+      "wmcCC": 3,
+      "totalCognitive": 1,
+      "dit": 0,
+      "noc": 0,
+      "cboClasses": 0,
+      "cboInternalModules": 0,
+      "cboTotalEfferent": 0,
+      "fanInFiles": 3,
+      "rfc": 4,
+      "remoteCallsCount": 2,
+      "lcom1": null,
+      "lcom4": null,
+      "loc": 17,
+      "methods": [
+        {
+          "name": "register",
+          "isConstructor": false,
+          "isStatic": true,
+          "cc": 1,
+          "cognitive": 0,
+          "loc": 3,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "this.validators.set"
+          ]
+        },
+        {
+          "name": "get",
+          "isConstructor": false,
+          "isStatic": true,
+          "cc": 2,
+          "cognitive": 1,
+          "loc": 9,
+          "fieldsUsed": [],
+          "externalCalls": [
+            "this.validators.get"
+          ]
+        }
+      ],
+      "coupledTargets": []
+    }
+  ]
+}

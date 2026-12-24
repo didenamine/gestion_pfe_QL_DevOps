@@ -1,0 +1,20 @@
+rank,item,value,contribution_pct,cumulative_pct
+1,"PendingValidations: Task.find({ userStoryId: {$in}, status: 'Done' })",119200.00,21.49,21.49
+2,"StandbyTasks: Task.find({ userStoryId: {$in}, status: 'Standby' })",119200.00,21.49,42.98
+3,"MakeFullReport: Task.find({ userStoryId: {$in} })",119200.00,21.49,64.47
+4,"TasksForUserStory: Task.find({ userStoryId })",119200.00,21.49,85.96
+5,"PendingValidations (N+1 item): Validation.find({ taskId, deletedAt: null }).sort({ createdAt: -1 }).limit(1)",35760.00,6.45,92.41
+6,"PendingValidations: UserStory.find({ sprintId: {$in}, deletedAt: null })",9800.00,1.77,94.18
+7,"UserStory: UserStory.find({ sprintId, deletedAt: null }).sort({ createdAt: 1 })",9800.00,1.77,95.94
+8,"UserStoryAll: UserStory.find({ sprintId: {$in}, deletedAt: null }).sort({ startDate: 1 })",9800.00,1.77,97.71
+9,"MakeFullReport: UserStory.find({ sprintId: {$in} })",9800.00,1.77,99.48
+10,"LatestMeetings: Meeting.find({ projectId, deletedAt: null }).sort({ scheduledDate: -1 }).limit(5)",2060.00,0.37,99.85
+11,"MakeFullReport: Sprint.find({ projectId })",810.00,0.15,99.99
+12,"Reports: Report.find({ projectId, deletedAt: null }).sort({ versionLabel: -1 })",10.00,0.00,100.00
+13,"PendingValidations: Sprint.find({ projectId, deletedAt: null })",8.00,0.00,100.00
+14,"Dashboard: Project.aggregate (getAllProjects)",5.00,0.00,100.00
+15,"Auth: User.findById",1.00,0.00,100.00
+16,"Auth: Student.findOne({ userId })",1.00,0.00,100.00
+17,"Auth: CompSupervisor.findOne({ userId })",1.00,0.00,100.00
+18,"Dashboard: Project.aggregate (getProgress)",1.00,0.00,100.00
+19,"TaskById: Task.findById(id)",1.00,0.00,100.00

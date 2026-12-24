@@ -1,0 +1,644 @@
+{
+  "profileKey": "medium",
+  "dbName": "gestion_pfe_bench_medium",
+  "indexInventory": {
+    "users": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "phoneNumber": 1
+        },
+        "name": "phoneNumber_1",
+        "background": true,
+        "unique": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "email": 1
+        },
+        "name": "email_1",
+        "background": true,
+        "unique": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "deletedAt": 1
+        },
+        "name": "deletedAt_1",
+        "background": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "role": 1,
+          "isActive": 1
+        },
+        "name": "role_1_isActive_1",
+        "background": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "isActive": 1,
+          "deletedAt": 1
+        },
+        "name": "isActive_1_deletedAt_1",
+        "background": true,
+        "partialFilterExpression": {
+          "isActive": true,
+          "deletedAt": {
+            "$eq": null
+          }
+        }
+      }
+    ],
+    "sprints": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "deletedAt": 1
+        },
+        "name": "deletedAt_1",
+        "background": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "projectId": 1,
+          "orderIndex": 1,
+          "deletedAt": 1
+        },
+        "name": "projectId_1_orderIndex_1_deletedAt_1",
+        "background": true,
+        "partialFilterExpression": {
+          "deletedAt": {
+            "$eq": null
+          }
+        }
+      }
+    ],
+    "meetings": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "deletedAt": 1
+        },
+        "name": "deletedAt_1",
+        "background": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "createdBy": 1,
+          "deletedAt": 1
+        },
+        "name": "createdBy_1_deletedAt_1",
+        "background": true,
+        "partialFilterExpression": {
+          "deletedAt": {
+            "$eq": null
+          }
+        }
+      }
+    ],
+    "compsupervisors": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "userId": 1
+        },
+        "name": "userId_1",
+        "background": true,
+        "unique": true
+      }
+    ],
+    "validations": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "deletedAt": 1
+        },
+        "name": "deletedAt_1",
+        "background": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "validatorId": 1,
+          "deletedAt": 1
+        },
+        "name": "validatorId_1_deletedAt_1",
+        "background": true,
+        "partialFilterExpression": {
+          "deletedAt": {
+            "$eq": null
+          }
+        }
+      }
+    ],
+    "projects": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "deletedAt": 1
+        },
+        "name": "deletedAt_1",
+        "background": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "contributors": 1,
+          "deletedAt": 1
+        },
+        "name": "contributors_1_deletedAt_1",
+        "background": true,
+        "partialFilterExpression": {
+          "deletedAt": {
+            "$eq": null
+          }
+        }
+      }
+    ],
+    "reports": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "deletedAt": 1
+        },
+        "name": "deletedAt_1",
+        "background": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "versionLabel": 1,
+          "deletedAt": 1
+        },
+        "name": "versionLabel_1_deletedAt_1",
+        "background": true,
+        "partialFilterExpression": {
+          "deletedAt": {
+            "$eq": null
+          }
+        }
+      },
+      {
+        "v": 2,
+        "key": {
+          "projectId": 1,
+          "versionLabel": 1
+        },
+        "name": "unique_version_per_project",
+        "background": true,
+        "unique": true,
+        "partialFilterExpression": {
+          "deletedAt": {
+            "$eq": null
+          }
+        }
+      }
+    ],
+    "students": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "cin": 1
+        },
+        "name": "cin_1",
+        "background": true,
+        "unique": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "userId": 1
+        },
+        "name": "userId_1",
+        "background": true,
+        "unique": true
+      }
+    ],
+    "taskvalidators": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ],
+    "unisupervisors": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "userId": 1
+        },
+        "name": "userId_1",
+        "background": true,
+        "unique": true
+      }
+    ],
+    "taskhistories": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ],
+    "userstories": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "deletedAt": 1
+        },
+        "name": "deletedAt_1",
+        "background": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "priority": 1,
+          "deletedAt": 1
+        },
+        "name": "priority_1_deletedAt_1",
+        "background": true,
+        "partialFilterExpression": {
+          "deletedAt": {
+            "$eq": null
+          }
+        }
+      },
+      {
+        "v": 2,
+        "key": {
+          "storyName": 1,
+          "sprintId": 1
+        },
+        "name": "storyName_1_sprintId_1",
+        "background": true,
+        "unique": true
+      }
+    ],
+    "tasks": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "title": 1,
+          "userStoryId": 1
+        },
+        "name": "title_1_userStoryId_1",
+        "background": true
+      }
+    ]
+  },
+  "explains": [
+    {
+      "queryName": "Auth: User.findById",
+      "endpoint": "ALL /api/* (authenticateToken)",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "planStages": "PROJECTION_SIMPLE -> IDHACK",
+      "hasCollscan": false,
+      "hasInMemorySort": false,
+      "usedIndexes": "NONE"
+    },
+    {
+      "queryName": "Auth: Student.findOne({ userId })",
+      "endpoint": "Student routes (authorizeStudent)",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "planStages": "LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN",
+      "hasCollscan": false,
+      "hasInMemorySort": false,
+      "usedIndexes": "userId_1"
+    },
+    {
+      "queryName": "Auth: CompSupervisor.findOne({ userId })",
+      "endpoint": "Supervisor routes (authorizeSupervisor)",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "planStages": "LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN",
+      "hasCollscan": false,
+      "hasInMemorySort": false,
+      "usedIndexes": "userId_1"
+    },
+    {
+      "queryName": "Dashboard: Project.aggregate (getAllProjects)",
+      "endpoint": "GET /api/dashboard/projects",
+      "isAggregation": true,
+      "aggStagesSummary": "$cursor -> $lookup -> $lookup -> $group -> $sort",
+      "executionTimeMillis": 3,
+      "nReturned": 3,
+      "totalKeysExamined": 9,
+      "totalDocsExamined": 3,
+      "planStages": "PROJECTION_SIMPLE -> FETCH -> IXSCAN",
+      "hasCollscan": false,
+      "hasInMemorySort": false,
+      "usedIndexes": "contributors_1_deletedAt_1"
+    },
+    {
+      "queryName": "Dashboard: Project.aggregate (getProgress)",
+      "endpoint": "GET /api/dashboard/:projectId",
+      "isAggregation": true,
+      "aggStagesSummary": "$cursor -> $lookup",
+      "executionTimeMillis": 1026,
+      "nReturned": 1,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "planStages": "FETCH -> IXSCAN",
+      "hasCollscan": false,
+      "hasInMemorySort": false,
+      "usedIndexes": "_id_"
+    },
+    {
+      "queryName": "PendingValidations: Sprint.find({ projectId, deletedAt: null })",
+      "endpoint": "GET /api/dashboard/supervisor/validations/:projectId",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 0,
+      "nReturned": 6,
+      "totalKeysExamined": 7,
+      "totalDocsExamined": 6,
+      "planStages": "PROJECTION_SIMPLE -> FETCH -> IXSCAN",
+      "hasCollscan": false,
+      "hasInMemorySort": false,
+      "usedIndexes": "projectId_1_orderIndex_1_deletedAt_1"
+    },
+    {
+      "queryName": "PendingValidations: UserStory.find({ sprintId: {$in}, deletedAt: null })",
+      "endpoint": "GET /api/dashboard/supervisor/validations/:projectId",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 3,
+      "nReturned": 60,
+      "totalKeysExamined": 1800,
+      "totalDocsExamined": 1800,
+      "planStages": "PROJECTION_SIMPLE -> FETCH -> IXSCAN",
+      "hasCollscan": false,
+      "hasInMemorySort": false,
+      "usedIndexes": "deletedAt_1"
+    },
+    {
+      "queryName": "PendingValidations: Task.find({ userStoryId: {$in}, status: 'Done' })",
+      "endpoint": "GET /api/dashboard/supervisor/validations/:projectId",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 10,
+      "nReturned": 240,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 18000,
+      "planStages": "COLLSCAN",
+      "hasCollscan": true,
+      "hasInMemorySort": false,
+      "usedIndexes": "NONE"
+    },
+    {
+      "queryName": "PendingValidations (N+1 item): Validation.find({ taskId, deletedAt: null }).sort({ createdAt: -1 }).limit(1)",
+      "endpoint": "GET /api/dashboard/supervisor/validations/:projectId",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 13,
+      "nReturned": 0,
+      "totalKeysExamined": 5412,
+      "totalDocsExamined": 5412,
+      "planStages": "SORT -> FETCH -> IXSCAN",
+      "hasCollscan": false,
+      "hasInMemorySort": true,
+      "usedIndexes": "deletedAt_1"
+    },
+    {
+      "queryName": "StandbyTasks: Task.find({ userStoryId: {$in}, status: 'Standby' })",
+      "endpoint": "GET /api/dashboard/student/tasks/standby",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 10,
+      "nReturned": 120,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 18000,
+      "planStages": "COLLSCAN",
+      "hasCollscan": true,
+      "hasInMemorySort": false,
+      "usedIndexes": "NONE"
+    },
+    {
+      "queryName": "UserStory: UserStory.find({ sprintId, deletedAt: null }).sort({ createdAt: 1 })",
+      "endpoint": "GET /api/user-story/sprint/:sprintId",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 3,
+      "nReturned": 10,
+      "totalKeysExamined": 1800,
+      "totalDocsExamined": 1800,
+      "planStages": "SORT -> FETCH -> IXSCAN",
+      "hasCollscan": false,
+      "hasInMemorySort": true,
+      "usedIndexes": "deletedAt_1"
+    },
+    {
+      "queryName": "UserStoryAll: UserStory.find({ sprintId: {$in}, deletedAt: null }).sort({ startDate: 1 })",
+      "endpoint": "GET /api/user-story",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 5,
+      "nReturned": 60,
+      "totalKeysExamined": 1800,
+      "totalDocsExamined": 1800,
+      "planStages": "SORT -> FETCH -> IXSCAN",
+      "hasCollscan": false,
+      "hasInMemorySort": true,
+      "usedIndexes": "deletedAt_1"
+    },
+    {
+      "queryName": "MakeFullReport: Sprint.find({ projectId })",
+      "endpoint": "GET /api/tasks/report/:projectId",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 0,
+      "nReturned": 6,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 180,
+      "planStages": "COLLSCAN",
+      "hasCollscan": true,
+      "hasInMemorySort": false,
+      "usedIndexes": "NONE"
+    },
+    {
+      "queryName": "MakeFullReport: UserStory.find({ sprintId: {$in} })",
+      "endpoint": "GET /api/tasks/report/:projectId",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 1,
+      "nReturned": 60,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 1800,
+      "planStages": "COLLSCAN",
+      "hasCollscan": true,
+      "hasInMemorySort": false,
+      "usedIndexes": "NONE"
+    },
+    {
+      "queryName": "MakeFullReport: Task.find({ userStoryId: {$in} })",
+      "endpoint": "GET /api/tasks/report/:projectId",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 10,
+      "nReturned": 600,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 18000,
+      "planStages": "COLLSCAN",
+      "hasCollscan": true,
+      "hasInMemorySort": false,
+      "usedIndexes": "NONE"
+    },
+    {
+      "queryName": "TasksForUserStory: Task.find({ userStoryId })",
+      "endpoint": "GET /api/tasks/userstory/:userStoryId",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 11,
+      "nReturned": 10,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 18000,
+      "planStages": "COLLSCAN",
+      "hasCollscan": true,
+      "hasInMemorySort": false,
+      "usedIndexes": "NONE"
+    },
+    {
+      "queryName": "TaskById: Task.findById(id)",
+      "endpoint": "GET /api/tasks/:id",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 1,
+      "nReturned": 1,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "planStages": "IDHACK",
+      "hasCollscan": false,
+      "hasInMemorySort": false,
+      "usedIndexes": "NONE"
+    },
+    {
+      "queryName": "LatestMeetings: Meeting.find({ projectId, deletedAt: null }).sort({ scheduledDate: -1 }).limit(5)",
+      "endpoint": "GET /api/dashboard/supervisor/meetings/:projectId",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 1,
+      "nReturned": 5,
+      "totalKeysExamined": 600,
+      "totalDocsExamined": 600,
+      "planStages": "SORT -> FETCH -> IXSCAN",
+      "hasCollscan": false,
+      "hasInMemorySort": true,
+      "usedIndexes": "deletedAt_1"
+    },
+    {
+      "queryName": "Reports: Report.find({ projectId, deletedAt: null }).sort({ versionLabel: -1 })",
+      "endpoint": "GET /api/report",
+      "isAggregation": false,
+      "aggStagesSummary": null,
+      "executionTimeMillis": 0,
+      "nReturned": 10,
+      "totalKeysExamined": 10,
+      "totalDocsExamined": 10,
+      "planStages": "FETCH -> IXSCAN",
+      "hasCollscan": false,
+      "hasInMemorySort": false,
+      "usedIndexes": "unique_version_per_project"
+    }
+  ]
+}

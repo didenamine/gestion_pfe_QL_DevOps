@@ -1,0 +1,180 @@
+{
+  "timestamp": "2026-12-24T14:53:04.386Z",
+  "dbName": "gestion_pfe_bench_small",
+  "totalChecked": 19,
+  "passed": 17,
+  "failed": 2,
+  "results": [
+    {
+      "method": "GET",
+      "path": "/project",
+      "status": 200,
+      "ms": 16.69,
+      "bytes": 1166,
+      "ok": true,
+      "summary": "Project retrieved successfully"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/projects",
+      "status": 200,
+      "ms": 17.87,
+      "bytes": 889,
+      "ok": true,
+      "summary": "Projects retrieved successfully"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/6b2d31c04d9a0032f9548aa9",
+      "status": 200,
+      "ms": 23.92,
+      "bytes": 3059,
+      "ok": true,
+      "summary": "Project progress retrieved successfully"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/student/timeline?month=12&year=2026",
+      "status": 500,
+      "ms": 38.63,
+      "bytes": 117,
+      "ok": false,
+      "summary": "ok"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/supervisor/timeline?month=12&year=2026",
+      "status": 500,
+      "ms": 24.98,
+      "bytes": 117,
+      "ok": false,
+      "summary": "ok"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/student/tasks/standby",
+      "status": 200,
+      "ms": 20.7,
+      "bytes": 7474,
+      "ok": true,
+      "summary": "array(20)"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/supervisor/validations/6b2d31c04d9a0032f9548aa9",
+      "status": 200,
+      "ms": 85.78,
+      "bytes": 2463,
+      "ok": true,
+      "summary": "array(4)"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/supervisor/meetings/6b2d31c04d9a0032f9548aa9",
+      "status": 200,
+      "ms": 6.41,
+      "bytes": 2184,
+      "ok": true,
+      "summary": "array(5)"
+    },
+    {
+      "method": "GET",
+      "path": "/user-story",
+      "status": 200,
+      "ms": 26.33,
+      "bytes": 10940,
+      "ok": true,
+      "summary": "User stories retrieved successfully"
+    },
+    {
+      "method": "GET",
+      "path": "/user-story/sprint/6b2d31c04d9a0032f9548aae",
+      "status": 200,
+      "ms": 18.94,
+      "bytes": 2153,
+      "ok": true,
+      "summary": "User stories retrieved successfully"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/6b2d31c04d9a0032f9548ab0",
+      "status": 200,
+      "ms": 11.71,
+      "bytes": 360,
+      "ok": true,
+      "summary": "Task retrieved successfully"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/userstory/6b2d31c04d9a0032f9548aaf",
+      "status": 200,
+      "ms": 9.99,
+      "bytes": 1628,
+      "ok": true,
+      "summary": "Tasks retrieved successfully"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/compsupervisor/6b2d31c04d9a0032f9548aa6",
+      "status": 200,
+      "ms": 22.7,
+      "bytes": 63092,
+      "ok": true,
+      "summary": "Tasks retrieved successfully"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/report/6b2d31c04d9a0032f9548aa9",
+      "status": 200,
+      "ms": 20.91,
+      "bytes": 16884,
+      "ok": true,
+      "summary": "Report generated successfully"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/sprintreport/6b2d31c04d9a0032f9548aae",
+      "status": 200,
+      "ms": 10.28,
+      "bytes": 4247,
+      "ok": true,
+      "summary": "Report generated successfully"
+    },
+    {
+      "method": "GET",
+      "path": "/meetings",
+      "status": 200,
+      "ms": 16.07,
+      "bytes": 1338,
+      "ok": true,
+      "summary": "array(3)"
+    },
+    {
+      "method": "GET",
+      "path": "/meetings/project/6b2d31c04d9a0032f9548aa9",
+      "status": 200,
+      "ms": 13.52,
+      "bytes": 2174,
+      "ok": true,
+      "summary": "array(5)"
+    },
+    {
+      "method": "GET",
+      "path": "/report",
+      "status": 200,
+      "ms": 17.16,
+      "bytes": 897,
+      "ok": true,
+      "summary": "Reports retrieved successfully"
+    },
+    {
+      "method": "GET",
+      "path": "/report/companysup/6b2d31c04d9a0032f9548aa9",
+      "status": 200,
+      "ms": 19.94,
+      "bytes": 1014,
+      "ok": true,
+      "summary": "Reports retrieved successfully"
+    }
+  ]
+}

@@ -32,7 +32,7 @@ export const authenticateToken = async (req, res, next) => {
       throw error;
     }
     
-    const user = await User.findById(decoded.userId).select('-password');
+    const user = await User.findById(decoded.userId).select('-password').lean();
     
     if (!user) {
       const error = new Error("User not found");
@@ -84,7 +84,7 @@ export const authorizeStudent = async (req, res, next) => {
     }
 
     // Get student document with userId
-    const student = await Student.findOne({ userId: req.user.id }).select('-__v');
+    const student = await Student.findOne({ userId: req.user.id }).select('-__v').lean();
 
     if (!student) {
       const error = new Error("Student profile not found");
@@ -130,7 +130,7 @@ export const authorizeSupervisor = async (req, res, next) => {
     let supervisor = null;
     // if (req.user.role === "CompSupervisor") {
     if (req.user.role === "CompSupervisor") {
-      supervisor = await CompSupervisor.findOne({ userId: req.user.id }).select('-__v');
+      supervisor = await CompSupervisor.findOne({ userId: req.user.id }).select('-__v').lean();
       if (!supervisor) {
         const error = new Error("Company supervisor profile not found");
         error.status = 404;
@@ -144,7 +144,7 @@ export const authorizeSupervisor = async (req, res, next) => {
       };
     //} else if (req.user.role === "UniSupervisor") {
     } else if (req.user.role === "UniSupervisor") {
-      supervisor = await UniSupervisor.findOne({ userId: req.user.id }).select('-__v');
+      supervisor = await UniSupervisor.findOne({ userId: req.user.id }).select('-__v').lean();
       if (!supervisor) {
         const error = new Error("University supervisor profile not found");
         error.status = 404;
@@ -184,7 +184,7 @@ export const authorizeUniversitySupervisor = async (req, res, next) => {
     }
 
     // Fetch university supervisor profile
-    const uniSupervisor = await UniSupervisor.findOne({ userId: req.user.id }).select("-__v");
+    const uniSupervisor = await UniSupervisor.findOne({ userId: req.user.id }).select("-__v").lean();
 
     if (!uniSupervisor) {
       const error = new Error("University supervisor profile not found");

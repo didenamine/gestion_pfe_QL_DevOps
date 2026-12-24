@@ -1,0 +1,564 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{tcolorbox}
+\newcommand{\url}[1]{\texttt{\scriptsize #1}}
+
+% Libellés français natifs (évite le téléchargement babel-french)
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\listtablename}{Liste des tableaux}
+\renewcommand{\listfigurename}{Liste des figures}
+\renewcommand{\tablename}{Tableau}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\refname}{Références}
+\renewcommand{\appendixname}{Annexe}
+\renewcommand{\lstlistingname}{Extrait}
+
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+% Marges manuelles (évite la dépendance à geometry.sty)
+\setlength{\hoffset}{0pt}
+\setlength{\voffset}{0pt}
+\setlength{\oddsidemargin}{-10pt}
+\setlength{\evensidemargin}{-10pt}
+\setlength{\topmargin}{-25pt}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{16pt}
+\setlength{\textwidth}{480pt}
+\setlength{\textheight}{700pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\sloppy
+
+% Palette académique
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{tealblue}{HTML}{0E6BA8}
+\definecolor{accentred}{HTML}{B83A2D}
+\definecolor{accentgreen}{HTML}{2A7B57}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{lightbg}{HTML}{F4F6F9}
+\definecolor{bordergray}{HTML}{CBD5E0}
+
+% Configuration listings
+\lstdefinestyle{codeStyle}{
+  backgroundcolor=\color{lightbg},
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{bordergray},
+  keywordstyle=\color{navy}\bfseries,
+  commentstyle=\color{slate}\itshape,
+  stringstyle=\color{accentgreen},
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{slate},
+  numbersep=6pt
+}
+\lstset{style=codeStyle}
+
+\newtcolorbox{summarybox}[1]{
+  colback=lightbg,
+  colframe=navy,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.8pt,
+  arc=2pt
+}
+
+\title{\textbf{Contribution DMAIC : Efficacité des Performances Backend et Métriques Orientées Objet}}
+\author{Mohamed Amine Yeferni}
+\date{24 décembre 2026}
+
+\begin{document}
+
+% ============================================================================
+% PAGE DE COUVERTURE
+% ============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{1.8cm}
+  {\color{navy}\rule{\linewidth}{2pt}}\\[0.5cm]
+  {\large\textbf{\color{slate}PROJET GESTION PFE --- QUALITÉ LOGICIELLE (ISO/IEC 25010)}}\\[0.9cm]
+  {\Huge\textbf{\color{navy}Contribution DMAIC}}\\[0.4cm]
+  {\LARGE\textbf{\color{tealblue}Étude, mesure, analyse, amélioration et contrôle\\de l'efficacité des performances du backend}}\\[0.5cm]
+  {\large\color{slate}Complément structurel : étude quantitative des métriques orientées objet (CK)}\\[0.5cm]
+  {\color{navy}\rule{\linewidth}{2pt}}\\[2.2cm]
+
+  \begin{tcolorbox}[width=0.95\linewidth,colback=lightbg,colframe=navy,arc=3pt,boxrule=0.8pt]
+    \small
+    \begin{tabular}{@{}l@{\hspace{0.5cm}}l@{}}
+      \textbf{Auteur :} & Mohamed Amine Yeferni \\
+      \textbf{Dépôt analysé :} & \texttt{gestion\_pfe\_QL\_DevOps} \\
+      \textbf{Référence initiale :} & Tag \texttt{v0-baseline} \\
+      \textbf{Commit vérifié :} & \texttt{\footnotesize 5372e3d410a0b11da84d08ea04a1ec9ac25836fa} \\
+      \textbf{Branche de travail :} & \texttt{feature/mohamed-amine-yeferni-quality} \\
+      \textbf{Norme qualité :} & ISO/IEC 25010 --- \textit{Performance Efficiency} \\
+      \textbf{Sous-caractéristiques :} & Temporel, Ressources, Capacité \\
+      \textbf{Stack backend :} & Node.js 24.19 / Express 5.1 / Mongoose 8.18 / MongoDB 8.3 \\
+      \textbf{Date du rapport :} & 24 décembre 2026 \\
+    \end{tabular}
+  \end{tcolorbox}
+
+  \vfill
+  {\small\color{slate}Rapport technique et académique fondé exclusivement sur des mesures réelles, reproductibles et archivées\\dans le dossier \texttt{quality-performance/}. Aucune donnée simulée ou estimée sans preuve.}
+  \vspace*{0.8cm}
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\listoftables
+\listoffigures
+\newpage
+
+% ============================================================================
+% RÉSUMÉ EXÉCUTIF
+% ============================================================================
+\section*{Résumé exécutif}
+\addcontentsline{toc}{section}{Résumé exécutif}
+
+Cette contribution applique rigoureusement la démarche \textbf{DMAIC} (\textit{Measure, Analyze, Improve, Control}) au backend Node.js/Express/MongoDB du projet \textbf{Gestion PFE} (référence \texttt{v0-baseline}, commit \texttt{5372e3d4}). Le périmètre couvre intégralement la caractéristique \textbf{efficacité des performances} (\textit{Performance Efficiency}) de la norme ISO/IEC 25010~\cite{iso25010} — comportement temporel, utilisation des ressources et capacité — complétée par une analyse quantitative des métriques orientées objet de Chidamber et Kemerer (CK)~\cite{chidamber1994} et de complexité structurelle.
+
+\begin{summarybox}{Résultats clés mesurés (Avant $\rightarrow$ Après, mêmes bases isolées et mêmes scripts k6)}
+\begin{itemize}
+  \item \textbf{Comportement temporel (\texttt{s2\_normal\_medium}, 10 VUs)} : latence moyenne réduite de \textbf{626,95 ms à 18,51 ms} ($-97{,}05\,\%$), P95 de \textbf{4\,722,21 ms à 48,40 ms} ($-98{,}98\,\%$), débit multiplié par \textbf{9,9} (12,12 $\rightarrow$ 119,65 req/s).
+  \item \textbf{Stress (\texttt{s5\_stress\_medium}, 0$\rightarrow$100 VUs)} : débit passant de \textbf{13,33 à 184,55 req/s} ($+1\,284\,\%$), taux d'erreur réduit de \textbf{7,56\,\% (86 timeouts) à 0,00\,\%}, P95 de \textbf{30\,027,89 ms à 587,33 ms} ($-98{,}04\,\%$).
+  \item \textbf{Endurance (\texttt{s6\_soak\_medium}, 15 VUs, 180 s)} : \textbf{35\,098 requêtes} servies contre 2\,689 ($13{,}05\times$), P95 réduit de \textbf{7\,199,37 ms à 55,36 ms} ($-99{,}23\,\%$), aucune fuite mémoire détectée.
+  \item \textbf{Capacité multi-volumes (\texttt{cap\_large\_mega}, 228\,860 docs dont 4\,000 tâches dans un projet)} : débit passant de \textbf{1,03 à 55,02 req/s} ($53{,}4\times$), erreurs éliminées (\textbf{18,46\,\% $\rightarrow$ 0,00\,\%}), \texttt{getProgress} passant de timeout 30\,s à \textbf{88,77 ms}.
+  \item \textbf{MongoDB \& Ressources} : \textbf{0 \texttt{COLLSCAN}} sur les 20 requêtes analysées (contre 5 en baseline) ; latence Event Loop P50 en stress réduite de \textbf{123,87 ms à 37,98 ms} ($-69{,}34\,\%$) ; efficacité CPU par requête améliorée de \textbf{78,6\,\%} en stress.
+  \item \textbf{Non-régression} : 6/6 tests unitaires réussis, 0 nouvelle erreur ESLint, \textbf{19/19} statuts et tailles JSON strictement identiques octet pour octet à \texttt{v0-baseline}.
+  \item \textbf{Métriques OO} : 22 classes ES6 réelles, 74 méthodes, \textbf{0 cycle de dépendances}, aucun refactoring artificiel des classes (aucune n'étant impliquée dans les hotspots de performance).
+\end{itemize}
+\end{summarybox}
+
+% ============================================================================
+% SECTION 1 : CONTEXTE, PÉRIMÈTRE ET ARCHITECTURE
+% ============================================================================
+\section{Contexte, périmètre et architecture backend}
+
+\subsection{Référence Git et gouvernance}
+Le travail a été réalisé dans le dépôt \texttt{gestion\_pfe\_QL\_DevOps} sur une branche dédiée afin d'isoler strictement la contribution :
+\begin{itemize}
+  \item \textbf{Tag de référence} : \texttt{v0-baseline} (objet tag annoté SHA \texttt{79a9497990cb81bac1ed4dcbc511f8dfa792f9eb}).
+  \item \textbf{Commit vérifié} : \texttt{5372e3d410a0b11da84d08ea04a1ec9ac25836fa} (\textit{first commit}).
+  \item \textbf{Branche créée} : \texttt{feature/mohamed-amine-yeferni-quality} (aucun \texttt{push} distant, aucun \texttt{commit} non autorisé).
+  \item \textbf{Écart constaté avec \texttt{main}} : la branche \texttt{main} initiale (\texttt{370a438}) contenait des PR ultérieures (PR~\#1 à \#18 : fiabilité, CI/CD, DORA). La bascule propre sur \texttt{v0-baseline} garantit une mesure initiale fidèle à l'état de référence commun.
+\end{itemize}
+
+\subsection{Périmètre ISO/IEC 25010 et place des métriques orientées objet}
+Conformément à ISO/IEC 25010~\cite{iso25010}, la caractéristique \textbf{efficacité des performances} se décompose en trois sous-caractéristiques intégralement étudiées :
+\begin{enumerate}
+  \item \textbf{Comportement temporel (\textit{Time Behaviour})} : temps de réponse (moyenne, médiane, P90, P95, P99, min, max), débit (req/s) et taux d'erreur.
+  \item \textbf{Utilisation des ressources (\textit{Resource Utilization})} : CPU Node.js, mémoire (RSS, Heap total/utilisé), latence d'Event Loop, connexions MongoDB, documents examinés, utilisation d'index et tailles des réponses HTTP.
+  \item \textbf{Capacité (\textit{Capacity})} : évolution du débit, des latences et des erreurs selon la concurrence (2 à 100 VUs) et le volume de données (Small, Medium, Large et Mega-Project).
+\end{enumerate}
+Les \textbf{métriques orientées objet} (CK : WMC, DIT, NOC, CBO, RFC, LCOM et complexités cyclomatique/cognitive) ne constituent \emph{pas} une quatrième sous-caractéristique de performance : elles complètent le diagnostic structurel et permettent de vérifier objectivement l'absence de confusion entre complexité statique et lenteur réelle à l'exécution.
+
+\subsection{Architecture backend et parcours étudiés}
+Le backend (\texttt{98} fichiers JavaScript sous \texttt{src/}, \texttt{server.js}, \texttt{13} schémas Mongoose, \texttt{68} endpoints actifs inventoriés dans \texttt{00-scope/endpoint-inventory.csv}) s'articule autour de cinq modules métier (\texttt{Authentication}, \texttt{Team\_A}, \texttt{Team\_B}, \texttt{Team\_C}, \texttt{Team\_D}) et d'une couche transverse orientée objet (\texttt{events/}, \texttt{factories/}, \texttt{facades/}, \texttt{states/}, \texttt{validators/}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.45cm and 0.6cm,
+  box/.style={draw=navy,fill=lightbg,rounded corners=2pt,minimum width=10cm,minimum height=0.6cm,align=center,font=\small\bfseries,text=navy},
+  arr/.style={-{Stealth[length=2.5mm]},thick,color=tealblue}
+]
+  \node[box] (ep) {Client HTTP / k6 (11 endpoints GET authentifiés)};
+  \node[box,below=of ep] (mw) {Middlewares Express (\texttt{json}, \texttt{cors}, \texttt{morgan}) \& Sécurité (\texttt{authenticateToken}, \texttt{authorize*})};
+  \node[box,below=of mw] (ct) {Contrôleurs / Façade (\texttt{ProjectFacade}, \texttt{dashboard.controller}, \texttt{task.controller})};
+  \node[box,below=of ct] (sv) {Services métier (\texttt{dashboard.service}, \texttt{task.service}, \texttt{UserStory.service})};
+  \node[box,below=of sv] (md) {Modèles Mongoose 8.18 (13 schémas, \texttt{lean}/\texttt{aggregate}/\texttt{find})};
+  \node[box,below=of md,fill=navy!10] (db) {MongoDB 8.3.4 (WiredTiger, replica set \texttt{rs0}, port isolé 27019)};
+  \draw[arr] (ep) -- (mw);
+  \draw[arr] (mw) -- (ct);
+  \draw[arr] (ct) -- (sv);
+  \draw[arr] (sv) -- (md);
+  \draw[arr] (md) -- (db);
+\end{tikzpicture}
+\caption{Chaîne d'exécution du backend Gestion PFE analysée durant l'étude DMAIC.}
+\label{fig:arch-flow}
+\end{figure}
+
+Les quatre endpoints historiques sont tous présents dans \texttt{v0-baseline} et ont été retenus au sein d'un mix de \textbf{11 endpoints représentatifs} : \texttt{GET /api/dashboard/:projectId} (\texttt{e01}), \texttt{/api/dashboard/projects} (\texttt{e02}), \texttt{/api/dashboard/supervisor/validations/:projectId} (\texttt{e03}), \texttt{/api/dashboard/student/tasks/standby} (\texttt{e04}), \texttt{/api/user-story/sprint/:sprintId} (\texttt{e05}), \texttt{/api/user-story} (\texttt{e06}), \texttt{/api/tasks/report/:projectId} (\texttt{e07}), \texttt{/api/tasks/sprintreport/:sprintId} (\texttt{e08}), \texttt{/api/tasks/compsupervisor/:compSupervisorId} (\texttt{e09}), \texttt{/api/tasks/userstory/:userStoryId} (\texttt{e10}) et \texttt{/api/tasks/:id} (\texttt{e11}).
+
+\textbf{Anomalie fonctionnelle relevée dès le smoke test} : les deux routes \texttt{GET /api/dashboard/student/timeline} et \texttt{GET /api/dashboard/supervisor/timeline} retournent systématiquement \textbf{HTTP 500} sur \texttt{v0-baseline} (\texttt{MissingSchemaError: Schema hasn't been registered for model "Supervisor"} dans \texttt{dashboard.service.js:370}). Elles ont été exclues de la boucle de charge k6 pour éviter de biaiser artificiellement le taux d'erreur de performance.
+
+% ============================================================================
+% SECTION 2 : PHASE MEASURE
+% ============================================================================
+\section{Phase MEASURE --- Mesures initiales (\texttt{v0-baseline})}
+
+\subsection{Environnement expérimental et jeux de données}
+Les mesures ont été conduites sur Windows (\texttt{win32 10.0.26300 x64}), CPU \texttt{Intel Core i5-11320H @ 3.20GHz} (8 threads), RAM \texttt{15,79 Go} ($\approx$3,87 Go libres au lancement), avec Node.js \texttt{v24.19.0}, npm \texttt{11.17.0}, Express \texttt{5.1.0}, Mongoose \texttt{8.18.3}, \texttt{k6 v2.4.0} et une instance locale dédiée \texttt{mongod v8.3.4} (\texttt{127.0.0.1:27019}, \texttt{--replSet rs0}, \texttt{--wiredTigerCacheSizeGB 1}, répertoire isolé \texttt{.bench-mongo/data}).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{l r r r r r r r r}
+\hline
+\textbf{Profil} & \textbf{Projets} & \textbf{Sprints} & \textbf{US} & \textbf{Tâches} & \textbf{Valid.} & \textbf{Hist.} & \textbf{Total docs} & \textbf{Taille BSON} \\
+\hline
+Small & 2 & 8 & 40 & 200 & 64 & 104 & 446 & 0,10 Mo \\
+Medium & 30 & 180 & 1\,800 & 18\,000 & 5\,412 & 9\,000 & 35\,482 & 7,83 Mo \\
+Large (+ Mega) & 101 & 810 & 9\,800 & 119\,200 & 35\,760 & 59\,600 & 228\,860 & 50,40 Mo \\
+\hline
+\end{tabular}
+\caption{Composition et volumétrie des trois jeux de données isolés générés par \texttt{seed-datasets.mjs}.}
+\label{tab:datasets}
+\end{table}
+
+\subsection{Métriques orientées objet (CK) et structurelles}
+Un analyseur AST basé sur \texttt{espree} (\texttt{01-measure/oo-metrics/analyze-static.mjs}) a analysé les \textbf{98 fichiers} de \texttt{src/} ainsi que \texttt{server.js}. Il recense exactement \textbf{22 classes ES6} (74 méthodes constructeur inclus, moyenne \textbf{3,36 méthodes/classe}), \textbf{0 cycle de dépendances} (algorithme de Tarjan) et \textbf{179 fonctions de modules}.
+
+Deux variantes de LCOM ont été calculées sur les classes possédant au moins un attribut d'instance : \textbf{LCOM1} ($\max(0, P - Q)$, Chidamber--Kemerer~\cite{chidamber1994}) et \textbf{LCOM4} (nombre de composantes connexes du graphe méthodes--attributs/appels, Hitz--Montazeri~\cite{hitz1995lcom4}). Fait méthodologique majeur : \textbf{17 classes sur 22 (77,3\,\%)} sont sans état (\textit{stateless}, abstraites ou statiques) ; la métrique LCOM classique n'y est donc pas applicable (\texttt{N/A}).
+
+\begin{table}[htbp]
+\centering
+\resizebox{\linewidth}{!}{\input{tables/table-ck-classes.tex}}
+\caption{Métriques CK et complexité des 22 classes ES6 réelles du backend (\texttt{v0-baseline}).}
+\label{tab:ck-classes}
+\end{table}
+
+En complément, l'analyse des 179 fonctions de modules met en évidence une complexité concentrée dans les services procéduraux : \texttt{UserStory.service.js:updateUserStory} (CC=28, Cognitive=30), \texttt{meeting.service.js:updateMeeting} (CC=14, Cognitive=25), \texttt{meeting.service.js:createMeeting} (CC=14, Cognitive=21) et \texttt{project.service.js:createProject} (CC=13, Cognitive=20).
+
+\subsection{Mesures initiales : comportement temporel, ressources et capacité}
+Sept scénarios \texttt{k6} ont été exécutés sur le jeu \textit{Medium} (après validation par \texttt{s0\_smoke\_small} : 292 requêtes, 0\,\% erreur, 27,65 req/s) :
+\begin{itemize}
+  \item \texttt{s1\_baseline\_medium} (2 VUs, 30 s) : débit 5,19 req/s, moy. 322,97 ms, P95 2\,264,82 ms, 0\,\% erreur.
+  \item \texttt{s2\_normal\_medium} (0$\rightarrow$10$\rightarrow$0 VUs, 60 s) : débit 12,12 req/s, moy. 626,95 ms, P95 4\,722,21 ms, 0\,\% erreur.
+  \item \texttt{s3\_high\_medium} (0$\rightarrow$30$\rightarrow$0 VUs, 60 s) : débit 13,94 req/s, moy. 1\,732,23 ms, P95 14\,960,13 ms, 0\,\% erreur.
+  \item \texttt{s4\_ramp\_medium} (0$\rightarrow$60$\rightarrow$0 VUs, 90 s) : débit 12,88 req/s, moy. 2\,439,13 ms, P95 19\,941,26 ms, \textbf{0,96\,\% erreur (12 timeouts)}.
+  \item \texttt{s5\_stress\_medium} (0$\rightarrow$100$\rightarrow$0 VUs, 60 s + drain) : débit 13,33 req/s, moy. 3\,900,07 ms, P95 30\,027,89 ms, \textbf{7,56\,\% erreur (86 timeouts)}.
+  \item \texttt{s6\_soak\_medium} (15 VUs, 180 s) : 2\,689 req., débit 14,60 req/s, moy. 953,25 ms, P95 7\,199,37 ms, 0\,\% erreur.
+  \item \texttt{s7\_concurrency\_medium} (40 VUs sans \texttt{sleep}, 30 s) : débit 13,55 req/s, moy. 2\,590,66 ms, P95 20\,878,34 ms, 0\,\% erreur.
+\end{itemize}
+La capacité multi-volumes (10 VUs, 35 s) chute de \textbf{125,38 req/s} (Small) à \textbf{13,57 req/s} (Medium), \textbf{1,36 req/s} (Large, 9,52\,\% erreurs) et \textbf{1,03 req/s} (Large Mega-Project, 18,46\,\% erreurs).
+
+\subsection{Profilage CPU V8 et plans d'exécution MongoDB initiaux}
+Le profilage CPU V8 capturé via \texttt{node:inspector} durant \texttt{s2\_normal\_medium\_cpuprof} (\texttt{35\,114,86 ms} capturés, \texttt{14\,214,94 ms} de CPU actif, GC = 1,81\,\%) montre une prédominance de \texttt{bson.cjs:deserializeObject} (805,78 ms, 5,67\,\%), \texttt{writeBuffer} (715,60 ms, 5,03\,\%), \texttt{mongoose/query.js:exec} (608,37 ms, 4,28\,\%), \texttt{express/response.js:stringify} (454,03 ms, 3,19\,\%) et des routines d'hydratation Mongoose (\texttt{Document.init}, \texttt{\_changeState}, \texttt{\$\_\_init}, \texttt{applyDefaults}, \texttt{\$toObject}, $>$1\,400 ms cumulés).
+
+Côté MongoDB, l'analyse \texttt{explain("executionStats")}~\cite{mongodb_explain} sur 19 requêtes révèle \textbf{5 \texttt{COLLSCAN}} (sur \texttt{tasks} et \texttt{sprints}), \textbf{4 tris en mémoire (\texttt{SORT})}, un scan de 18\,000 (Medium) / 119\,200 (Large) tâches sur chaque filtre \texttt{userStoryId}, un repli sur l'index peu sélectif \texttt{deletedAt\_1} pour \texttt{Validation} (5\,412 / 35\,760 clés par tâche \texttt{Done}) et une agrégation \texttt{getProgress} s'exécutant en \textbf{1\,026 ms (Medium)} et \textbf{11\,501 ms (Large)}.
+
+% ============================================================================
+% SECTION 3 : PHASE ANALYZE
+% ============================================================================
+\section{Phase ANALYZE --- Diagnostic, Pareto, Ishikawa et hotspots}
+
+\subsection{Analyse de Pareto}
+La figure~\ref{fig:pareto-latency} illustre la distribution cumulée du temps d'attente total ($\text{moyenne} \times \text{nombre de requêtes}$) sur \texttt{s2\_normal\_medium}. Deux seuls endpoints expliquent \textbf{92,69\,\% du temps d'attente total} : \texttt{GET /api/dashboard/supervisor/validations/:projectId} (\textbf{65,43\,\%}) et \texttt{GET /api/dashboard/:projectId} (\textbf{27,26\,\%}). Par ailleurs, \textbf{100\,\% des 98 timeouts HTTP} enregistrés en \texttt{s4\_ramp} et \texttt{s5\_stress} concernent uniquement \texttt{e03\_pending\_validations}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=14cm,
+  height=6.2cm,
+  bar width=16pt,
+  ymin=0, ymax=75,
+  ylabel={Contribution au temps d'attente (\%)},
+  symbolic x coords={e03,e01,e09,e07,e04,e08,e10,e06,e05,e11,e02},
+  xtick=data,
+  x tick label style={font=\scriptsize},
+  nodes near coords,
+  nodes near coords style={font=\tiny},
+  every axis plot post/.style={fill=tealblue!85,draw=navy},
+  grid=major,
+  ymajorgrids=true,
+  xmajorgrids=false
+]
+\addplot coordinates {(e03,65.43) (e01,27.26) (e09,1.90) (e07,1.09) (e04,1.07) (e08,0.83) (e10,0.71) (e06,0.60) (e05,0.43) (e11,0.35) (e02,0.35)};
+\end{axis}
+\end{tikzpicture}
+\caption{Pareto du temps d'attente cumulé par endpoint (\texttt{s2\_normal\_medium}, \texttt{v0-baseline}).}
+\label{fig:pareto-latency}
+\end{figure}
+
+Sur le volet \textbf{volume réseau}, deux endpoints représentent \textbf{81,37\,\%} des octets moyens transférés : \texttt{e09\_tasks\_compsup} (569\,188 o, 70,61\,\%) et \texttt{e07\_task\_report\_project} (86\,706 o, 10,76\,\%). Sur \textbf{Large}, les 4 requêtes \texttt{COLLSCAN} sur \texttt{tasks} représentent \textbf{85,96\,\%} des documents examinés dans \texttt{explain-large.csv}.
+
+\subsection{Diagramme d'Ishikawa}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.9, every node/.style={transform shape},
+  cat/.style={draw=navy,fill=lightbg,rounded corners=2pt,font=\scriptsize\bfseries,text=navy,align=center,minimum width=2.4cm},
+  cause/.style={font=\tiny,align=left,text=black,fill=white,inner sep=1.2pt}
+]
+  \draw[-{Stealth[length=3mm]},ultra thick,color=navy] (0,0) -- (13.4,0);
+  \node[draw=accentred,fill=accentred!10,rounded corners=2pt,font=\scriptsize\bfseries,text=accentred,align=center,right] at (13.5,0) {Performance\\dégradée\\du backend};
+
+  % Haut — branches en arrière-plan
+  \node[cat] (m) at (2.2,2.7) {Méthodes};
+  \node[cat] (l) at (6.7,2.7) {Logiciel};
+  \node[cat] (d) at (11.2,2.7) {Données};
+  \draw[thick,color=tealblue!80] (m.south) -- (3.8,0);
+  \draw[thick,color=tealblue!80] (l.south) -- (8.3,0);
+  \draw[thick,color=tealblue!80] (d.south) -- (12.4,0);
+
+  \node[cause,anchor=west] at (0.0,1.85) {$\bullet$ Boucle N+1 \texttt{getPendingValidations} (D)};
+  \node[cause,anchor=west] at (0.0,1.25) {$\bullet$ \texttt{\$lookup} 3 niv. \texttt{getProgress} (D)};
+  \node[cause,anchor=west] at (0.0,0.65) {$\bullet$ \texttt{.populate} redondant (D)};
+
+  \node[cause,anchor=west] at (4.6,1.85) {$\bullet$ Hydratation sans \texttt{.lean()} (D)};
+  \node[cause,anchor=west] at (4.6,1.25) {$\bullet$ BSON/JSON CPU élevé (D)};
+  \node[cause,anchor=west] at (4.6,0.65) {$\bullet$ Ref. \texttt{Supervisor} absente (D)};
+
+  \node[cause,anchor=west] at (9.1,1.85) {$\bullet$ Pas d'index \texttt{tasks.userStoryId} (D)};
+  \node[cause,anchor=west] at (9.1,1.25) {$\bullet$ Index \texttt{deletedAt\_1} faible (D)};
+  \node[cause,anchor=west] at (9.1,0.65) {$\bullet$ Pas d'index \texttt{Validation} (D)};
+
+  % Bas — branches en arrière-plan
+  \node[cat] (r) at (2.2,-2.7) {Ressources};
+  \node[cat] (c) at (6.7,-2.7) {Charge};
+  \node[cat] (me) at (11.2,-2.7) {Mesure};
+  \draw[thick,color=tealblue!80] (r.north) -- (3.8,0);
+  \draw[thick,color=tealblue!80] (c.north) -- (8.3,0);
+  \draw[thick,color=tealblue!80] (me.north) -- (12.4,0);
+
+  \node[cause,anchor=west] at (0.0,-0.75) {$\bullet$ Event loop saturée (D)};
+  \node[cause,anchor=west] at (0.0,-1.35) {$\bullet$ Pool MongoDB : 102 conn. (D)};
+  \node[cause,anchor=west] at (0.0,-1.95) {$\bullet$ Co-localisation Windows (P)};
+
+  \node[cause,anchor=west] at (4.6,-0.75) {$\bullet$ Saturation dès 13--14 req/s (D)};
+  \node[cause,anchor=west] at (4.6,-1.35) {$\bullet$ Dégradation super-linéaire (D)};
+  \node[cause,anchor=west] at (4.6,-1.95) {$\bullet$ Absence de pagination (D)};
+
+  \node[cause,anchor=west] at (9.1,-0.75) {$\bullet$ Timer Windows 15,6 ms (D)};
+  \node[cause,anchor=west] at (9.1,-1.35) {$\bullet$ Logs \texttt{morgan} synchrone (H)};
+\end{tikzpicture}
+\caption{Diagramme d'Ishikawa des causes de dégradation (D : démontrée, P : probable, H : hypothétique).}
+\label{fig:ishikawa}
+\end{figure}
+
+\subsection{Hotspots identifiés et lien avec les métriques OO}
+Huit hotspots documentés (\texttt{02-analyze/hotspots.csv}) ont été priorisés : \textbf{P1} (\texttt{H-01} N+1 \texttt{getPendingValidations}, \texttt{H-02} \texttt{\$lookup} \texttt{getProgress}, \texttt{H-03} absence d'index \texttt{tasks.userStoryId}), \textbf{P2} (\texttt{H-04} index \texttt{UserStory}, \texttt{H-05} hydratation Mongoose / \texttt{.populate} redondant dans \texttt{task.service.js} et \texttt{UserStory.service.js}), \textbf{P3} (\texttt{H-06} \texttt{.lean()} dans \texttt{auth.middleware.js}, \texttt{H-07} index \texttt{Meeting}, \texttt{H-08} index \texttt{Sprint}).
+
+\textbf{Observation méthodologique cruciale} : aucun des deux hotspots critiques (\texttt{H-01}, \texttt{H-02}) ne correspond à une classe ES6 ni à une fonction de forte complexité cyclomatique (\texttt{CC = 6} pour \texttt{getPendingValidations}, \texttt{CC = 5} pour \texttt{getProgress}). À l'inverse, \texttt{updateUserStory} (\texttt{CC = 28}) et \texttt{ProjectFacade} (\texttt{WMC = 21}, \texttt{RFC = 42}) n'expliquent pas la lenteur observée. Aucun refactoring artificiel des classes n'a donc été entrepris.
+
+% ============================================================================
+% SECTION 4 : PHASE IMPROVE
+% ============================================================================
+\section{Phase IMPROVE --- Optimisations appliquées}
+
+Neuf fichiers source ont été modifiés pour un bilan net de \textbf{$-21$ lignes} (\texttt{154 insertions(+)}, \texttt{175 deletions(-)}). Le diff complet est archivé dans \texttt{06-evidence/git-diffs/improve-changes.diff}.
+
+\begin{enumerate}
+  \item \textbf{Indexation MongoDB ciblée (+6 index sur 5 modèles, 37 $\rightarrow$ 43 index)} :
+  \begin{itemize}
+    \item \texttt{task.model.js} (\texttt{H-03}) : \texttt{\{ userStoryId: 1, status: 1 \}}.
+    \item \texttt{UserStory.model.js} (\texttt{H-04}) : \texttt{\{ sprintId: 1, deletedAt: 1, createdAt: 1 \}} et \texttt{\{ sprintId: 1, deletedAt: 1, startDate: 1 \}}.
+    \item \texttt{validation.model.js} (\texttt{H-01}) : \texttt{\{ taskId: 1, deletedAt: 1, createdAt: -1 \}}.
+    \item \texttt{sprint.model.js} (\texttt{H-08}) : \texttt{\{ projectId: 1 \}}.
+    \item \texttt{meeting.model.js} (\texttt{H-07}) : \texttt{\{ projectId: 1, deletedAt: 1, scheduledDate: -1 \}}.
+  \end{itemize}
+  \item \textbf{Suppression de la boucle N+1 dans \texttt{getPendingValidations} (\texttt{H-01})} : remplacement des 240/460 appels séquentiels \texttt{Validation.find()} par une agrégation unique groupée par \texttt{taskId} et jointe en $O(n)$ via \texttt{Map} :
+\begin{lstlisting}[language=Java,caption={Extrait après optimisation --- \texttt{dashboard.service.js:getPendingValidations}.}]
+const doneTaskIds = doneTasks.map(t => t._id);
+const latestValidations = await Validation.aggregate([
+  { $match: { taskId: { $in: doneTaskIds }, deletedAt: null } },
+  { $sort: { taskId: 1, createdAt: -1 } },
+  { $group: { _id: '$taskId', lastValidation: { $first: '$$ROOT' } } }
+]);
+const validationByTaskId = new Map(
+  latestValidations.map(entry => [entry._id.toString(), entry.lastValidation])
+);
+\end{lstlisting}
+  \item \textbf{Refonte de \texttt{getProgress} (\texttt{H-02})} : remplacement du pipeline \texttt{\$lookup} imbriqué à 3 niveaux par trois lectures plates (\texttt{Project}, \texttt{Sprint}, \texttt{UserStory} en \texttt{.select().lean()}) suivies d'une agrégation couverte \texttt{Task.aggregate([\{\$match: \{userStoryId: \{\$in\}\}\}, \{\$group: ...\}])} et d'un assemblage en mémoire via \texttt{Map}.
+  \item \textbf{Réduction de l'hydratation Mongoose (\texttt{H-05}, \texttt{H-06})} : ajout de \texttt{.lean()} et de projections \texttt{.select()}~\cite{mongoose_lean} dans \texttt{task.service.js} (avec suppression du \texttt{.populate('sprints')} redondant dans \texttt{makeFullReport}), \texttt{UserStory.service.js} et \texttt{auth.middleware.js}.
+\end{enumerate}
+
+\textbf{Validations préalables au contrôle} : \texttt{npm test} passe à \textbf{6/6}, ESLint ne signale \textbf{aucune nouvelle erreur} (2 erreurs \texttt{no-undef} préexistantes ligne 123 de \texttt{UserStory.service.js} inchangées), et le test de non-régression HTTP confirme \textbf{19/19 statuts identiques} et \textbf{19/19 tailles de payload strictement identiques} octet pour octet.
+
+% ============================================================================
+% SECTION 5 : PHASE CONTROL
+% ============================================================================
+\section{Phase CONTROL --- Mesures finales et comparaison avant/après}
+
+La campagne complète a été rejouée à l'identique sur les \emph{mêmes} documents et \texttt{ObjectIds} (index synchronisés sans ré-ingestion). Les formules utilisées sont :
+\[
+\text{Gain}_{(-)} = \frac{V_{\text{init}} - V_{\text{fin}}}{V_{\text{init}}} \times 100
+\qquad\text{et}\qquad
+\text{Gain}_{(+)} = \frac{V_{\text{fin}} - V_{\text{init}}}{V_{\text{init}}} \times 100.
+\]
+
+\subsection{Comparaison du comportement temporel}
+\begin{table}[htbp]
+\centering
+\resizebox{\linewidth}{!}{\input{tables/table-scenarios-compare.tex}}
+\caption{Comparaison avant/après sur les 7 scénarios k6 (\textit{Medium}, 35\,482 docs). Latences en ms.}
+\label{tab:scenarios-compare}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=14cm,
+  height=6.2cm,
+  bar width=11pt,
+  ymin=0, ymax=225,
+  ylabel={Débit observé (req/s)},
+  symbolic x coords={s1,s2,s3,s4,s5,s6,s7},
+  xtick=data,
+  legend style={at={(0.02,0.96)},anchor=north west,font=\scriptsize},
+  grid=major,
+  ymajorgrids=true,
+  xmajorgrids=false
+]
+\addplot[fill=accentred!75,draw=accentred] coordinates {(s1,5.19) (s2,12.12) (s3,13.94) (s4,12.88) (s5,13.33) (s6,14.60) (s7,13.55)};
+\addplot[fill=accentgreen!80,draw=accentgreen] coordinates {(s1,31.98) (s2,119.65) (s3,177.01) (s4,169.73) (s5,184.55) (s6,194.48) (s7,184.09)};
+\legend{Avant (\texttt{v0-baseline}),Après (IMPROVE)}
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison du débit HTTP (req/s) avant et après optimisation sur le jeu \textit{Medium}.}
+\label{fig:rps-compare}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\resizebox{\linewidth}{!}{\input{tables/table-endpoints-s2.tex}}
+\caption{Comparaison avant/après par endpoint sur \texttt{s2\_normal\_medium} (latences en ms, taille identique).}
+\label{tab:endpoints-s2}
+\end{table}
+
+\clearpage
+\subsection{Comparaison de la capacité multi-volumes}
+\begin{table}[htbp]
+\centering
+\resizebox{\linewidth}{!}{\input{tables/table-capacity-compare.tex}}
+\caption{Comparaison de la capacité multi-volumes (10 VUs, 35 s) avant et après optimisation.}
+\label{tab:capacity-compare}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=12.5cm,
+  height=5.8cm,
+  bar width=16pt,
+  ymin=0, ymax=175,
+  ylabel={Débit observé à 10 VUs (req/s)},
+  symbolic x coords={Small,Medium,Large,Mega},
+  xtick=data,
+  legend style={at={(0.98,0.96)},anchor=north east,font=\scriptsize},
+  grid=major,
+  ymajorgrids=true,
+  xmajorgrids=false
+]
+\addplot[fill=accentred!75,draw=accentred] coordinates {(Small,125.38) (Medium,13.57) (Large,1.36) (Mega,1.03)};
+\addplot[fill=accentgreen!80,draw=accentgreen] coordinates {(Small,148.58) (Medium,130.03) (Large,70.76) (Mega,55.02)};
+\legend{Avant (\texttt{v0-baseline}),Après (IMPROVE)}
+\end{axis}
+\end{tikzpicture}
+\caption{Capacité multi-volumes (débit req/s à 10 VUs) : effondrement initial vs résistance à l'échelle.}
+\label{fig:capacity-compare}
+\end{figure}
+
+\clearpage
+\subsection{Ressources, stabilité mémoire, profilage CPU et MongoDB}
+\begin{table}[htbp]
+\centering
+\resizebox{\linewidth}{!}{\input{tables/table-resources-compare.tex}}
+\caption{Utilisation des ressources avant et après optimisation (\textit{Medium}). CPU = \% d'un cœur logique.}
+\label{tab:resources-compare}
+\end{table}
+
+L'augmentation du CPU moyen absolu (ex. 38,7\,\% $\rightarrow$ 115,2\,\% d'un cœur en \texttt{s5\_stress}) ne traduit \emph{pas} une dégradation, mais l'élimination des temps morts d'attente MongoDB : le serveur traite désormais \textbf{13,8$\times$ plus de requêtes/s}. Ramené à l'unité de débit, le coût CPU passe de \textbf{2,90\,\% à 0,62\,\% CPU/(req/s)} en \texttt{s5\_stress} ($-78{,}6\,\%$). En parallèle, la latence d'Event Loop P50 chute de \textbf{123,87 ms à 37,98 ms} ($-69{,}34\,\%$) et le pic de connexions MongoDB recule de \textbf{102 à 79} ($-22{,}55\,\%$).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=13.5cm,
+  height=5.6cm,
+  xlabel={Temps écoulé (s)},
+  ylabel={RSS (Mo)},
+  ymin=100, ymax=420,
+  legend style={at={(0.98,0.08)},anchor=south east,font=\scriptsize},
+  grid=major
+]
+\addplot[thick,color=accentred] table[x=uptime_sec,y=rss_mb,col sep=comma] {figures/soak-before.csv};
+\addplot[thick,color=accentgreen] table[x=uptime_sec,y=rss_mb,col sep=comma] {figures/soak-after.csv};
+\legend{Avant (\texttt{s6\_soak} : 2\,689 req.),Après (\texttt{s6\_soak} : 35\,098 req.)}
+\end{axis}
+\end{tikzpicture}
+\caption{Évolution de la mémoire RSS durant l'endurance \texttt{s6\_soak\_medium} (180 s, 15 VUs). Plateau stable sans dérive.}
+\label{fig:soak-rss}
+\end{figure}
+
+Sur le plan MongoDB (tableau~\ref{tab:explain-large}), tous les \texttt{COLLSCAN} disparaissent sur \textit{Large} et \textit{Medium}. Compromis de stockage documenté : la taille totale des index passe de 12,51 Mo à 15,03 Mo sur \textit{Large} ($+20{,}1\,\%$) et de 0,38 Mo à 4,42 Mo sur \textit{Medium}.
+
+\begin{table}[htbp]
+\centering
+\resizebox{\linewidth}{!}{\input{tables/table-explain-large.tex}}
+\caption{Plans \texttt{explain("executionStats")} sur \textit{Large} (228\,860 docs) : Avant / Après.}
+\label{tab:explain-large}
+\end{table}
+
+Le profilage V8 CPU CONTROL (\texttt{s2\_normal\_medium}) confirme que les routines d'hydratation Mongoose (\texttt{Document.init}, \texttt{\_changeState}, \texttt{applyDefaults}) ont disparu du top 5 au profit du travail utile de sérialisation/désérialisation (\texttt{express.json} 10,43\,\%, \texttt{bson.deserializeObject} 9,00\,\%). Les métriques orientées objet recalculées (\texttt{04-control/oo-metrics/}) sont strictement identiques à la baseline (22 classes, 74 méthodes, 0 cycle).
+
+\subsection{Plan de contrôle continu}
+\begin{table}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l l l}
+\hline
+\textbf{Indicateur} & \textbf{Fréquence} & \textbf{Seuil proposé} & \textbf{Action corrective} \\
+\hline
+P95 mix \texttt{s2\_normal} & Mensuel / release & $>$ 250 ms & Vérifier \texttt{explain} des requêtes modifiées \\
+P95 \texttt{e01\_dashboard\_progress} & Hebdo / CI perf & $>$ 150 ms & Contrôler l'index \texttt{\{userStoryId:1,status:1\}} \\
+P95 \texttt{e03\_pending\_validations} & Hebdo / CI perf & $>$ 200 ms & Vérifier l'absence de boucle N+1 \\
+Taux d'erreur en stress & Mensuel & $>$ 0,5\,\% & Inspecter logs, timeouts et pool MongoDB \\
+Plans \texttt{COLLSCAN} & Chaque PR \texttt{models/services} & $\ge 1$ non justifié & Ajouter un index composé adapté \\
+Event Loop Delay P50 & Continu (APM) & $>$ 50 ms soutenu & Capturer un profil \texttt{node:inspector} \\
+Mémoire RSS (soak) & Mensuel & $+20\,\%$ post warm-up & Capturer un heap snapshot V8 \\
+Cycles / classes & Chaque sprint & Nouveau cycle & Revue d'architecture ciblée \\
+\hline
+\end{tabular}}
+\caption{Plan de contrôle continu (seuils opérationnels proposés, distincts des valeurs mesurées).}
+\label{tab:control-plan}
+\end{table}
+
+% ============================================================================
+% SECTION 6 : CONCLUSION ET LIMITES
+% ============================================================================
+\section{Synthèse, limites et perspectives}
+
+L'intervention DMAIC a transformé les performances du backend Gestion PFE sur les trois sous-caractéristiques ISO/IEC 25010 : \textbf{comportement temporel} (latence moyenne $-91{,}7\,\%$ à $-97{,}2\,\%$, P95 $-98{,}0\,\%$ à $-99{,}2\,\%$), \textbf{utilisation des ressources} (0 \texttt{COLLSCAN}, $-69{,}3\,\%$ de délai Event Loop P50 en stress, $-22{,}6\,\%$ de connexions pic, $-78{,}6\,\%$ de CPU par requête/s) et \textbf{capacité} ($53{,}4\times$ de débit sur le Mega-Project avec 0\,\% d'erreur contre 18,46\,\%).
+
+\textbf{Limites} : co-localisation \texttt{k6}/Node/MongoDB sur une seule machine Windows, granularité du timer Windows ($\approx$15,6 ms au repos), scénarios k6 en lecture seule (préservation de la cardinalité), et non-correction volontaire des routes \texttt{/api/dashboard/*/timeline} (hors périmètre pour préserver la comparabilité stricte).
+
+\textbf{Perspectives} : (1) corriger le défaut \texttt{MissingSchemaError: Supervisor} dans \texttt{validation.model.js} / \texttt{dashboard.service.js} ; (2) introduire une pagination optionnelle sur \texttt{GET /api/tasks/compsupervisor/:id} (2,61 Mo sur Large) ; (3) intégrer les scripts \texttt{explain-control.mjs} et \texttt{k6} dans le pipeline CI.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\section{Traçabilité des artefacts et commandes clés}
+L'ensemble des scripts, logs, fichiers bruts, plans \texttt{explain}, profils V8 et diffs Git est archivé sous \texttt{quality-performance/} :
+\begin{itemize}
+  \item \texttt{00-scope/} : \texttt{backend-architecture.md}, \texttt{endpoint-inventory.csv} (68 routes).
+  \item \texttt{01-measure/} : \texttt{environment.md}, \texttt{oo-metrics/}, \texttt{datasets/} (manifests S/M/L), \texttt{time-behaviour/}, \texttt{resource-utilization/}, \texttt{capacity/}, \texttt{mongodb-analysis/}, \texttt{profiling/}, \texttt{raw-results/}.
+  \item \texttt{02-analyze/} : \texttt{hotspots.csv}, \texttt{pareto/}, \texttt{ishikawa/}, \texttt{root-causes.md}, \texttt{oo-analysis.md}, \texttt{limitations.md}.
+  \item \texttt{03-improve/} : \texttt{improvement-plan.md}, \texttt{code-changes.md}, \texttt{before-after-code/}, \texttt{test-results/indexes-synced.json}.
+  \item \texttt{04-control/} : \texttt{final-measurements/}, \texttt{oo-metrics/}, \texttt{before-after-comparison.csv} (407 lignes), \texttt{regression-tests/smoke-regression-small.json}, \texttt{control-plan.md}.
+  \item \texttt{05-report/} : \texttt{report.tex}, \texttt{references.bib}, \texttt{tables/*.tex}, \texttt{figures/*.csv}.
+  \item \texttt{06-evidence/} : \texttt{execution-log.md}, \texttt{git-diffs/improve-changes.diff}, \texttt{test-logs/}.
+\end{itemize}
+
+\end{document}

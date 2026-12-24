@@ -1,0 +1,412 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: C:\Users\yefer\Desktop\qualité - project\gestion_pfe_QL_DevOps\quality-performance\01-measure\time-behaviour\k6-suite.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 1m30s max duration (incl. graceful stop):
+              * main: Up to 100 looping VUs for 1m0s over 4 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+running (0m01.0s), 002/100 VUs, 0 complete and 0 interrupted iterations
+main   [   1% ] 002/100 VUs  0m00.6s/1m00.0s
+
+running (0m02.0s), 005/100 VUs, 13 complete and 0 interrupted iterations
+main   [   3% ] 005/100 VUs  0m01.6s/1m00.0s
+
+running (0m03.0s), 008/100 VUs, 31 complete and 0 interrupted iterations
+main   [   4% ] 008/100 VUs  0m02.6s/1m00.0s
+
+running (0m04.0s), 012/100 VUs, 49 complete and 0 interrupted iterations
+main   [   6% ] 012/100 VUs  0m03.6s/1m00.0s
+
+running (0m05.0s), 015/100 VUs, 67 complete and 0 interrupted iterations
+main   [   8% ] 015/100 VUs  0m04.7s/1m00.0s
+
+running (0m06.0s), 018/100 VUs, 86 complete and 0 interrupted iterations
+main   [   9% ] 018/100 VUs  0m05.6s/1m00.0s
+
+running (0m07.0s), 022/100 VUs, 107 complete and 0 interrupted iterations
+main   [  11% ] 022/100 VUs  0m06.6s/1m00.0s
+
+running (0m08.0s), 025/100 VUs, 128 complete and 0 interrupted iterations
+main   [  13% ] 025/100 VUs  0m07.7s/1m00.0s
+
+running (0m09.0s), 028/100 VUs, 147 complete and 0 interrupted iterations
+main   [  14% ] 028/100 VUs  0m08.6s/1m00.0s
+
+running (0m10.0s), 032/100 VUs, 166 complete and 0 interrupted iterations
+main   [  16% ] 032/100 VUs  0m09.6s/1m00.0s
+
+running (0m11.0s), 035/100 VUs, 183 complete and 0 interrupted iterations
+main   [  18% ] 035/100 VUs  0m10.6s/1m00.0s
+
+running (0m12.0s), 038/100 VUs, 203 complete and 0 interrupted iterations
+main   [  19% ] 038/100 VUs  0m11.7s/1m00.0s
+
+running (0m13.0s), 042/100 VUs, 217 complete and 0 interrupted iterations
+main   [  21% ] 042/100 VUs  0m12.6s/1m00.0s
+
+running (0m14.0s), 045/100 VUs, 239 complete and 0 interrupted iterations
+main   [  23% ] 045/100 VUs  0m13.6s/1m00.0s
+
+running (0m15.0s), 048/100 VUs, 258 complete and 0 interrupted iterations
+main   [  24% ] 048/100 VUs  0m14.7s/1m00.0s
+
+running (0m16.0s), 051/100 VUs, 279 complete and 0 interrupted iterations
+main   [  26% ] 051/100 VUs  0m15.7s/1m00.0s
+
+running (0m17.0s), 053/100 VUs, 300 complete and 0 interrupted iterations
+main   [  28% ] 053/100 VUs  0m16.7s/1m00.0s
+
+running (0m18.0s), 055/100 VUs, 315 complete and 0 interrupted iterations
+main   [  29% ] 055/100 VUs  0m17.6s/1m00.0s
+
+running (0m19.1s), 057/100 VUs, 333 complete and 0 interrupted iterations
+main   [  31% ] 057/100 VUs  0m18.7s/1m00.0s
+
+running (0m20.1s), 059/100 VUs, 352 complete and 0 interrupted iterations
+main   [  33% ] 059/100 VUs  0m19.7s/1m00.0s
+
+running (0m21.0s), 061/100 VUs, 371 complete and 0 interrupted iterations
+main   [  34% ] 061/100 VUs  0m20.6s/1m00.0s
+
+running (0m22.0s), 063/100 VUs, 391 complete and 0 interrupted iterations
+main   [  36% ] 063/100 VUs  0m21.6s/1m00.0s
+
+running (0m23.0s), 065/100 VUs, 410 complete and 0 interrupted iterations
+main   [  38% ] 065/100 VUs  0m22.6s/1m00.0s
+
+running (0m24.0s), 067/100 VUs, 432 complete and 0 interrupted iterations
+main   [  39% ] 067/100 VUs  0m23.7s/1m00.0s
+
+running (0m25.0s), 069/100 VUs, 448 complete and 0 interrupted iterations
+main   [  41% ] 069/100 VUs  0m24.7s/1m00.0s
+
+running (0m26.0s), 071/100 VUs, 467 complete and 0 interrupted iterations
+main   [  43% ] 071/100 VUs  0m25.7s/1m00.0s
+
+running (0m27.0s), 073/100 VUs, 486 complete and 0 interrupted iterations
+main   [  44% ] 073/100 VUs  0m26.7s/1m00.0s
+
+running (0m28.1s), 075/100 VUs, 506 complete and 0 interrupted iterations
+main   [  46% ] 075/100 VUs  0m27.7s/1m00.0s
+
+running (0m29.1s), 077/100 VUs, 523 complete and 0 interrupted iterations
+main   [  48% ] 077/100 VUs  0m28.7s/1m00.0s
+
+running (0m30.1s), 079/100 VUs, 546 complete and 0 interrupted iterations
+main   [  50% ] 079/100 VUs  0m29.7s/1m00.0s
+
+running (0m31.0s), 080/100 VUs, 560 complete and 0 interrupted iterations
+main   [  51% ] 080/100 VUs  0m30.6s/1m00.0s
+
+running (0m32.0s), 081/100 VUs, 579 complete and 0 interrupted iterations
+main   [  53% ] 081/100 VUs  0m31.6s/1m00.0s
+
+running (0m33.0s), 082/100 VUs, 596 complete and 0 interrupted iterations
+main   [  54% ] 082/100 VUs  0m32.6s/1m00.0s
+
+running (0m34.0s), 083/100 VUs, 617 complete and 0 interrupted iterations
+main   [  56% ] 083/100 VUs  0m33.7s/1m00.0s
+
+running (0m35.0s), 084/100 VUs, 634 complete and 0 interrupted iterations
+main   [  58% ] 084/100 VUs  0m34.6s/1m00.0s
+
+running (0m36.0s), 085/100 VUs, 651 complete and 0 interrupted iterations
+main   [  59% ] 085/100 VUs  0m35.7s/1m00.0s
+
+running (0m37.1s), 086/100 VUs, 669 complete and 0 interrupted iterations
+main   [  61% ] 086/100 VUs  0m36.8s/1m00.0s
+
+running (0m38.0s), 087/100 VUs, 685 complete and 0 interrupted iterations
+main   [  63% ] 087/100 VUs  0m37.6s/1m00.0s
+
+running (0m39.0s), 088/100 VUs, 704 complete and 0 interrupted iterations
+main   [  64% ] 088/100 VUs  0m38.6s/1m00.0s
+
+running (0m40.0s), 089/100 VUs, 721 complete and 0 interrupted iterations
+main   [  66% ] 089/100 VUs  0m39.6s/1m00.0s
+
+running (0m41.0s), 090/100 VUs, 742 complete and 0 interrupted iterations
+main   [  68% ] 090/100 VUs  0m40.7s/1m00.0s
+
+running (0m42.0s), 091/100 VUs, 763 complete and 0 interrupted iterations
+main   [  69% ] 091/100 VUs  0m41.7s/1m00.0s
+
+running (0m43.0s), 092/100 VUs, 780 complete and 0 interrupted iterations
+main   [  71% ] 092/100 VUs  0m42.6s/1m00.0s
+
+running (0m44.0s), 093/100 VUs, 799 complete and 0 interrupted iterations
+main   [  73% ] 093/100 VUs  0m43.7s/1m00.0s
+
+running (0m45.0s), 094/100 VUs, 817 complete and 0 interrupted iterations
+main   [  74% ] 094/100 VUs  0m44.7s/1m00.0s
+
+running (0m46.0s), 095/100 VUs, 839 complete and 0 interrupted iterations
+main   [  76% ] 095/100 VUs  0m45.6s/1m00.0s
+
+running (0m47.0s), 096/100 VUs, 855 complete and 0 interrupted iterations
+main   [  78% ] 096/100 VUs  0m46.7s/1m00.0s
+
+running (0m48.0s), 097/100 VUs, 881 complete and 0 interrupted iterations
+main   [  79% ] 097/100 VUs  0m47.7s/1m00.0s
+
+running (0m49.1s), 098/100 VUs, 901 complete and 0 interrupted iterations
+main   [  81% ] 098/100 VUs  0m48.7s/1m00.0s
+
+running (0m50.0s), 099/100 VUs, 914 complete and 0 interrupted iterations
+main   [  83% ] 099/100 VUs  0m49.6s/1m00.0s
+
+running (0m51.1s), 099/100 VUs, 940 complete and 0 interrupted iterations
+main   [  85% ] 099/100 VUs  0m50.7s/1m00.0s
+
+running (0m52.0s), 096/100 VUs, 960 complete and 0 interrupted iterations
+main   [  86% ] 096/100 VUs  0m51.7s/1m00.0s
+
+running (0m53.0s), 090/100 VUs, 978 complete and 0 interrupted iterations
+main   [  88% ] 090/100 VUs  0m52.6s/1m00.0s
+
+running (0m54.0s), 087/100 VUs, 994 complete and 0 interrupted iterations
+main   [  89% ] 087/100 VUs  0m53.6s/1m00.0s
+
+running (0m55.1s), 083/100 VUs, 1015 complete and 0 interrupted iterations
+main   [  91% ] 083/100 VUs  0m54.7s/1m00.0s
+
+running (0m56.1s), 079/100 VUs, 1031 complete and 0 interrupted iterations
+main   [  93% ] 079/100 VUs  0m55.8s/1m00.0s
+
+running (0m57.0s), 074/100 VUs, 1043 complete and 0 interrupted iterations
+main   [  94% ] 074/100 VUs  0m56.7s/1m00.0s
+
+running (0m58.0s), 068/100 VUs, 1059 complete and 0 interrupted iterations
+main   [  96% ] 068/100 VUs  0m57.7s/1m00.0s
+
+running (0m59.0s), 062/100 VUs, 1071 complete and 0 interrupted iterations
+main   [  98% ] 062/100 VUs  0m58.6s/1m00.0s
+
+running (1m00.0s), 054/100 VUs, 1082 complete and 0 interrupted iterations
+main   [  99% ] 054/100 VUs  0m59.7s/1m00.0s
+
+running (1m01.1s), 050/100 VUs, 1086 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m02.0s), 047/100 VUs, 1089 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m03.1s), 045/100 VUs, 1091 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m04.1s), 041/100 VUs, 1095 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m05.0s), 040/100 VUs, 1096 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m06.1s), 038/100 VUs, 1098 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m07.0s), 037/100 VUs, 1099 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m08.0s), 035/100 VUs, 1101 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m09.1s), 033/100 VUs, 1103 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m10.2s), 031/100 VUs, 1105 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m12.0s), 027/100 VUs, 1109 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m12.1s), 027/100 VUs, 1109 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m13.3s), 024/100 VUs, 1112 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m15.2s), 021/100 VUs, 1115 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m16.2s), 019/100 VUs, 1117 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m17.0s), 018/100 VUs, 1118 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m18.3s), 015/100 VUs, 1121 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m19.2s), 013/100 VUs, 1123 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m20.1s), 012/100 VUs, 1124 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m21.0s), 011/100 VUs, 1125 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m22.0s), 009/100 VUs, 1127 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m23.0s), 006/100 VUs, 1130 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m24.0s), 005/100 VUs, 1131 complete and 0 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+running (1m25.0s), 003/100 VUs, 1132 complete and 1 interrupted iterations
+main ↓ [ 100% ] 053/100 VUs  1m0s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1135   13.30836/s
+    checks_succeeded...: 92.42% 1049 out of 1135
+    checks_failed......: 7.57%  86 out of 1135
+
+    ✗ status is 200
+      ↳  92% — ✓ 1049 / ✗ 86
+
+    CUSTOM
+    bytes_e01_dashboard_progress....: avg=7764        min=7764    med=7764     max=7764   p(90)=7764   p(95)=7764   p(99)=7764   count=104 
+    bytes_e02_dashboard_projects....: avg=1315        min=1315    med=1315     max=1315   p(90)=1315   p(95)=1315   p(99)=1315   count=104 
+    bytes_e03_pending_validations...: avg=5315.718447 min=0       med=0        max=32207  p(90)=32207  p(95)=32207  p(99)=32207  count=103 
+    bytes_e04_standby_tasks.........: avg=44682       min=44682   med=44682    max=44682  p(90)=44682  p(95)=44682  p(99)=44682  count=103 
+    bytes_e05_userstory_sprint......: avg=5397        min=5397    med=5397     max=5397   p(90)=5397   p(95)=5397   p(99)=5397   count=103 
+    bytes_e06_userstory_all.........: avg=40787       min=40787   med=40787    max=40787  p(90)=40787  p(95)=40787  p(99)=40787  count=103 
+    bytes_e07_task_report_project...: avg=86706       min=86706   med=86706    max=86706  p(90)=86706  p(95)=86706  p(99)=86706  count=103 
+    bytes_e08_task_report_sprint....: avg=14498       min=14498   med=14498    max=14498  p(90)=14498  p(95)=14498  p(99)=14498  count=103 
+    bytes_e09_tasks_compsup.........: avg=569188      min=569188  med=569188   max=569188 p(90)=569188 p(95)=569188 p(99)=569188 count=103 
+    bytes_e10_tasks_userstory.......: avg=3204        min=3204    med=3204     max=3204   p(90)=3204   p(95)=3204   p(99)=3204   count=103 
+    bytes_e11_task_by_id............: avg=360         min=360     med=360      max=360    p(90)=360    p(95)=360    p(99)=360    count=103 
+    check_failure_rate..............: 7.57%  86 out of 1135
+    lat_e01_dashboard_progress......: avg=4.27s       min=1.1s    med=4.3s     max=8.77s  p(90)=5.24s  p(95)=5.57s  p(99)=6.78s  count=104 
+    lat_e02_dashboard_projects......: avg=738.39ms    min=5.86ms  med=731.12ms max=1.71s  p(90)=1.2s   p(95)=1.35s  p(99)=1.67s  count=104 
+    lat_e03_pending_validations.....: avg=28.61s      min=4.34s   med=30.03s   max=31.1s  p(90)=30.18s p(95)=30.34s p(99)=30.88s count=103 
+    lat_e04_standby_tasks...........: avg=1.35s       min=35.18ms med=1.39s    max=2.59s  p(90)=2.25s  p(95)=2.38s  p(99)=2.58s  count=103 
+    lat_e05_userstory_sprint........: avg=862.78ms    min=14.22ms med=900.61ms max=1.79s  p(90)=1.45s  p(95)=1.56s  p(99)=1.62s  count=103 
+    lat_e06_userstory_all...........: avg=1.2s        min=15.62ms med=1.24s    max=2.64s  p(90)=2.1s   p(95)=2.15s  p(99)=2.24s  count=103 
+    lat_e07_task_report_project.....: avg=1.48s       min=49.36ms med=1.53s    max=3.09s  p(90)=2.43s  p(95)=2.73s  p(99)=2.92s  count=103 
+    lat_e08_task_report_sprint......: avg=1.03s       min=26.11ms med=1.07s    max=2.09s  p(90)=1.66s  p(95)=1.84s  p(99)=1.98s  count=103 
+    lat_e09_tasks_compsup...........: avg=2.09s       min=83.73ms med=2.15s    max=3.99s  p(90)=3.39s  p(95)=3.67s  p(99)=3.87s  count=103 
+    lat_e10_tasks_userstory.........: avg=747.4ms     min=33.96ms med=770.54ms max=1.45s  p(90)=1.24s  p(95)=1.37s  p(99)=1.44s  count=103 
+    lat_e11_task_by_id..............: avg=582.68ms    min=3.76ms  med=608.47ms max=1.16s  p(90)=1.01s  p(95)=1.09s  p(99)=1.16s  count=103 
+
+    HTTP
+    http_req_duration...............: avg=3.9s        min=3.76ms  med=1.2s     max=31.1s  p(90)=5.2s   p(95)=30.02s p(99)=30.18s count=1137
+      { expected_response:true }....: avg=1.75s       min=3.76ms  med=1.11s    max=29.84s p(90)=3.66s  p(95)=4.72s  p(99)=18.9s  count=1051
+    http_req_failed.................: 7.56%  86 out of 1137
+    http_reqs.......................: 1137   13.331811/s
+
+    EXECUTION
+    iteration_duration..............: avg=3.98s       min=54.35ms med=1.29s    max=31.2s  p(90)=5.28s  p(95)=30.1s  p(99)=30.3s  count=1135
+    iterations......................: 1135   13.30836/s
+    vus.............................: 3      min=2          max=99 
+    vus_max.........................: 100    min=100        max=100
+
+    NETWORK
+    data_received...................: 81 MB  945 kB/s
+    data_sent.......................: 452 kB 5.3 kB/s
+
+
+
+
+running (1m25.3s), 000/100 VUs, 1135 complete and 1 interrupted iterations
+main ✓ [ 100% ] 000/100 VUs  1m0s
+
+--- STDERR ---
+time="2026-12-24T16:05:13+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:13+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:14+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:14+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:14+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:15+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:15+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:16+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:17+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:17+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:18+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:18+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:19+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:19+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:20+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:20+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:21+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:21+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:22+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:24+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:24+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:25+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:25+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:26+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:26+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:27+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:27+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:28+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:28+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:29+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:29+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:30+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:30+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:31+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:31+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:32+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:33+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:33+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:34+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:34+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:35+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:35+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:36+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:36+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:37+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:38+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:38+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:38+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:39+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:40+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:40+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:41+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:41+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:42+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:43+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:43+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:45+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:45+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:45+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:46+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:46+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:47+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:48+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:48+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:48+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:49+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:49+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:50+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:51+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:51+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:52+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:53+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:53+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:53+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:54+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:54+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:55+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:55+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:56+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:57+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:57+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:05:59+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"
+time="2026-12-24T16:06:00+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c04d9a0032f9548cbe\": request timeout"

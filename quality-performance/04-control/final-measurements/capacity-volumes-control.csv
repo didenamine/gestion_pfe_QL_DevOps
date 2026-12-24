@@ -1,0 +1,5 @@
+run_id,vus_max,total_reqs,success_reqs,failed_reqs,error_rate_pct,rps,avg_ms,med_ms,min_ms,max_ms,p90_ms,p95_ms,p99_ms,data_received_mb,data_rate_kbps
+cap_small_primary,10,5256,5256,0,0,148.58,6.66,5.84,0.52,94.75,10.65,13.03,22.49,52.89,1531.05
+cap_medium_primary,10,4614,4614,0,0,130.03,14.59,12.51,0.51,92.69,27.1,31.33,45.5,323.35,9331.31
+cap_large_primary,10,2505,2505,0,0,70.76,69.41,71.64,2.06,297.4,118.01,180.1,210.08,689.91,19956.56
+cap_large_mega,10,1948,1948,0,0,55.02,103.61,94.64,2.37,377.65,191.82,259.89,303.67,702.14,20307.47

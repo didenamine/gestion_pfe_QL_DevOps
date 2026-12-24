@@ -110,112 +110,9 @@ export const getProgress = async (projectId) => {
 
   const projectObjectId = new mongoose.Types.ObjectId(projectId);
 
-  const [project] = await Project.aggregate([
-    {
-      $match: {
-        _id: projectObjectId,
-        deletedAt: null
-      }
-    },
-    {
-      $lookup: {
-        from: 'sprints',
-        let: { projectId: '$_id' },
-        pipeline: [
-          {
-            $match: {
-              $expr: {
-                $and: [
-                  { $eq: ['$projectId', '$$projectId'] },
-                  { $eq: ['$deletedAt', null] }
-                ]
-              }
-            }
-          },
-          { $sort: { orderIndex: 1, startDate: 1 } },
-          {
-            $lookup: {
-              from: 'userstories',
-              let: { sprintId: '$_id' },
-              pipeline: [
-                {
-                  $match: {
-                    $expr: {
-                      $and: [
-                        { $eq: ['$sprintId', '$$sprintId'] },
-                        { $eq: ['$deletedAt', null] }
-                      ]
-                    }
-                  }
-                },
-                {
-                  $lookup: {
-                    from: 'tasks',
-                    let: { userStoryId: '$_id' },
-                    pipeline: [
-                      {
-                        $match: {
-                          $expr: { $eq: ['$userStoryId', '$$userStoryId'] }
-                        }
-                      },
-                      {
-                        $group: {
-                          _id: null,
-                          totalTasks: { $sum: 1 },
-                          doneTasks: {
-                            $sum: {
-                              $cond: [{ $eq: ['$status', 'Done'] }, 1, 0]
-                            }
-                          }
-                        }
-                      }
-                    ],
-                    as: 'taskStats'
-                  }
-                },
-                {
-                  $addFields: {
-                    stats: {
-                      $ifNull: [
-                        { $arrayElemAt: ['$taskStats', 0] },
-                        { totalTasks: 0, doneTasks: 0 }
-                      ]
-                    }
-                  }
-                },
-                {
-                  $project: {
-                    _id: 1,
-                    storyName: 1,
-                    totalTasks: '$stats.totalTasks',
-                    doneTasks: '$stats.doneTasks'
-                  }
-                }
-              ],
-              as: 'userStories'
-            }
-          },
-          {
-            $project: {
-              _id: 1,
-              title: 1,
-              orderIndex: 1,
-              startDate: 1,
-              endDate: 1,
-              userStories: 1
-            }
-          }
-        ],
-        as: 'sprints'
-      }
-    },
-    {
-      $project: {
-        _id: 1,
-        sprints: 1
-      }
-    }
-  ]);
+  const project = await Project.findOne({ _id: projectObjectId, deletedAt: null })
+    .select("_id")
+    .lean();
 
   if (!project) {
     const error = new Error("Project not found");
@@ -223,25 +120,67 @@ export const getProgress = async (projectId) => {
     throw error;
   }
 
-  const sprints = (project.sprints || []).map((sprint) => {
-    const userStories = (sprint.userStories || []).map((story) => {
-      const totalTasks = story.totalTasks || 0;
-      const doneTasks = story.doneTasks || 0;
+  const rawSprints = await Sprint.find({ projectId: projectObjectId, deletedAt: null })
+    .select("_id title orderIndex startDate endDate")
+    .sort({ orderIndex: 1, startDate: 1 })
+    .lean();
 
-      return {
-        _id: story._id,
-        storyName: story.storyName,
-        totalTasks,
-        doneTasks,
-        progress: computePercentage(doneTasks, totalTasks)
-      };
+  const sprintIds = rawSprints.map((s) => s._id);
+  const rawStories = sprintIds.length
+    ? await UserStory.find({ sprintId: { $in: sprintIds }, deletedAt: null })
+        .select("_id storyName sprintId")
+        .lean()
+    : [];
+
+  const userStoryIds = rawStories.map((us) => us._id);
+  const taskStatsAgg = userStoryIds.length
+    ? await Task.aggregate([
+        { $match: { userStoryId: { $in: userStoryIds } } },
+        {
+          $group: {
+            _id: "$userStoryId",
+            totalTasks: { $sum: 1 },
+            doneTasks: {
+              $sum: {
+                $cond: [{ $eq: ["$status", "Done"] }, 1, 0]
+              }
+            }
+          }
+        }
+      ])
+    : [];
+
+  const statsByStoryId = new Map(
+    taskStatsAgg.map((row) => [
+      row._id.toString(),
+      { totalTasks: row.totalTasks, doneTasks: row.doneTasks }
+    ])
+  );
+
+  const storiesBySprintId = new Map();
+  for (const story of rawStories) {
+    const key = story.sprintId.toString();
+    if (!storiesBySprintId.has(key)) storiesBySprintId.set(key, []);
+    const stats = statsByStoryId.get(story._id.toString()) || { totalTasks: 0, doneTasks: 0 };
+    storiesBySprintId.get(key).push({
+      _id: story._id,
+      storyName: story.storyName,
+      totalTasks: stats.totalTasks,
+      doneTasks: stats.doneTasks,
+      progress: computePercentage(stats.doneTasks, stats.totalTasks)
     });
+  }
 
-    const sprintTotals = userStories.reduce((acc, story) => {
-      acc.totalTasks += story.totalTasks;
-      acc.doneTasks += story.doneTasks;
-      return acc;
-    }, { totalTasks: 0, doneTasks: 0 });
+  const sprints = rawSprints.map((sprint) => {
+    const userStories = storiesBySprintId.get(sprint._id.toString()) || [];
+    const sprintTotals = userStories.reduce(
+      (acc, story) => {
+        acc.totalTasks += story.totalTasks;
+        acc.doneTasks += story.doneTasks;
+        return acc;
+      },
+      { totalTasks: 0, doneTasks: 0 }
+    );
 
     return {
       _id: sprint._id,
@@ -255,11 +194,14 @@ export const getProgress = async (projectId) => {
     };
   });
 
-  const projectTotals = sprints.reduce((acc, sprint) => {
-    acc.totalTasks += sprint.totalTasks;
-    acc.doneTasks += sprint.doneTasks;
-    return acc;
-  }, { totalTasks: 0, doneTasks: 0 });
+  const projectTotals = sprints.reduce(
+    (acc, sprint) => {
+      acc.totalTasks += sprint.totalTasks;
+      acc.doneTasks += sprint.doneTasks;
+      return acc;
+    },
+    { totalTasks: 0, doneTasks: 0 }
+  );
 
   return {
     success: true,
@@ -487,9 +429,11 @@ export const getPendingValidations = async (projectId) => {
 
     // 1. Find Sprints -> UserStories -> Tasks (status='Done')
     const sprints = await Sprint.find({ projectId, deletedAt: null }).select('_id').lean();
+    if (sprints.length === 0) return [];
     const sprintIds = sprints.map(s => s._id);
 
     const userStories = await UserStory.find({ sprintId: { $in: sprintIds }, deletedAt: null }).select('_id').lean();
+    if (userStories.length === 0) return [];
     const userStoryIds = userStories.map(us => us._id);
 
     const doneTasks = await Task.find({
@@ -500,20 +444,27 @@ export const getPendingValidations = async (projectId) => {
         select: 'storyName'
     }).lean();
 
+    if (doneTasks.length === 0) return [];
+
+    // 2. Fetch latest validation for all Done tasks in ONE aggregation (eliminates N+1)
+    const doneTaskIds = doneTasks.map(t => t._id);
+    const latestValidations = await Validation.aggregate([
+        { $match: { taskId: { $in: doneTaskIds }, deletedAt: null } },
+        { $sort: { taskId: 1, createdAt: -1 } },
+        { $group: { _id: '$taskId', lastValidation: { $first: '$$ROOT' } } }
+    ]);
+
+    const validationByTaskId = new Map(
+        latestValidations.map(entry => [entry._id.toString(), entry.lastValidation])
+    );
+
     const pendingTasks = [];
-
-    // 2. Check validations for each task
     for (const task of doneTasks) {
-        const validations = await Validation.find({ taskId: task._id, deletedAt: null })
-            .sort({ createdAt: -1 })
-            .limit(1)
-            .lean();
-
-        // Condition: No validation exists OR Last validation status is 'invalid'
-        if (validations.length === 0 || validations[0].status === 'invalid') {
+        const lastValidation = validationByTaskId.get(task._id.toString()) || null;
+        if (!lastValidation || lastValidation.status === 'invalid') {
             pendingTasks.push({
                 ...task,
-                lastValidation: validations.length > 0 ? validations[0] : null
+                lastValidation
             });
         }
     }

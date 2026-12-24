@@ -1,0 +1,218 @@
+{
+  "timestamp": "2026-12-24T15:21:16.086Z",
+  "totalChecked": 19,
+  "passed200": 17,
+  "statusMatches": 19,
+  "exactBytesMatches": 19,
+  "results": [
+    {
+      "method": "GET",
+      "path": "/project",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 1166,
+      "baseBytes": 1166,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 23.51
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/projects",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 889,
+      "baseBytes": 889,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 21.14
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/6b2d31c04d9a0032f9548aa9",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 3059,
+      "baseBytes": 3059,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 51.03
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/student/timeline?month=12&year=2026",
+      "status": 500,
+      "baseStatus": 500,
+      "bytes": 117,
+      "baseBytes": 117,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 47.35
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/supervisor/timeline?month=12&year=2026",
+      "status": 500,
+      "baseStatus": 500,
+      "bytes": 117,
+      "baseBytes": 117,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 25.83
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/student/tasks/standby",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 7474,
+      "baseBytes": 7474,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 15.59
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/supervisor/validations/6b2d31c04d9a0032f9548aa9",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 2463,
+      "baseBytes": 2463,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 28.86
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/supervisor/meetings/6b2d31c04d9a0032f9548aa9",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 2184,
+      "baseBytes": 2184,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 15
+    },
+    {
+      "method": "GET",
+      "path": "/user-story",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 10940,
+      "baseBytes": 10940,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 19.91
+    },
+    {
+      "method": "GET",
+      "path": "/user-story/sprint/6b2d31c04d9a0032f9548aae",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 2153,
+      "baseBytes": 2153,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 9.76
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/6b2d31c04d9a0032f9548ab0",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 360,
+      "baseBytes": 360,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 5.81
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/userstory/6b2d31c04d9a0032f9548aaf",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 1628,
+      "baseBytes": 1628,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 7.4
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/compsupervisor/6b2d31c04d9a0032f9548aa6",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 63092,
+      "baseBytes": 63092,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 24.94
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/report/6b2d31c04d9a0032f9548aa9",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 16884,
+      "baseBytes": 16884,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 11.13
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/sprintreport/6b2d31c04d9a0032f9548aae",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 4247,
+      "baseBytes": 4247,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 13.82
+    },
+    {
+      "method": "GET",
+      "path": "/meetings",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 1338,
+      "baseBytes": 1338,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 10.05
+    },
+    {
+      "method": "GET",
+      "path": "/meetings/project/6b2d31c04d9a0032f9548aa9",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 2174,
+      "baseBytes": 2174,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 18.4
+    },
+    {
+      "method": "GET",
+      "path": "/report",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 897,
+      "baseBytes": 897,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 21.25
+    },
+    {
+      "method": "GET",
+      "path": "/report/companysup/6b2d31c04d9a0032f9548aa9",
+      "status": 200,
+      "baseStatus": 200,
+      "bytes": 1014,
+      "baseBytes": 1014,
+      "exactBytesMatch": true,
+      "statusMatch": true,
+      "ms": 17
+    }
+  ]
+}

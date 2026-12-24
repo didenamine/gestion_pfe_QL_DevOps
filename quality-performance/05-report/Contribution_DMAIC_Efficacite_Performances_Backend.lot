@@ -1,0 +1,8 @@
+\contentsline {table}{\numberline {1}{\ignorespaces Composition et volumétrie des trois jeux de données isolés générés par \texttt {seed-datasets.mjs}.}}{5}{}%
+\contentsline {table}{\numberline {2}{\ignorespaces Métriques CK et complexité des 22 classes ES6 réelles du backend (\texttt {v0-baseline}).}}{6}{}%
+\contentsline {table}{\numberline {3}{\ignorespaces Comparaison avant/après sur les 7 scénarios k6 (\textit {Medium}, 35\,482 docs). Latences en ms.}}{9}{}%
+\contentsline {table}{\numberline {4}{\ignorespaces Comparaison avant/après par endpoint sur \texttt {s2\_normal\_medium} (latences en ms, taille identique).}}{10}{}%
+\contentsline {table}{\numberline {5}{\ignorespaces Comparaison de la capacité multi-volumes (10 VUs, 35 s) avant et après optimisation.}}{11}{}%
+\contentsline {table}{\numberline {6}{\ignorespaces Utilisation des ressources avant et après optimisation (\textit {Medium}). CPU = \% d'un cœur logique.}}{12}{}%
+\contentsline {table}{\numberline {7}{\ignorespaces Plans \texttt {explain("executionStats")} sur \textit {Large} (228\,860 docs) : Avant / Après.}}{12}{}%
+\contentsline {table}{\numberline {8}{\ignorespaces Plan de contrôle continu (seuils opérationnels proposés, distincts des valeurs mesurées).}}{13}{}%

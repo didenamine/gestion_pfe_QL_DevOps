@@ -52,47 +52,43 @@ export const getAllTasks = async () => {
 
 //function that allows the supervisor to extract all the tasks he is envolved with 
 export const getAllTasksForCompSupvisor = async (compSupervisorId) => {
-  const compSupervisor = await CompSupervisor.findById(compSupervisorId).populate('studentsId');
+  const compSupervisor = await CompSupervisor.findById(compSupervisorId).select('studentsId').lean();
   if (!compSupervisor) {
     const error = new Error("Company supervisor not found.");
     error.status = 404;
     throw error;
   }
 
-  const studentIds = compSupervisor.studentsId.map(student => student._id);
-  const projects = await Project.find({ contributors: { $in: studentIds } }).populate('sprints');
-  const sprintIds = projects.flatMap(project => project.sprints.map(sprint => sprint._id));
-  const userStories = await UserStory.find({ sprintId: { $in: sprintIds } });
+  const studentIds = compSupervisor.studentsId || [];
+  const projects = await Project.find({ contributors: { $in: studentIds } }).select('sprints').lean();
+  const sprintIds = projects.flatMap(project => project.sprints || []);
+  const userStories = await UserStory.find({ sprintId: { $in: sprintIds } }).select('_id').lean();
   const userStoryIds = userStories.map(userStory => userStory._id);
-  const tasks = await Task.find({ userStoryId: { $in: userStoryIds } });
+  const tasks = await Task.find({ userStoryId: { $in: userStoryIds } }).lean();
   return { message: "Tasks retrieved successfully", tasks };
 };
 //function that allows the university supervisor to extract all the tasks he is envolved with 
 export const getAllTasksForUnivSupervisor = async (univSupervisorId) => {
-  const univSupervisor = await UnivSupervisor.findById(univSupervisorId).populate('studentsId');
+  const univSupervisor = await UnivSupervisor.findById(univSupervisorId).select('studentsId').lean();
   if (!univSupervisor) {
     const error = new Error("University supervisor not found.");
     error.status = 404;
     throw error;
   }
 
-  const studentIds = univSupervisor.studentsId.map(student => student._id);
-  // Fetch all projects that include these students
-  const projects = await Project.find({ contributors: { $in: studentIds } }).populate('sprints');
-  const sprintIds = projects.flatMap(project => project.sprints.map(sprint => sprint._id));
-  // Fetch all user stories that belong to these sprints
-  const userStories = await UserStory.find({ sprintId: { $in: sprintIds } });
+  const studentIds = univSupervisor.studentsId || [];
+  const projects = await Project.find({ contributors: { $in: studentIds } }).select('sprints').lean();
+  const sprintIds = projects.flatMap(project => project.sprints || []);
+  const userStories = await UserStory.find({ sprintId: { $in: sprintIds } }).select('_id').lean();
   const userStoryIds = userStories.map(userStory => userStory._id);
-
-  // Fetch all tasks that belong to these user stories
-  const tasks = await Task.find({ userStoryId: { $in: userStoryIds } });
+  const tasks = await Task.find({ userStoryId: { $in: userStoryIds } }).lean();
   return { message: "Tasks retrieved successfully", tasks };
 };
 
 
 
 export const getTaskById = async (id) => {
-  const task = await Task.findById(id);
+  const task = await Task.findById(id).lean();
   if (!task) {
     const error = new Error("Task not found.");
     error.status = 404;
@@ -133,7 +129,7 @@ export const deleteTask = async (id) => {
 
 // make a function that retreive all the tasks for a specific user story by it ID 
 export const getAllTasksForUserStory = async (userStoryId) => {
-  const tasks = await Task.find({ userStoryId });
+  const tasks = await Task.find({ userStoryId }).lean();
   if (!tasks.length) {
     const error = new Error("No tasks found for this user story.");
     error.status = 404;
@@ -214,7 +210,9 @@ export const validateTaskStatus = async (id, data, validatorRole) => {
 //Function that makes a full report about the project in a json file as follow -> Project -> Userstories -> Sprints -> Tasks
 //Function that makes a full report about the project in a json file as follow -> Project -> Userstories -> Sprints -> Tasks
 export const makeFullReport = async (projectId) => {
-  const project = await Project.findById(projectId).populate('sprints');
+  const project = await Project.findById(projectId)
+    .select('title description startDate endDate')
+    .lean();
   if (!project) {
     const error = new Error("Project not found.");
     error.status = 404;
@@ -222,15 +220,25 @@ export const makeFullReport = async (projectId) => {
   }
 
   // Fetch sprints associated with the project
-  const sprints = await Sprint.find({ projectId: projectId });
+  const sprints = await Sprint.find({ projectId: projectId })
+    .select('title startDate endDate')
+    .lean();
   const sprintIds = sprints.map(sprint => sprint._id);
 
   // Fetch user stories associated with these sprints
-  const userStories = await UserStory.find({ sprintId: { $in: sprintIds } });
+  const userStories = sprintIds.length
+    ? await UserStory.find({ sprintId: { $in: sprintIds } })
+        .select('storyName description priority storyPointEstimate startDate dueDate')
+        .lean()
+    : [];
   const userStoryIds = userStories.map(us => us._id);
 
   // Fetch tasks associated with these user stories
-  const tasks = await Task.find({ userStoryId: { $in: userStoryIds } });
+  const tasks = userStoryIds.length
+    ? await Task.find({ userStoryId: { $in: userStoryIds } })
+        .select('title description status priority')
+        .lean()
+    : [];
 
   const report = {
     project: {
@@ -240,7 +248,7 @@ export const makeFullReport = async (projectId) => {
       endDate: project.endDate,
     },
     sprints: sprints.map(sprint => ({
-      name: sprint.title, // Assuming sprintName based on typical naming, verify Sprint model if needed
+      name: sprint.title,
       startDate: sprint.startDate,
       endDate: sprint.endDate,
     })),
@@ -263,16 +271,24 @@ export const makeFullReport = async (projectId) => {
 };
 
 export const makeSprintReport = async (sprintId) => {
-  const sprint = await Sprint.findById(sprintId);
+  const sprint = await Sprint.findById(sprintId)
+    .select('title startDate endDate')
+    .lean();
   if (!sprint) {
     const error = new Error("Sprint not found.");
     error.status = 404;
     throw error;
   }
 
-  const userStories = await UserStory.find({ sprintId: sprint._id });
+  const userStories = await UserStory.find({ sprintId: sprint._id })
+    .select('storyName description priority storyPointEstimate startDate dueDate')
+    .lean();
   const userStoryIds = userStories.map(us => us._id);
-  const tasks = await Task.find({ userStoryId: { $in: userStoryIds } });
+  const tasks = userStoryIds.length
+    ? await Task.find({ userStoryId: { $in: userStoryIds } })
+        .select('title description status priority')
+        .lean()
+    : [];
 
   const report = {
     sprint: {

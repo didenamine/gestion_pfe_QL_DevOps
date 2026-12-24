@@ -1,0 +1,44 @@
+{
+  "profile": "small",
+  "dbName": "gestion_pfe_bench_small",
+  "seedDurationMs": 362,
+  "passwordPlain": "BenchPass#2026",
+  "counts": {
+    "users": 6,
+    "compSupervisors": 1,
+    "uniSupervisors": 1,
+    "students": 4,
+    "projects": 2,
+    "sprints": 8,
+    "userStories": 40,
+    "tasks": 200,
+    "reports": 6,
+    "meetings": 10,
+    "validations": 64,
+    "taskHistories": 104,
+    "totalDocuments": 446
+  },
+  "dbStats": {
+    "collections": 13,
+    "objects": 446,
+    "dataSizeBytes": 104576,
+    "storageSizeBytes": 53248,
+    "indexSizeBytes": 151552,
+    "indexes": 37
+  },
+  "targets": [
+    {
+      "kind": "primary",
+      "projectId": "6b2d31c04d9a0032f9548aa9",
+      "sprintId": "6b2d31c04d9a0032f9548aae",
+      "userStoryId": "6b2d31c04d9a0032f9548aaf",
+      "taskId": "6b2d31c04d9a0032f9548ab0",
+      "studentEmail": "student.small.1@bench.example.com",
+      "studentId": "6b2d31c04d9a0032f9548aab",
+      "compSupervisorEmail": "comp.sup.small.1@bench.example.com",
+      "compSupervisorId": "6b2d31c04d9a0032f9548aa6",
+      "uniSupervisorEmail": "uni.sup.small.1@bench.example.com",
+      "uniSupervisorId": "6b2d31c04d9a0032f9548aa8"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+rank,item,value,contribution_pct,cumulative_pct
+1,"deserializeObject",805.78,13.74,13.74
+2,"writeBuffer",715.60,12.20,25.94
+3,"exec",608.37,10.37,36.32
+4,"stringify",454.03,7.74,44.06
+5,"defaultPrepareStackTrace",345.11,5.88,49.94
+6,"runMicrotasks",323.97,5.52,55.47
+7,"init",310.19,5.29,60.76
+8,"_changeState",294.69,5.03,65.78
+9,"(garbage collector)",256.90,4.38,70.16
+10,"Document.$__init",252.95,4.31,74.48
+11,"Document",192.17,3.28,77.75
+12,"hexSlice",174.94,2.98,80.74
+13,"serializeInto",170.96,2.92,83.65
+14,"applyDefaults",165.82,2.83,86.48
+15,"getElement",165.11,2.82,89.29
+16,"toUTF8",135.32,2.31,91.60
+17,"AbstractCursor",134.46,2.29,93.90
+18,"Document.$toObject",124.86,2.13,96.02
+19,"onStreamRead",116.67,1.99,98.01
+20,"NativeCollection.<computed>",116.49,1.99,100.00
