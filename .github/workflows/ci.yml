@@ -148,9 +148,14 @@ jobs:
             coverage/integration/lcov.info
             reports/integration-junit.xml
 
+  sonar:
+    name: Analyse SonarQube
+    needs: [build-test, integration]
+    uses: ./.github/workflows/sonar.yml
+
   quality-gate:
     name: Quality Gate
-    needs: [build-test, integration]
+    needs: [build-test, integration, sonar]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10

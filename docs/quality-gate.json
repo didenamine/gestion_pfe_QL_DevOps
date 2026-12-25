@@ -8,16 +8,16 @@
       "label": "Couverture de lignes (SonarQube)",
       "metric": "sonar.coverage",
       "op": ">=",
-      "limit": 10,
-      "origine": "PROVISOIRE : à recaler en phase Control = valeur mesurée sur v1 moins 2 points (cliquet), puis justifiée dans le contrat"
+      "limit": 50,
+      "origine": "MESURÉ v1 : couverture SonarQube 52,7 % sur la PR M2 ; cliquet = valeur mesurée moins 2 points, arrondie (phase Control)"
     },
     {
       "id": "QG-02",
       "label": "Bugs de fiabilité (SonarQube)",
       "metric": "sonar.bugs",
       "op": "<=",
-      "limit": 23,
-      "origine": "MESURÉ v0 : 23 bugs (docs/mesures/v0/fiabilite/F-01-F-02-sonarqube/mesures_v0.json) ; non-régression, à resserrer selon le plan d'action"
+      "limit": 3,
+      "origine": "MESURÉ v1 : 3 bugs de fiabilité sur main après F-01 (docs/mesures/main-93bf117/devops/sonar/sonar-metrics.json) ; non-régression (resserré depuis les 23 bugs v0)"
     },
     {
       "id": "QG-03",

@@ -15,12 +15,12 @@ const adapterScript = path.join(rootDir, "infra/scripts/sonar-metrics-adapter.mj
 const gateContract = path.join(rootDir, "docs/quality-gate.json");
 
 const rules = [
-  { id: "QG-01", label: "Couverture", metric: "sonar.coverage", op: ">=", limit: 10 },
+  { id: "QG-01", label: "Couverture", metric: "sonar.coverage", op: ">=", limit: 50 },
   { id: "QG-04", label: "Erreurs ESLint", metric: "eslint.errors", op: "<=", limit: 0 },
 ];
 
 test("Quality Gate : toutes les règles respectées => aucune en échec", () => {
-  const results = evaluate(rules, { "sonar.coverage": 12.5, "eslint.errors": 0 });
+  const results = evaluate(rules, { "sonar.coverage": 55, "eslint.errors": 0 });
   assert.ok(results.every((r) => r.ok));
 });
 
@@ -53,7 +53,7 @@ test("Quality Gate : le script retourne 0 si tous les seuils sont respectés, pu
   const reportsDir = mkdtempSync(path.join(tmpdir(), "quality-gate-"));
   try {
     writeFileSync(path.join(reportsDir, "sonar-metrics.json"), JSON.stringify({
-      coverage: 42, bugs: 10, vulnerabilities: 0,
+      coverage: 55, bugs: 3, vulnerabilities: 0,
     }));
     writeFileSync(path.join(reportsDir, "eslint.json"), JSON.stringify([
       { errorCount: 0, warningCount: 3 },
@@ -66,7 +66,7 @@ test("Quality Gate : le script retourne 0 si tous les seuils sont respectés, pu
     assert.equal(passing.status, 0, passing.stderr);
 
     writeFileSync(path.join(reportsDir, "sonar-metrics.json"), JSON.stringify({
-      coverage: 3, bugs: 10, vulnerabilities: 0,
+      coverage: 3, bugs: 3, vulnerabilities: 0,
     }));
     const failingThreshold = spawnSync(process.execPath, [gateScript, gateContract, reportsDir], { encoding: "utf8" });
     assert.equal(failingThreshold.status, 1);
