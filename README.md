@@ -295,16 +295,29 @@ Demarrer en mode standard :
 npm start
 ```
 
-Lancer les tests :
+Lancer les tests unitaires (aucune base de donnees requise) :
 
 ```bash
 npm test
+npm run test:unit
 ```
 
-Lancer ESLint :
+Generer les rapports de couverture et JUnit :
+
+```bash
+npm run cov:unit
+npm run cov:integration
+```
+
+Les rapports sont produits dans `coverage/unit/lcov.info`,
+`coverage/integration/lcov.info`, `reports/unit-junit.xml` et
+`reports/integration-junit.xml`.
+
+Lancer ESLint ou produire son rapport JSON :
 
 ```bash
 npm run lint
+npm run lint:report
 ```
 
 Lancer les tests d'integration (MongoDB en replica set sur le port 27017, base
@@ -321,6 +334,30 @@ SonarQube tourne en local ; avec `SONAR_TOKEN` dans l'environnement :
 ```bash
 scripts/sonar_gate.sh
 ```
+
+## Quality Gate
+
+Les seuils sont definis dans `docs/quality-gate.json` (reference prevue :
+`docs/contrat-qualite.md`) et appliques par `infra/scripts/quality-gate.mjs`.
+Le gate est fail-closed : une mesure absente fait echouer la regle.
+
+```bash
+npm run quality-gate
+```
+
+| Regle | Mesure | Seuil |
+|---|---|---|
+| QG-01 | Couverture de lignes (SonarQube) | >= 50 |
+| QG-02 | Bugs de fiabilite (SonarQube) | <= 3 |
+| QG-03 | Vulnerabilites de code (SonarQube) | <= 0 |
+| QG-04 | Erreurs ESLint | <= 0 |
+| QG-05 | Vulnerabilites npm critiques (production) | <= 0 |
+
+Le script attend dans `reports/` les fichiers `sonar-metrics.json`,
+`eslint.json` et `npm-audit.json` (et `image.json` si une mesure de taille
+d'image est fournie). Les seuils QG-01 et QG-02 sont cales sur les valeurs
+mesurees en v1 ; le contrat de qualite `docs/contrat-qualite.md` reste a
+fournir par l'equipe Qualite pour alignement.
 
 ## Staging Local Et Deploiement
 

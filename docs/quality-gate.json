@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "reference": "docs/contrat-qualite.md",
+  "avertissement": "Toute modification d'un seuil doit passer par une PR dont le message de commit justifie la valeur (exigence du sujet, phase Define).",
+  "rules": [
+    {
+      "id": "QG-01",
+      "label": "Couverture de lignes (SonarQube)",
+      "metric": "sonar.coverage",
+      "op": ">=",
+      "limit": 50,
+      "origine": "MESURÉ v1 : couverture SonarQube 52,7 % sur la PR M2 ; cliquet = valeur mesurée moins 2 points, arrondie (phase Control)"
+    },
+    {
+      "id": "QG-02",
+      "label": "Bugs de fiabilité (SonarQube)",
+      "metric": "sonar.bugs",
+      "op": "<=",
+      "limit": 3,
+      "origine": "MESURÉ v1 : 3 bugs de fiabilité sur main après F-01 (docs/mesures/main-93bf117/devops/sonar/sonar-metrics.json) ; non-régression (resserré depuis les 23 bugs v0)"
+    },
+    {
+      "id": "QG-03",
+      "label": "Vulnérabilités de code (SonarQube)",
+      "metric": "sonar.vulnerabilities",
+      "op": "<=",
+      "limit": 0,
+      "origine": "RECOMMANDATION TECHNIQUE (caractéristique Sécurité d'ISO/IEC 25010) : à confirmer dans le contrat"
+    },
+    {
+      "id": "QG-04",
+      "label": "Erreurs ESLint",
+      "metric": "eslint.errors",
+      "op": "<=",
+      "limit": 0,
+      "origine": "MESURÉ v0 : 20 erreurs (docs/audit-devops/eslint_v0.txt) ; cible 0 après correction"
+    },
+    {
+      "id": "QG-05",
+      "label": "Vulnérabilités npm critiques (dépendances de production)",
+      "metric": "audit.critical",
+      "op": "<=",
+      "limit": 0,
+      "origine": "Ligne « Vulnérabilités critiques » du tableau de bord du sujet (§5.2)"
+    }
+  ]
+}
