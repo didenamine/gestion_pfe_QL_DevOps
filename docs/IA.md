@@ -1,0 +1,33 @@
+# Déclaration d'usage de l'intelligence artificielle
+
+> Fichier versionné, mis à jour au fil du projet. Une ligne par usage significatif.
+> Un code que vous ne savez pas expliquer est traité comme non déclaré.
+
+## Journal des usages
+
+| Date | Membre | Outil | Tâche | Proposition de l'IA (résumé) | Conservé / modifié / rejeté | Raison | Détecté par |
+|---|---|---|---|---|---|---|---|
+| 2026-12-23 | Membre 1 | Claude Code | Outillage de mesure Sonar, calcul DORA, règles de contribution | Scripts du manuel adaptés au dépôt, puis exécutés sur `v0-baseline` et `main` | À compléter après relecture | | |
+
+## Exemples concrets d'erreurs de l'IA rattrapées par nos contrôles
+
+- **Analyse Sonar sans `node_modules` (Membre 1, 2026-12-23).** Le premier script annonçait 3 bugs sur
+  `v0-baseline`. La mesure historique en donnait 23 pour le même nombre de lignes, et cette comparaison a
+  révélé l'erreur : sans les types des bibliothèques, SonarQube ne voit pas les promesses non gérées (S9383).
+  Le script installe désormais les dépendances, et le rejeu retrouve 23 bugs.
+
+## Analyse critique
+
+- Situations où l'IA nous a réellement aidés :
+- Situations où elle nous a induits en erreur ou fait perdre du temps :
+- Ce que nous avons appris en évaluant ses réponses :
+
+## Par membre (chacun renseigne sa section)
+
+### Membre 1
+
+### Membre 2
+
+### Membre 3
+
+### Membre 4

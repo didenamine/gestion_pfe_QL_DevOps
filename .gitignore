@@ -19,6 +19,11 @@ yarn-error.log*
 # Report files
 /uploads
 
+# Mesures et environnements generes (les preuves vont dans docs/mesures/)
+/reports/
+.scannerwork/
+infra/env/*.env
+
 .DS_Store
 
 # Journal des deploiements du staging local

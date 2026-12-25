@@ -52,8 +52,8 @@ export const getStudentTimeline = async (req, res, next) => {
         const timeline = await dashboardService.getStudentTimeline(
             req.student.id,
             projectId,
-            parseInt(month),
-            parseInt(year)
+            Number.parseInt(month),
+            Number.parseInt(year)
         );
 
         return res.status(StatusCodes.OK).json({
@@ -86,8 +86,8 @@ export const getSupervisorTimeline = async (req, res, next) => {
         const timeline = await dashboardService.getSupervisorTimeline(
             req.supervisor.id,
             studentsId,
-            parseInt(month),
-            parseInt(year)
+            Number.parseInt(month),
+            Number.parseInt(year)
         );
 
         return res.status(StatusCodes.OK).json({

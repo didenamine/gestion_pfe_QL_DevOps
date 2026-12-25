@@ -13,6 +13,7 @@ versions de rapports et dashboard d'avancement.
 - [Design patterns et principes](#design-patterns-et-principes)
 - [Structure du projet](#structure-du-projet)
 - [Installation](#installation)
+- [Regles de contribution et de branches](#regles-de-contribution-et-de-branches)
 - [Execution et tests](#execution-et-tests)
 - [Documentation](#documentation)
 
@@ -244,9 +245,9 @@ dans le code :
 
 ### Prerequis
 
-- Node.js 18+
+- Node.js 22 (version fixee dans `.nvmrc`)
 - npm
-- MongoDB accessible localement ou via une URI distante
+- MongoDB en replica set (l'application utilise des transactions), local ou distant
 
 ### Etapes
 
@@ -271,6 +272,14 @@ APP_NAME=PFE Management System
 FRONTEND_URL=http://localhost:5173
 EMAIL_FROM_NAME=PFE Management Team
 ```
+
+## Regles De Contribution Et De Branches
+
+`main` est protegee et `develop` sert d'integration. Une branche `feature/*` ou
+`refactor/*` par action, des messages au format Conventional Commits, une pull
+request relue par un autre membre et un pipeline vert avant la fusion. Le detail
+est dans [CONTRIBUTING.md](CONTRIBUTING.md), et l'usage de l'IA se declare dans
+[docs/IA.md](docs/IA.md).
 
 ## Execution Et Tests
 
