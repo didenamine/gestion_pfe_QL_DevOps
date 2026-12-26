@@ -1,4 +1,4 @@
-// DS-01 : accès à une tâche d'un autre projet (consultation, historique, suppression)
+// DS-01 : accès à une tâche d'un autre projet (consultation, historique, suppression, demande de statut)
 // Jest + Supertest ; modèles Mongoose et façade simulés (aucune base requise).
 import { jest } from "@jest/globals";
 import fs from "node:fs";
@@ -53,13 +53,14 @@ beforeAll(() => {
   jest.spyOn(projectFacade, "getTaskById").mockResolvedValue({ task: { _id: ids.task, title: "T" } });
   jest.spyOn(projectFacade, "getTaskHistory").mockResolvedValue([{ fieldChanged: "status" }]);
   jest.spyOn(projectFacade, "deleteTask").mockResolvedValue({ message: "deleted" });
+  jest.spyOn(projectFacade, "validateTask").mockResolvedValue({ message: "status request created" });
 });
 
-const ROUTES = [["get", "/api/tasks/" + ids.task, "consultation"], ["get", "/api/tasks/history/" + ids.task, "historique"], ["delete", "/api/tasks/" + ids.task, "suppression"]];
+const ROUTES = [["get", "/api/tasks/" + ids.task, "consultation"], ["get", "/api/tasks/history/" + ids.task, "historique"], ["delete", "/api/tasks/" + ids.task, "suppression"], ["patch", "/api/tasks/status/" + ids.task, "demande de statut"]];
 const ACTORS = [
-  { nom: "étudiant du projet", uid: ids.uA, routes: [0, 1, 2], allowed: true },
+  { nom: "étudiant du projet", uid: ids.uA, routes: [0, 1, 2, 3], allowed: true },
   { nom: "encadrant de l'étudiant du projet", uid: ids.uSupA, routes: [0, 1], allowed: true },
-  { nom: "étudiant d'un autre projet", uid: ids.uB, routes: [0, 1, 2], allowed: false },
+  { nom: "étudiant d'un autre projet", uid: ids.uB, routes: [0, 1, 2, 3], allowed: false },
   { nom: "encadrant d'autres étudiants", uid: ids.uSupX, routes: [0, 1], allowed: false },
 ];
 const report = { cas: [] };

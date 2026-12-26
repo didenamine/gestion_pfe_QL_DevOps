@@ -231,7 +231,7 @@ router.get("/userstory/:userStoryId", authenticateToken, authorizeStudent, taskC
  *       404:
  *         description: Task not found
  */
-router.patch("/status/:id", authenticateToken, authorizeStudent, taskController.updateTaskStatus);
+router.patch("/status/:id", authenticateToken, authorizeStudent, authorizeTaskAccess, taskController.updateTaskStatus);
 
 
 // validate task status
