@@ -8,7 +8,7 @@
 | Date | Membre | Outil | Tâche | Proposition de l'IA (résumé) | Conservé / modifié / rejeté | Raison | Détecté par |
 |---|---|---|---|---|---|---|---|
 | 2026-12-23 | Membre 1 | Claude Code | Outillage de mesure Sonar, calcul DORA, règles de contribution | Scripts du manuel adaptés au dépôt, puis exécutés sur `v0-baseline` et `main` | À compléter après relecture | | |
-| 2026-12-26 | NourBenRhouma | opencode (big-pickle) | Correction de `test:coverage`, contrôle d'accès `PATCH /status/:id`, tests de sécurité et description de la PR #19 | Terminer `test:coverage` par `npm run test:unit`, ajouter `authorizeTaskAccess` sur `PATCH /status/:id` avec les cas 200/403 dans `ds01.test.js`, générer le mot de passe du test S-03 par `randomUUID()`, remplir la description en français selon le modèle | Conservé après relecture | Aucun test supprimé ni désactivé, vérifications locales et check `build-test` verts, valeur GitGuardian confirmée comme identifiant de test | Relecture de Diden et checks GitHub |
+| 2026-12-26 | NourBenRhouma | opencode (big-pickle) | Correction de `test:coverage`, contrôle d'accès `PATCH /status/:id`, tests de sécurité et description de la PR #19 | Terminer `test:coverage` par `npm run test:unit`, ajouter `authorizeTaskAccess` sur `PATCH /status/:id` avec les cas 200/403 dans `ds01.test.js`, générer le mot de passe du test S-03 par `randomUUID()`, remplir la description en français selon le modèle | À compléter après relecture | | `npm run lint`, `npm test`, `npm run test:coverage`, `npm run test:security`, `build-test` |
 
 ## Exemples concrets d'erreurs de l'IA rattrapées par nos contrôles
 
