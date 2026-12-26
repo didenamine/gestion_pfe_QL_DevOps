@@ -83,6 +83,16 @@ test("TaskStateManager rejects unknown statuses", () => {
     message: /Unknown task status/,
   });
 });
+test("TaskStateManager rejects prototype-inherited status keys", () => {
+  assert.throws(
+    () => TaskStateManager.transition({ status: TASK_STATUSES.IN_PROGRESS }, "constructor"),
+    { message: /Unknown task status/ }
+  );
+  assert.throws(
+    () => TaskStateManager.transition({ status: "constructor" }, TASK_STATUSES.IN_PROGRESS),
+    { message: /Unknown task status/ }
+  );
+});
 
 test("TaskStateManager rejects blank target status", () => {
   assert.throws(() => TaskStateManager.transition({ status: TASK_STATUSES.TODO }, " "), {

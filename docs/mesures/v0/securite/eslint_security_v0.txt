@@ -1,0 +1,11 @@
+
+E:\ql\v0-securite\src\modules\Team_B\services\Report.service.js
+   89:5   warning  Found writeFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+  133:26  warning  Found existsSync from package "fs" with non literal argument at index 0     security/detect-non-literal-fs-filename
+  134:7   warning  Found unlinkSync from package "fs" with non literal argument at index 0     security/detect-non-literal-fs-filename
+
+E:\ql\v0-securite\src\states\TaskStateManager.js
+  15:17  warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+
+✖ 4 problems (0 errors, 4 warnings)
+

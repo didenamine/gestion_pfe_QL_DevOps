@@ -1,0 +1,45 @@
+
+> mini-projet-backend@1.0.0 test:security
+> cross-env NODE_OPTIONS=--experimental-vm-modules jest --silent
+
+(node:2732) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL tests/security/security.test.js (9.646 s)
+  ● S-04 : requêtes sans jeton / jeton invalide / jeton expiré rejetées (401) sur routes protégées
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 100
+    Received: 0
+
+    [0m [90m 100 |[39m     acces_bloque_par_le_garde[33m:[39m blocked[33m,[39m pourcentage_acces_bloque[33m:[39m [33m+[39m([35m100[39m [33m*[39m blocked [33m/[39m total)[33m.[39mtoFixed([35m2[39m)[33m,[39m
+     [90m 101 |[39m     rejetees_avec_code_401[33m:[39m rejected[33m,[39m pourcentage_401[33m:[39m [33m+[39m([35m100[39m [33m*[39m rejected [33m/[39m total)[33m.[39mtoFixed([35m2[39m)[33m,[39m acces_non_bloques[33m:[39m failures }[33m;[39m
+    [31m[1m>[22m[39m[90m 102 |[39m   expect(report[33m.[39m[33mS04[39m[33m.[39mpourcentage_401)[33m.[39mtoBe([35m100[39m)[33m;[39m
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 103 |[39m }[33m,[39m [35m120000[39m)[33m;[39m
+     [90m 104 |[39m
+     [90m 105 |[39m test([32m"S-01 : routes sensibles refusant un rôle non autorisé (403)"[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (tests/security/security.test.js:102:38)
+
+  ● S-06 : nombre de tentatives de connexion échouées avant blocage (429)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    [0m [90m 131 |[39m   }
+     [90m 132 |[39m   report[33m.[39m[33mS06[39m [33m=[39m { seuil_objectif[33m:[39m [35m10[39m[33m,[39m tentatives_avant_blocage[33m:[39m blocked [33m===[39m [36mnull[39m [33m?[39m [32m"aucun blocage en 600 tentatives"[39m [33m:[39m blocked [33m-[39m [35m1[39m[33m,[39m premier_429_a_la_tentative[33m:[39m blocked }[33m;[39m
+    [31m[1m>[22m[39m[90m 133 |[39m   expect(blocked [33m!==[39m [36mnull[39m [33m&&[39m blocked [33m-[39m [35m1[39m [33m<=[39m [35m10[39m)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m     |[39m                                                 [31m[1m^[22m[39m
+     [90m 134 |[39m }[33m,[39m [35m120000[39m)[33m;[39m
+     [90m 135 |[39m
+     [90m 136 |[39m test([32m"S-03 : réponses de l'API exposant un champ sensible"[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (tests/security/security.test.js:133:49)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 passed, 4 total
+Snapshots:   0 total
+Time:        9.858 s

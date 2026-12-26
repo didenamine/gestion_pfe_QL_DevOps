@@ -1,0 +1,70 @@
+{
+  "cas": [
+    {
+      "acteur": "étudiant du projet",
+      "route": "GET consultation",
+      "autorise": true,
+      "status": 200
+    },
+    {
+      "acteur": "étudiant du projet",
+      "route": "GET historique",
+      "autorise": true,
+      "status": 200
+    },
+    {
+      "acteur": "étudiant du projet",
+      "route": "DELETE suppression",
+      "autorise": true,
+      "status": 200
+    },
+    {
+      "acteur": "encadrant de l'étudiant du projet",
+      "route": "GET consultation",
+      "autorise": true,
+      "status": 200
+    },
+    {
+      "acteur": "encadrant de l'étudiant du projet",
+      "route": "GET historique",
+      "autorise": true,
+      "status": 200
+    },
+    {
+      "acteur": "étudiant d'un autre projet",
+      "route": "GET consultation",
+      "autorise": false,
+      "status": 200
+    },
+    {
+      "acteur": "étudiant d'un autre projet",
+      "route": "GET historique",
+      "autorise": false,
+      "status": 200
+    },
+    {
+      "acteur": "étudiant d'un autre projet",
+      "route": "DELETE suppression",
+      "autorise": false,
+      "status": 200
+    },
+    {
+      "acteur": "encadrant d'autres étudiants",
+      "route": "GET consultation",
+      "autorise": false,
+      "status": 200
+    },
+    {
+      "acteur": "encadrant d'autres étudiants",
+      "route": "GET historique",
+      "autorise": false,
+      "status": 200
+    }
+  ],
+  "resume": {
+    "acces_non_autorises": 5,
+    "acces_non_autorises_obtenus": 5,
+    "acces_legitimes": 5,
+    "acces_legitimes_refuses": 0
+  }
+}
