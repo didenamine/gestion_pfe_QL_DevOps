@@ -3,6 +3,7 @@
 import { jest } from "@jest/globals";
 import fs from "node:fs";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
 import jwt from "jsonwebtoken";
 import request from "supertest";
 import express from "express";
@@ -135,7 +136,8 @@ test("S-06 : nombre de tentatives de connexion échouées avant blocage (429)", 
 
 test("S-03 : réponses de l'API exposant un champ sensible", async () => {
   const app = buildApp();
-  const hash = await bcrypt.hash("Passw0rd!x", 4);
+  const password = randomUUID();
+  const hash = await bcrypt.hash(password, 4);
   const doc = { ...users[ids.Student], password: hash, _id: ids.Student };
   jest.spyOn(User, "findOne").mockImplementation(() => q(doc));
   const SENS = [hash, "HASH-SECRET", "verificationToken", "passwordResetToken", "\"password\""];
@@ -143,7 +145,7 @@ test("S-03 : réponses de l'API exposant un champ sensible", async () => {
   const check = (name, res) => { const body = JSON.stringify(res.body) + JSON.stringify(res.headers["set-cookie"] ?? "");
     const leaked = SENS.filter((x) => body.includes(x));
     findings.push({ endpoint: name, status: res.status, champs_sensibles: leaked.filter((x) => x !== hash && x !== "HASH-SECRET").concat(leaked.includes(hash) || leaked.includes("HASH-SECRET") ? ["mot de passe haché"] : []) }); };
-  check("POST /api/auth/login", await request(app).post("/api/auth/login").set("X-Forwarded-For", "10.0.0.3").send({ email: "student@test.tn", password: "Passw0rd!x" }));
+  check("POST /api/auth/login", await request(app).post("/api/auth/login").set("X-Forwarded-For", "10.0.0.3").send({ email: "student@test.tn", password }));
   check("GET /api/profile", await request(app).get("/api/profile").set("Authorization", `Bearer ${tok("Student")}`));
   jest.spyOn(Comp, "aggregate").mockImplementation(() => ({ exec: async () => [{ _id: "x", fullName: "A" }] }));
   jest.spyOn(Uni, "aggregate").mockImplementation(() => ({ exec: async () => [{ _id: "x", fullName: "A" }] }));
