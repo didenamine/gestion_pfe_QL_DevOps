@@ -37,6 +37,10 @@ jobs:
         run: npm audit --omit=dev
         continue-on-error: true
 
+  security:
+    name: Sécurité
+    uses: ./.github/workflows/security.yml
+
   integration:
     runs-on: ubuntu-latest
     timeout-minutes: 10
