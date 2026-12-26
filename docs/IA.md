@@ -9,6 +9,7 @@
 |---|---|---|---|---|---|---|---|
 | 2026-12-23 | Membre 1 | Claude Code | Outillage de mesure Sonar, calcul DORA, règles de contribution | Scripts du manuel adaptés au dépôt, puis exécutés sur `v0-baseline` et `main` | À compléter après relecture | | |
 | 2026-12-26 | NourBenRhouma | opencode (big-pickle) | Correction de `test:coverage`, contrôle d'accès `PATCH /status/:id`, tests de sécurité et description de la PR #19 | Terminer `test:coverage` par `npm run test:unit`, ajouter `authorizeTaskAccess` sur `PATCH /status/:id` avec les cas 200/403 dans `ds01.test.js`, générer le mot de passe du test S-03 par `randomUUID()`, remplir la description en français selon le modèle | À compléter après relecture | | `npm run lint`, `npm test`, `npm run test:coverage`, `npm run test:security`, `build-test` |
+| 2026-12-26 | Membre 4 | opencode (big-pickle) | Audit d'historique des secrets (Gitleaks) et contrôles de sécurité en CI | Exécution de Gitleaks sur les 47 commits avec `--redact`, qualification des 95 détections (faux positifs / données de test) et exclusion par 52 empreintes exactes dans `.gitleaksignore`, note d'audit, `security.yml` (npm audit informatif + Gitleaks bloquant) et branchement dans `ci.yml` | À compléter après relecture | | Gitleaks local (`--gitleaks-ignore-path`), `npm run lint`, `npm audit --omit=dev` |
 
 ## Exemples concrets d'erreurs de l'IA rattrapées par nos contrôles
 
