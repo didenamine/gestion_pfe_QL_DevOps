@@ -91,6 +91,10 @@ jobs:
           name: report-npm-audit
           path: reports/npm-audit.json
 
+  security:
+    name: Sécurité
+    uses: ./.github/workflows/security.yml
+
   integration:
     runs-on: ubuntu-latest
     timeout-minutes: 10

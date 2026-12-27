@@ -5,4 +5,5 @@ import { defineConfig } from "eslint/config";
 export default defineConfig([
   { ignores: ["docs/**", "coverage/**", "reports/**", ".scannerwork/**"] },
   { files: ["**/*.{js,mjs,cjs}"], plugins: { js }, extends: ["js/recommended"], languageOptions: { globals: globals.node } },
+  { files: ["tests/security/**/*.js"], languageOptions: { globals: { ...globals.node, ...globals.jest } } },
 ]);
