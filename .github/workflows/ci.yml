@@ -1,9 +1,8 @@
 name: CI
 
+# Déclenché par pipeline.yml (push sur main et develop, pull requests).
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_call:
 
 permissions:
   contents: read

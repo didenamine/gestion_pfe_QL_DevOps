@@ -96,14 +96,14 @@ function readGithubDeployments(repo) {
     }));
 }
 
-// pipeline.yml dès qu'il existe, sinon ci.yml.
+// ci.yml se déclenchait seul avant l'arrivée de pipeline.yml : les deux historiques se complètent.
 function readRuns(repo, range) {
   const known = gh("api", `repos/${repo}/actions/workflows?per_page=100`).workflows.map((w) => path.basename(w.path));
-  const workflow = ["pipeline.yml", "ci.yml"].find((name) => known.includes(name)) ?? null;
-  const runs = workflow === null ? [] : gh("run", "list", "-R", repo, "--workflow", workflow, "--branch", "main",
-    "--event", "push", "--limit", "300", "--json", "conclusion,createdAt,updatedAt")
+  const workflows = ["pipeline.yml", "ci.yml"].filter((name) => known.includes(name));
+  const runs = workflows.flatMap((name) => gh("run", "list", "-R", repo, "--workflow", name, "--branch", "main",
+    "--event", "push", "--limit", "300", "--json", "conclusion,createdAt,updatedAt"))
     .filter((r) => inPeriod(r.createdAt, range));
-  return { workflow, runs };
+  return { workflows, runs };
 }
 
 function main() {
@@ -117,7 +117,7 @@ function main() {
   const range = period(o.since, o.until);
   const prs = readPullRequests(o.repo, range);
   const localDeployments = o.deploiements ? parseDeployLog(readFileSync(o.deploiements, "utf8")) : [];
-  const { workflow, runs } = readRuns(o.repo, range);
+  const { workflows, runs } = readRuns(o.repo, range);
   const lt = leadTimes(prs);
   const hours = lt.map((x) => x.hours);
 
@@ -127,7 +127,7 @@ function main() {
       depot: o.repo,
       pull_requests: prs.map((p) => p.number),
       deploiements: ["GitHub (environnement staging)", ...(o.deploiements ? ["journal du staging local"] : [])],
-      pipeline: { workflow, executions_sur_main: runs.length },
+      pipeline: { workflows, executions_sur_main: runs.length },
     },
     deployment_frequency: deploymentFrequency([...readGithubDeployments(o.repo), ...localDeployments], range),
     lead_time_for_changes_hours: {
