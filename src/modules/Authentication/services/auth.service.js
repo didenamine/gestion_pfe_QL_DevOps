@@ -138,13 +138,13 @@ export const registerStudent = async (userData) => {
     await UniSupervisor.findOneAndUpdate(
       { userId: uniSupervisorId },
       { $push: { studentsId: newStudent._id } },
-      { session, new: true },
+      { session, returnDocument: "after" },
     );
 
     await CompSupervisor.findOneAndUpdate(
       { userId: compSupervisorId },
       { $push: { studentsId: newStudent._id } },
-      { session, new: true },
+      { session, returnDocument: "after" },
     );
 
     await session.commitTransaction();

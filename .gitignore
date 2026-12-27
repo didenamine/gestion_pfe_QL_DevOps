@@ -31,3 +31,5 @@ infra/env/*.env
 
 # Rapports de couverture
 /coverage
+/reports
+/.scannerwork

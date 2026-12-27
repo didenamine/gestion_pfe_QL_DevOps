@@ -23,7 +23,8 @@ const fileFilter = (req, file, cb) => {
 const upload = multer({
   storage,
   fileFilter,
-  limits: { fileSize: 10 * 1024 * 1024 } // 10MB max
+  // 8 Mo max : plafond de taille accepté par Sonar (règle S5693).
+  limits: { fileSize: 8_000_000 }
 });
 
 // Une erreur de Multer (fichier trop volumineux, champ inattendu...) vient de
