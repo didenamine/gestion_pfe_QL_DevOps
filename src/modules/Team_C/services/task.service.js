@@ -106,7 +106,7 @@ export const getTaskById = async (id) => {
 
 
 /*export const updateTask = async (id, data) => {
-  const task = await Task.findByIdAndUpdate(id, data, { new: true });
+  const task = await Task.findByIdAndUpdate(id, data, { returnDocument: "after" });
   if (!task) {
     const error = new Error("Task not found.");
     error.status = 404;

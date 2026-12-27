@@ -420,7 +420,7 @@ export const updateUserStory = async (userStoryId, updateData, studentId) => {
     const updatedUserStory = await UserStory.findByIdAndUpdate(
       userStoryId,
       { $set: updateFields },
-      { new: true, session, runValidators: true }
+      { returnDocument: "after", session, runValidators: true }
     );
 
     /** ----------------------------------------------------
@@ -549,7 +549,7 @@ export const deleteUserStory = async (userStoryId, studentId) => {
     const deletedUserStory = await UserStory.findByIdAndUpdate(
       userStoryId,
       { $set: { deletedAt: new Date() } },
-      { new: true, session }
+      { returnDocument: "after", session }
     );
 
     /** ----------------------------------------------------

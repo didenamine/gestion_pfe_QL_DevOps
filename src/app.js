@@ -7,6 +7,7 @@ import swaggerUi from "swagger-ui-express";
 import errorMiddleware from "./shared/middlewares/error.middleware.js";
 import { requireDb, dbErrorMiddleware, healthHandler } from "./shared/middlewares/dbAvailability.middleware.js";
 import swaggerSpec from "./shared/config/swagger.js";
+import { CORS_ORIGIN, FRONTEND_URL } from "./shared/config/index.js";
 import authRouter from "./modules/Authentication/index.js";
 import teamARouter from "./modules/Team_A/index.js";
 import teamBRouter from "./modules/Team_B/index.js";
@@ -37,11 +38,14 @@ console.log("[Bootstrap] Observer pattern initialized");
 
 const app = express();
 
+app.disable("x-powered-by");
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(logger("combined"));
-app.use(cors());
+// Origine autorisée explicitement (CORS_ORIGIN, sinon l'URL du frontend).
+app.use(cors({ origin: CORS_ORIGIN || FRONTEND_URL }));
 
 app.get("/health", healthHandler);
 
