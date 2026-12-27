@@ -8,7 +8,7 @@ aucune valeur : sans donnée, l'indicateur vaut `null`.
 | Fréquence de déploiement | API GitHub *deployments* (environnement `staging`) et, avec `--deploiements`, le journal du staging local écrit par `scripts/deploy.sh` | déploiements réussis / durée de la période, par semaine ; `attempts` donne aussi les échecs | v0 : 0 déploiement traçable. Le staging local n'est pas une production |
 | Délai de mise en production (*lead time*) | PR fusionnées vers `develop` ou `main` | médiane de (premier commit de la PR → fusion) | Même proxy qu'en v0 ; s'arrête à la fusion. Date d'écriture du commit (`authoredDate`), car un rebase réécrit l'autre. Les PR `develop` → `main` sont exclues : elles regroupent des PR déjà comptées |
 | Taux d'échec des changements | PR fusionnées | part des PR dont le titre commence par `fix:` ou `hotfix:` | Voir ci-dessous |
-| Temps de rétablissement | Exécutions sur `main` de `pipeline.yml`, ou de `ci.yml` tant qu'il n'existe pas | du premier échec au premier succès suivant, médiane | Un échec de pipeline n'est pas toujours un incident. v0 : non mesurable |
+| Temps de rétablissement | Exécutions sur `main` de `pipeline.yml` et, avant son arrivée, de `ci.yml` | du premier échec au premier succès suivant, médiane | Un échec de pipeline n'est pas toujours un incident. v0 : non mesurable |
 
 La période est en UTC et le jour de fin est inclus.
 
