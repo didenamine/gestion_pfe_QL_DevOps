@@ -348,7 +348,7 @@ npm run quality-gate
 | Regle | Mesure | Seuil |
 |---|---|---|
 | QG-01 | Couverture de lignes (SonarQube) | >= 50 |
-| QG-02 | Bugs de fiabilite (SonarQube) | <= 3 |
+| QG-02 | Bugs de fiabilite (SonarQube) | <= 0 |
 | QG-03 | Vulnerabilites de code (SonarQube) | <= 0 |
 | QG-04 | Erreurs ESLint | <= 0 |
 | QG-05 | Vulnerabilites npm critiques (production) | <= 0 |

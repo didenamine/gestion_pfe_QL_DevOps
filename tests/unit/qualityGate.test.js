@@ -53,7 +53,7 @@ test("Quality Gate : le script retourne 0 si tous les seuils sont respectés, pu
   const reportsDir = mkdtempSync(path.join(tmpdir(), "quality-gate-"));
   try {
     writeFileSync(path.join(reportsDir, "sonar-metrics.json"), JSON.stringify({
-      coverage: 55, bugs: 3, vulnerabilities: 0,
+      coverage: 55, bugs: 0, vulnerabilities: 0,
     }));
     writeFileSync(path.join(reportsDir, "eslint.json"), JSON.stringify([
       { errorCount: 0, warningCount: 3 },
@@ -66,7 +66,7 @@ test("Quality Gate : le script retourne 0 si tous les seuils sont respectés, pu
     assert.equal(passing.status, 0, passing.stderr);
 
     writeFileSync(path.join(reportsDir, "sonar-metrics.json"), JSON.stringify({
-      coverage: 3, bugs: 3, vulnerabilities: 0,
+      coverage: 3, bugs: 0, vulnerabilities: 0,
     }));
     const failingThreshold = spawnSync(process.execPath, [gateScript, gateContract, reportsDir], { encoding: "utf8" });
     assert.equal(failingThreshold.status, 1);

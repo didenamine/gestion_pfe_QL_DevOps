@@ -16,8 +16,8 @@
       "label": "Bugs de fiabilité (SonarQube)",
       "metric": "sonar.bugs",
       "op": "<=",
-      "limit": 3,
-      "origine": "MESURÉ v1 : 3 bugs de fiabilité sur main après F-01 (docs/mesures/main-93bf117/devops/sonar/sonar-metrics.json) ; non-régression (resserré depuis les 23 bugs v0)"
+      "limit": 0,
+      "origine": "MESURÉ v1 : 0 bug de fiabilité sur main après F-01 et la PR #18 (docs/mesures/main-93bf117/devops/sonar/sonar-metrics.json) ; non-régression (resserré depuis les 23 bugs v0)"
     },
     {
       "id": "QG-03",
