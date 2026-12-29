@@ -33,3 +33,6 @@ infra/env/*.env
 /coverage
 /reports
 /.scannerwork
+
+# Sauvegardes MongoDB (infra/scripts/mongo-backup.sh)
+/backups/
