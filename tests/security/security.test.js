@@ -16,7 +16,7 @@ process.env.NODE_ENV = "test";
 
 const ROOT = process.cwd();
 const OID = "507f1f77bcf86cd799439011";
-const q = (doc) => Object.assign(Promise.resolve(doc), { select: () => Promise.resolve(doc) });
+const q = (doc) => Object.assign(Promise.resolve(doc), { select: () => q(doc), lean: () => Promise.resolve(doc) });
 
 const { default: User } = await import("../../src/modules/Authentication/models/user.models.js");
 const { default: Student } = await import("../../src/modules/Authentication/models/student.model.js");
