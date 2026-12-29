@@ -1,0 +1,8 @@
+# Dockerfile NAÏF : point de comparaison pour la taille d'image, jamais déployé.
+# Construit par infra/scripts/measure/30-image.sh.
+FROM node:22
+WORKDIR /app
+COPY . .
+RUN npm install
+EXPOSE 3000
+CMD ["node", "server.js"]
