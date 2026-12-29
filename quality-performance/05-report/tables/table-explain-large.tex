@@ -1,0 +1,17 @@
+\begin{tabular}{l r r r r c c}
+\hline
+\textbf{Requête (Large)} & \textbf{ms Av.} & \textbf{ms Ap.} & \textbf{Docs Av.} & \textbf{Docs Ap.} & \textbf{COLL.} & \textbf{SORT} \\
+\hline
+getProgress (agg. 3 niv. vs plate) & 11501 & 2 & 1 & 0 & Non/Non & Non/Non \\
+PendingVal: Task.find (Done) & 68 & 1 & 119200 & 460 & Oui/Non & Non/Non \\
+PendingVal: Validation (1 item/batch) & 51 & 4 & 35760 & 329 & Non/Non & Oui/Non \\
+StandbyTasks: Task.find & 59 & 1 & 119200 & 232 & Oui/Non & Non/Non \\
+UserStory (by sprintId) & 14 & 1 & 9800 & 12 & Non/Non & Oui/Non \\
+UserStoryAll (by sprintIds) & 23 & 1 & 9800 & 96 & Non/Non & Oui/Oui \\
+MakeFullReport: Sprint.find & 1 & 0 & 810 & 8 & Oui/Non & Non/Non \\
+MakeFullReport: UserStory.find & 9 & 0 & 9800 & 96 & Oui/Non & Non/Non \\
+MakeFullReport: Task.find & 78 & 2 & 119200 & 1152 & Oui/Non & Non/Non \\
+TasksForUserStory: Task.find & 55 & 0 & 119200 & 12 & Oui/Non & Non/Non \\
+LatestMeetings (top 5) & 3 & 2 & 2060 & 5 & Non/Non & Oui/Non \\
+\hline
+\end{tabular}

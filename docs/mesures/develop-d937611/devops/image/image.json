@@ -1,0 +1,12 @@
+{
+  "commit": "d9376115c44bbf2063c3132f21b61dc7c71fb699",
+  "naive_bytes": 450206212,
+  "naive_mb": 429.4,
+  "naive_build_s": 20,
+  "multistage_bytes": 67553103,
+  "multistage_mb": 64.4,
+  "multistage_build_s": 12,
+  "size_mb": 64.4,
+  "utilisateur": "node",
+  "stockage": "overlayfs linux/x86_64"
+}

@@ -1,0 +1,33 @@
+\begin{thebibliography}{1}
+
+\bibitem{mongoose_lean}
+{Automattic / Mongoose}.
+\newblock Faster mongoose queries with lean.
+\newblock \url{https://mongoosejs.com/docs/tutorials/lean.html}, 2026.
+
+\bibitem{chidamber1994}
+Shyam~R. Chidamber and Chris~F. Kemerer.
+\newblock A metrics suite for object oriented design.
+\newblock {\em IEEE Transactions on Software Engineering}, 20(6):476--493,
+  1994.
+
+\bibitem{hitz1995lcom4}
+Martin Hitz and Behzad Montazeri.
+\newblock Measuring coupling and cohesion in object-oriented systems, 1995.
+\newblock Proceedings of the International Symposium on Applied Corporate
+  Computing.
+
+\bibitem{iso25010}
+{ISO/IEC}.
+\newblock Iso/iec 25010:2011 -- systems and software engineering -- systems and
+  software quality requirements and evaluation (square) -- system and software
+  quality models.
+\newblock International Organization for Standardization, 2011.
+
+\bibitem{mongodb_explain}
+{MongoDB Inc.}
+\newblock Explain results and index optimization in mongodb 8.x.
+\newblock \url{https://www.mongodb.com/docs/manual/reference/explain-results/},
+  2026.
+
+\end{thebibliography}

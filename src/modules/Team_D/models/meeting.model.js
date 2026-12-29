@@ -53,4 +53,6 @@ MeetingSchema.index(
     }
 );
 
+MeetingSchema.index({ projectId: 1, deletedAt: 1, scheduledDate: -1 });
+
 export default model('Meeting', MeetingSchema);

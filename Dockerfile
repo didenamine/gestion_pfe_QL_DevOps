@@ -1,12 +1,20 @@
-FROM node:22.22.0-bookworm-slim@sha256:dd9d21971ec4395903fa6143c2b9267d048ae01ca6d3ea96f16cb30df6187d94
-
+# Image de production, en deux étapes : les dépendances sont installées dans « build »,
+# et seul le résultat est copié dans « runtime ».
+FROM node:22.22.0-alpine@sha256:e4bf2a82ad0a4037d28035ae71529873c069b13eb0455466ae0bc13363826e34 AS base
 ENV NODE_ENV=production
 WORKDIR /app
 
+# ---------- Étape 1 : dépendances de production ----------
+FROM base AS build
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+# bcrypt 6 fournit un binaire précompilé pour Alpine (musl, x64 et arm64) : aucun compilateur n'est
+# nécessaire. Pour un module natif sans binaire, ajouter ici : RUN apk add --no-cache python3 make g++
+RUN npm ci --omit=dev --no-audit --no-fund
 
-COPY server.js ./
+# ---------- Étape 2 : exécution ----------
+FROM base AS runtime
+COPY --from=build /app/node_modules ./node_modules
+COPY package.json server.js ./
 COPY src ./src
 
 # L'API enregistre les rapports dans uploads/ ; le reste appartient a root.

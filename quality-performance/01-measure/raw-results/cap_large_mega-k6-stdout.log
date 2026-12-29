@@ -1,0 +1,275 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: C:\Users\yefer\Desktop\qualité - project\gestion_pfe_QL_DevOps\quality-performance\01-measure\time-behaviour\k6-suite.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 1m5s max duration (incl. graceful stop):
+              * main: Up to 10 looping VUs for 35s over 3 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+running (0m01.0s), 01/10 VUs, 0 complete and 0 interrupted iterations
+main   [   2% ] 01/10 VUs  00.7s/35.0s
+
+running (0m02.0s), 03/10 VUs, 2 complete and 0 interrupted iterations
+main   [   5% ] 03/10 VUs  01.7s/35.0s
+
+running (0m03.0s), 05/10 VUs, 10 complete and 0 interrupted iterations
+main   [   8% ] 05/10 VUs  02.7s/35.0s
+
+running (0m04.0s), 07/10 VUs, 19 complete and 0 interrupted iterations
+main   [  10% ] 07/10 VUs  03.7s/35.0s
+
+running (0m05.0s), 09/10 VUs, 26 complete and 0 interrupted iterations
+main   [  13% ] 09/10 VUs  04.7s/35.0s
+
+running (0m06.0s), 10/10 VUs, 32 complete and 0 interrupted iterations
+main   [  16% ] 10/10 VUs  05.7s/35.0s
+
+running (0m07.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  19% ] 10/10 VUs  06.7s/35.0s
+
+running (0m08.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  22% ] 10/10 VUs  07.7s/35.0s
+
+running (0m09.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  25% ] 10/10 VUs  08.7s/35.0s
+
+running (0m10.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  28% ] 10/10 VUs  09.7s/35.0s
+
+running (0m11.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  30% ] 10/10 VUs  10.7s/35.0s
+
+running (0m12.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  33% ] 10/10 VUs  11.7s/35.0s
+
+running (0m13.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  36% ] 10/10 VUs  12.7s/35.0s
+
+running (0m14.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  39% ] 10/10 VUs  13.7s/35.0s
+
+running (0m15.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  42% ] 10/10 VUs  14.7s/35.0s
+
+running (0m16.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  45% ] 10/10 VUs  15.7s/35.0s
+
+running (0m17.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  48% ] 10/10 VUs  16.7s/35.0s
+
+running (0m18.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  51% ] 10/10 VUs  17.7s/35.0s
+
+running (0m19.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  53% ] 10/10 VUs  18.7s/35.0s
+
+running (0m20.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  56% ] 10/10 VUs  19.7s/35.0s
+
+running (0m21.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  59% ] 10/10 VUs  20.7s/35.0s
+
+running (0m22.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  62% ] 10/10 VUs  21.7s/35.0s
+
+running (0m23.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  65% ] 10/10 VUs  22.7s/35.0s
+
+running (0m24.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  68% ] 10/10 VUs  23.7s/35.0s
+
+running (0m25.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  70% ] 10/10 VUs  24.7s/35.0s
+
+running (0m26.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  73% ] 10/10 VUs  25.7s/35.0s
+
+running (0m27.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  76% ] 10/10 VUs  26.7s/35.0s
+
+running (0m28.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  79% ] 10/10 VUs  27.7s/35.0s
+
+running (0m29.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  82% ] 10/10 VUs  28.7s/35.0s
+
+running (0m30.0s), 10/10 VUs, 37 complete and 0 interrupted iterations
+main   [  85% ] 10/10 VUs  29.7s/35.0s
+
+running (0m31.0s), 10/10 VUs, 38 complete and 0 interrupted iterations
+main   [  88% ] 10/10 VUs  30.7s/35.0s
+
+running (0m32.0s), 10/10 VUs, 42 complete and 0 interrupted iterations
+main   [  90% ] 10/10 VUs  31.7s/35.0s
+
+running (0m33.0s), 10/10 VUs, 48 complete and 0 interrupted iterations
+main   [  93% ] 10/10 VUs  32.7s/35.0s
+
+running (0m34.0s), 08/10 VUs, 52 complete and 0 interrupted iterations
+main   [  96% ] 08/10 VUs  33.7s/35.0s
+
+running (0m35.0s), 06/10 VUs, 57 complete and 0 interrupted iterations
+main   [  99% ] 06/10 VUs  34.7s/35.0s
+
+running (0m36.0s), 04/10 VUs, 59 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m37.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m38.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m39.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m40.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m41.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m42.1s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m43.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m44.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m45.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m46.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m47.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m48.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m49.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m50.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m51.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m52.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m53.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m54.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m55.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m56.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m57.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m58.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (0m59.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (1m00.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (1m01.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (1m02.0s), 02/10 VUs, 61 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+running (1m03.0s), 01/10 VUs, 62 complete and 0 interrupted iterations
+main ↓ [ 100% ] 04/10 VUs  35s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 63     0.99906/s
+    checks_succeeded...: 80.95% 51 out of 63
+    checks_failed......: 19.04% 12 out of 63
+
+    ✗ status is 200
+      ↳  80% — ✓ 51 / ✗ 12
+
+    CUSTOM
+    bytes_e01_dashboard_progress....: avg=0        min=0        med=0        max=0        p(90)=0        p(95)=0        p(99)=0        count=6 
+    bytes_e02_dashboard_projects....: avg=2143     min=2143     med=2143     max=2143     p(90)=2143     p(95)=2143     p(99)=2143     count=6 
+    bytes_e03_pending_validations...: avg=0        min=0        med=0        max=0        p(90)=0        p(95)=0        p(99)=0        count=6 
+    bytes_e04_standby_tasks.........: avg=302907   min=302907   med=302907   max=302907   p(90)=302907   p(95)=302907   p(99)=302907   count=6 
+    bytes_e05_userstory_sprint......: avg=15993    min=15993    med=15993    max=15993    p(90)=15993    p(95)=15993    p(99)=15993    count=6 
+    bytes_e06_userstory_all.........: avg=190825   min=190825   med=190825   max=190825   p(90)=190825   p(95)=190825   p(99)=190825   count=6 
+    bytes_e07_task_report_project...: avg=551171   min=551171   med=551171   max=551171   p(90)=551171   p(95)=551171   p(99)=551171   count=6 
+    bytes_e08_task_report_sprint....: avg=55097    min=55097    med=55097    max=55097    p(90)=55097    p(95)=55097    p(99)=55097    count=6 
+    bytes_e09_tasks_compsup.........: avg=2738434  min=2738434  med=2738434  max=2738434  p(90)=2738434  p(95)=2738434  p(99)=2738434  count=5 
+    bytes_e10_tasks_userstory.......: avg=6417     min=6417     med=6417     max=6417     p(90)=6417     p(95)=6417     p(99)=6417     count=5 
+    bytes_e11_task_by_id............: avg=362      min=362      med=362      max=362      p(90)=362      p(95)=362      p(99)=362      count=5 
+    check_failure_rate..............: 19.04% 12 out of 63
+    lat_e01_dashboard_progress......: avg=30.03s   min=30s      med=30.03s   max=30.06s   p(90)=30.05s   p(95)=30.06s   p(99)=30.06s   count=6 
+    lat_e02_dashboard_projects......: avg=102.11ms min=9.98ms   med=47.74ms  max=412.3ms  p(90)=247.15ms p(95)=329.72ms p(99)=395.78ms count=6 
+    lat_e03_pending_validations.....: avg=30.02s   min=30s      med=30.03s   max=30.05s   p(90)=30.05s   p(95)=30.05s   p(99)=30.05s   count=6 
+    lat_e04_standby_tasks...........: avg=263.97ms min=102.15ms med=243.45ms max=449.88ms p(90)=412.37ms p(95)=431.12ms p(99)=446.13ms count=6 
+    lat_e05_userstory_sprint........: avg=69.61ms  min=30.41ms  med=54.3ms   max=151.3ms  p(90)=124.04ms p(95)=137.67ms p(99)=148.57ms count=6 
+    lat_e06_userstory_all...........: avg=126.36ms min=51.61ms  med=119.35ms max=221.07ms p(90)=205.6ms  p(95)=213.33ms p(99)=219.52ms count=6 
+    lat_e07_task_report_project.....: avg=451.63ms min=168.48ms med=357.6ms  max=856.64ms p(90)=812.66ms p(95)=834.65ms p(99)=852.24ms count=6 
+    lat_e08_task_report_sprint......: avg=253.07ms min=120.81ms med=219.48ms max=399.15ms p(90)=385.36ms p(95)=392.26ms p(99)=397.77ms count=6 
+    lat_e09_tasks_compsup...........: avg=636.23ms min=349.96ms med=604.93ms max=1.12s    p(90)=957.68ms p(95)=1.04s    p(99)=1.11s    count=5 
+    lat_e10_tasks_userstory.........: avg=173.88ms min=79.59ms  med=192.87ms max=274.87ms p(90)=257.07ms p(95)=265.97ms p(99)=273.09ms count=5 
+    lat_e11_task_by_id..............: avg=56.67ms  min=11.45ms  med=17.47ms  max=210.69ms p(90)=139.11ms p(95)=174.9ms  p(99)=203.53ms count=5 
+
+    HTTP
+    http_req_duration...............: avg=5.72s    min=9.98ms   med=202.95ms max=30.06s   p(90)=30.02s   p(95)=30.05s   p(99)=30.05s   count=65
+      { expected_response:true }....: avg=227.84ms min=9.98ms   med=170.03ms max=1.12s    p(90)=445.18ms p(95)=729.29ms p(99)=986.62ms count=53
+    http_req_failed.................: 18.46% 12 out of 65
+    http_reqs.......................: 65     1.030776/s
+
+    EXECUTION
+    iteration_duration..............: avg=5.97s    min=61.76ms  med=284.44ms max=30.12s   p(90)=30.08s   p(95)=30.11s   p(99)=30.11s   count=63
+    iterations......................: 63     0.99906/s
+    vus.............................: 1      min=1        max=10
+    vus_max.........................: 10     min=10       max=10
+
+    NETWORK
+    data_received...................: 21 MB  324 kB/s
+    data_sent.......................: 26 kB  408 B/s
+
+
+
+
+running (1m03.1s), 00/10 VUs, 63 complete and 0 interrupted iterations
+main ✓ [ 100% ] 00/10 VUs  35s
+
+--- STDERR ---
+time="2026-12-24T16:13:50+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/6b2d31c24d9a0032f9587818\": request timeout"
+time="2026-12-24T16:13:51+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c24d9a0032f9587818\": request timeout"
+time="2026-12-24T16:13:52+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/6b2d31c24d9a0032f9587818\": request timeout"
+time="2026-12-24T16:13:52+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c24d9a0032f9587818\": request timeout"
+time="2026-12-24T16:13:53+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/6b2d31c24d9a0032f9587818\": request timeout"
+time="2026-12-24T16:13:53+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c24d9a0032f9587818\": request timeout"
+time="2026-12-24T16:13:54+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/6b2d31c24d9a0032f9587818\": request timeout"
+time="2026-12-24T16:13:54+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c24d9a0032f9587818\": request timeout"
+time="2026-12-24T16:13:56+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/6b2d31c24d9a0032f9587818\": request timeout"
+time="2026-12-24T16:13:56+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c24d9a0032f9587818\": request timeout"
+time="2026-12-24T16:14:22+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/6b2d31c24d9a0032f9587818\": request timeout"
+time="2026-12-24T16:14:22+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:5055/api/dashboard/supervisor/validations/6b2d31c24d9a0032f9587818\": request timeout"

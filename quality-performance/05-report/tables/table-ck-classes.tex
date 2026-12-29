@@ -1,0 +1,28 @@
+\begin{tabular}{l l c r r r r r r r r r}
+\hline
+\textbf{Classe} & \textbf{Parent} & \textbf{Stat.} & \textbf{WMC$_1$} & \textbf{CC} & \textbf{Cog.} & \textbf{DIT} & \textbf{NOC} & \textbf{CBO$_m$} & \textbf{RFC} & \textbf{LCOM1} & \textbf{LCOM4} \\
+\hline
+EventBus & -- & Non & 4 & 7 & 3 & 0 & 0 & 0 & 12 & 0 & 1 \\
+IEventObserver & -- & Oui & 1 & 1 & 0 & 0 & 3 & 0 & 1 & N/A & N/A \\
+IEmailObserver & IEventObserver & Oui & 2 & 2 & 0 & 1 & 1 & 1 & 2 & N/A & N/A \\
+ILogObserver & IEventObserver & Oui & 2 & 2 & 0 & 1 & 1 & 1 & 2 & N/A & N/A \\
+INotificationObserver & IEventObserver & Oui & 2 & 2 & 0 & 1 & 1 & 1 & 2 & N/A & N/A \\
+EmailNotificationObserver & IEmailObserver & Oui & 2 & 5 & 1 & 2 & 0 & 2 & 5 & N/A & N/A \\
+LogObserver & ILogObserver & Oui & 2 & 6 & 2 & 2 & 0 & 1 & 4 & N/A & N/A \\
+SMSObserver & INotificationObserver & Oui & 2 & 6 & 2 & 2 & 0 & 1 & 4 & N/A & N/A \\
+ProjectFactory & -- & Oui & 3 & 22 & 19 & 0 & 0 & 3 & 16 & N/A & N/A \\
+TaskFactory & -- & Oui & 2 & 15 & 13 & 0 & 0 & 2 & 13 & N/A & N/A \\
+ProjectFacade & -- & Oui & 21 & 21 & 0 & 0 & 1 & 5 & 42 & N/A & N/A \\
+ArchivableProjectFacade & ProjectFacade & Oui & 1 & 2 & 1 & 1 & 0 & 2 & 3 & N/A & N/A \\
+DoneState & ITaskState & Oui & 2 & 2 & 0 & 1 & 0 & 2 & 3 & N/A & N/A \\
+ITaskState & -- & Non & 4 & 6 & 2 & 0 & 4 & 0 & 4 & 1 & 1 \\
+InProgressState & ITaskState & Oui & 2 & 2 & 0 & 1 & 0 & 2 & 4 & N/A & N/A \\
+StandbyState & ITaskState & Oui & 2 & 2 & 0 & 1 & 0 & 2 & 4 & N/A & N/A \\
+TaskStateManager & -- & Oui & 3 & 6 & 3 & 0 & 0 & 0 & 6 & N/A & N/A \\
+ToDoState & ITaskState & Oui & 2 & 2 & 0 & 1 & 0 & 2 & 4 & N/A & N/A \\
+CompanyValidator & IValidator & Non & 4 & 6 & 2 & 1 & 0 & 2 & 9 & 3 & 2 \\
+IValidator & -- & Non & 5 & 22 & 18 & 0 & 2 & 5 & 10 & 6 & 3 \\
+UniversityValidator & IValidator & Non & 4 & 6 & 2 & 1 & 0 & 2 & 9 & 3 & 2 \\
+ValidatorFactory & -- & Oui & 2 & 3 & 1 & 0 & 0 & 0 & 4 & N/A & N/A \\
+\hline
+\end{tabular}

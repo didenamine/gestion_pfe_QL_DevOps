@@ -35,6 +35,8 @@ UserStorySchema.index(
 );
 
 UserStorySchema.index({ storyName: 1, sprintId: 1 }, { unique: true });
+UserStorySchema.index({ sprintId: 1, deletedAt: 1, createdAt: 1 });
+UserStorySchema.index({ sprintId: 1, deletedAt: 1, startDate: 1 });
 
 function toISODateString(date) {
   if (!date) return "null";

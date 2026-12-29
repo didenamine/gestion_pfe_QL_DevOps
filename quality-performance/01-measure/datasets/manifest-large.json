@@ -1,0 +1,57 @@
+{
+  "profile": "large",
+  "dbName": "gestion_pfe_bench_large",
+  "seedDurationMs": 3502,
+  "passwordPlain": "BenchPass#2026",
+  "counts": {
+    "users": 252,
+    "compSupervisors": 25,
+    "uniSupervisors": 25,
+    "students": 202,
+    "projects": 101,
+    "sprints": 810,
+    "userStories": 9800,
+    "tasks": 119200,
+    "reports": 1025,
+    "meetings": 2060,
+    "validations": 35760,
+    "taskHistories": 59600,
+    "totalDocuments": 228860
+  },
+  "dbStats": {
+    "collections": 13,
+    "objects": 228860,
+    "dataSizeBytes": 52843804,
+    "storageSizeBytes": 7360512,
+    "indexSizeBytes": 12513280,
+    "indexes": 37
+  },
+  "targets": [
+    {
+      "kind": "primary",
+      "projectId": "6b2d31c14d9a0032f95517cc",
+      "sprintId": "6b2d31c14d9a0032f95517d1",
+      "userStoryId": "6b2d31c14d9a0032f95517d2",
+      "taskId": "6b2d31c14d9a0032f95517d3",
+      "studentEmail": "student.large.1@bench.example.com",
+      "studentId": "6b2d31c14d9a0032f95517ce",
+      "compSupervisorEmail": "comp.sup.large.1@bench.example.com",
+      "compSupervisorId": "6b2d31c14d9a0032f9551769",
+      "uniSupervisorEmail": "uni.sup.large.1@bench.example.com",
+      "uniSupervisorId": "6b2d31c14d9a0032f955176b"
+    },
+    {
+      "kind": "mega",
+      "projectId": "6b2d31c24d9a0032f9587818",
+      "sprintId": "6b2d31c24d9a0032f958781d",
+      "userStoryId": "6b2d31c24d9a0032f958781e",
+      "taskId": "6b2d31c24d9a0032f958781f",
+      "studentEmail": "student.large.201@bench.example.com",
+      "studentId": "6b2d31c24d9a0032f958781a",
+      "compSupervisorEmail": "comp.sup.large.1@bench.example.com",
+      "compSupervisorId": "6b2d31c14d9a0032f9551769",
+      "uniSupervisorEmail": "uni.sup.large.1@bench.example.com",
+      "uniSupervisorId": "6b2d31c14d9a0032f955176b"
+    }
+  ]
+}

@@ -21,6 +21,11 @@ jobs:
     name: CI
     uses: ./.github/workflows/ci.yml
 
+  image:
+    name: Image
+    needs: [ci]
+    uses: ./.github/workflows/image.yml
+
   # Check exigé par la règle protect-main : ne pas le renommer, sinon plus aucune fusion n'est possible.
   # Les seuils sont appliqués par « CI / Quality Gate » ; ce verrou exige en plus que toutes les étapes
   # soient réussies, staging compris. Une étape sautée ou annulée ne passe pas pour verte.

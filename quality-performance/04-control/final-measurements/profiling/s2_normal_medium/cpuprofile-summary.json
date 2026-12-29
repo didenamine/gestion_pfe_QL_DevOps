@@ -1,0 +1,455 @@
+{
+  "profileFile": "quality-performance/04-control/final-measurements/profiling/s2_normal_medium/profile.cpuprofile",
+  "sampleCount": 21786,
+  "totalDurationMs": 35097.94,
+  "activeCpuTimeMs": 27922.44,
+  "idleTimeMs": 7175.51,
+  "gcTimeMs": 847.12,
+  "gcPctOfActive": 3.03,
+  "top20AllSelfTime": [
+    {
+      "functionName": "json",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/express/lib/response.js",
+      "line": 237,
+      "selfTimeMs": 2912.12,
+      "hitCount": 1841,
+      "pctActiveCpu": 10.43
+    },
+    {
+      "functionName": "deserializeObject",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/bson/lib/bson.cjs",
+      "line": 3072,
+      "selfTimeMs": 2514.3,
+      "hitCount": 1577,
+      "pctActiveCpu": 9
+    },
+    {
+      "functionName": "hexSlice",
+      "url": "(native)",
+      "line": 0,
+      "selfTimeMs": 1489.52,
+      "hitCount": 941,
+      "pctActiveCpu": 5.33
+    },
+    {
+      "functionName": "writeBuffer",
+      "url": "(native)",
+      "line": 0,
+      "selfTimeMs": 1236.2,
+      "hitCount": 757,
+      "pctActiveCpu": 4.43
+    },
+    {
+      "functionName": "(garbage collector)",
+      "url": "(native)",
+      "line": 0,
+      "selfTimeMs": 847.12,
+      "hitCount": 491,
+      "pctActiveCpu": 3.03
+    },
+    {
+      "functionName": "exec",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/mongoose/lib/query.js",
+      "line": 4572,
+      "selfTimeMs": 798.58,
+      "hitCount": 497,
+      "pctActiveCpu": 2.86
+    },
+    {
+      "functionName": "toUTF8",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/bson/lib/bson.cjs",
+      "line": 276,
+      "selfTimeMs": 534.26,
+      "hitCount": 330,
+      "pctActiveCpu": 1.91
+    },
+    {
+      "functionName": "runMicrotasks",
+      "url": "(native)",
+      "line": 0,
+      "selfTimeMs": 507.39,
+      "hitCount": 317,
+      "pctActiveCpu": 1.82
+    },
+    {
+      "functionName": "writev",
+      "url": "(native)",
+      "line": 0,
+      "selfTimeMs": 409.63,
+      "hitCount": 246,
+      "pctActiveCpu": 1.47
+    },
+    {
+      "functionName": "init",
+      "url": "(native)",
+      "line": 0,
+      "selfTimeMs": 397.69,
+      "hitCount": 259,
+      "pctActiveCpu": 1.42
+    },
+    {
+      "functionName": "defaultPrepareStackTrace",
+      "url": "node:internal/errors",
+      "line": 95,
+      "selfTimeMs": 375.85,
+      "hitCount": 233,
+      "pctActiveCpu": 1.35
+    },
+    {
+      "functionName": "createPublicKey",
+      "url": "node:internal/crypto/keys",
+      "line": 675,
+      "selfTimeMs": 335.74,
+      "hitCount": 216,
+      "pctActiveCpu": 1.2
+    },
+    {
+      "functionName": "parseToElements",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/bson/lib/bson.cjs",
+      "line": 4434,
+      "selfTimeMs": 297.02,
+      "hitCount": 179,
+      "pctActiveCpu": 1.06
+    },
+    {
+      "functionName": "serializeInto",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/bson/lib/bson.cjs",
+      "line": 3751,
+      "selfTimeMs": 275.23,
+      "hitCount": 167,
+      "pctActiveCpu": 0.99
+    },
+    {
+      "functionName": "toJSValue",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/mongodb/lib/cmap/wire_protocol/on_demand/document.js",
+      "line": 94,
+      "selfTimeMs": 271.14,
+      "hitCount": 171,
+      "pctActiveCpu": 0.97
+    },
+    {
+      "functionName": "stringify",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/express/lib/response.js",
+      "line": 1015,
+      "selfTimeMs": 263.73,
+      "hitCount": 168,
+      "pctActiveCpu": 0.94
+    },
+    {
+      "functionName": "getElement",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/mongodb/lib/cmap/wire_protocol/on_demand/document.js",
+      "line": 57,
+      "selfTimeMs": 260.31,
+      "hitCount": 156,
+      "pctActiveCpu": 0.93
+    },
+    {
+      "functionName": "(anonymous)",
+      "url": "(native)",
+      "line": 0,
+      "selfTimeMs": 220.98,
+      "hitCount": 139,
+      "pctActiveCpu": 0.79
+    },
+    {
+      "functionName": "toString",
+      "url": "node:buffer",
+      "line": 910,
+      "selfTimeMs": 220.48,
+      "hitCount": 139,
+      "pctActiveCpu": 0.79
+    },
+    {
+      "functionName": "NativeCollection.<computed>",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js",
+      "line": 96,
+      "selfTimeMs": 195.46,
+      "hitCount": 126,
+      "pctActiveCpu": 0.7
+    }
+  ],
+  "top20AppSrcSelfTime": [
+    {
+      "functionName": "getPendingValidations",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_A/services/dashboard.service.js",
+      "line": 427,
+      "selfTimeMs": 63.51,
+      "hitCount": 39,
+      "pctActiveCpu": 0.23
+    },
+    {
+      "functionName": "authenticateToken",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/shared/middlewares/auth.middleware.js",
+      "line": 8,
+      "selfTimeMs": 37.97,
+      "hitCount": 24,
+      "pctActiveCpu": 0.14
+    },
+    {
+      "functionName": "getProgress",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_A/services/dashboard.service.js",
+      "line": 104,
+      "selfTimeMs": 25.21,
+      "hitCount": 17,
+      "pctActiveCpu": 0.09
+    },
+    {
+      "functionName": "makeFullReport",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_C/services/task.service.js",
+      "line": 212,
+      "selfTimeMs": 25.05,
+      "hitCount": 16,
+      "pctActiveCpu": 0.09
+    },
+    {
+      "functionName": "(anonymous)",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_C/services/task.service.js",
+      "line": 263,
+      "selfTimeMs": 21.14,
+      "hitCount": 12,
+      "pctActiveCpu": 0.08
+    },
+    {
+      "functionName": "makeSprintReport",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_C/services/task.service.js",
+      "line": 273,
+      "selfTimeMs": 10.91,
+      "hitCount": 7,
+      "pctActiveCpu": 0.04
+    },
+    {
+      "functionName": "authorizeStudent",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/shared/middlewares/auth.middleware.js",
+      "line": 70,
+      "selfTimeMs": 9.47,
+      "hitCount": 6,
+      "pctActiveCpu": 0.03
+    },
+    {
+      "functionName": "getUserStories",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_B/services/UserStory.service.js",
+      "line": 119,
+      "selfTimeMs": 8.19,
+      "hitCount": 5,
+      "pctActiveCpu": 0.03
+    },
+    {
+      "functionName": "getAllTasksForCompSupvisor",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_C/services/task.service.js",
+      "line": 54,
+      "selfTimeMs": 7.96,
+      "hitCount": 5,
+      "pctActiveCpu": 0.03
+    },
+    {
+      "functionName": "getStandbyTasks",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_A/services/dashboard.service.js",
+      "line": 404,
+      "selfTimeMs": 7.03,
+      "hitCount": 4,
+      "pctActiveCpu": 0.03
+    },
+    {
+      "functionName": "(anonymous)",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_A/services/dashboard.service.js",
+      "line": 458,
+      "selfTimeMs": 6.39,
+      "hitCount": 3,
+      "pctActiveCpu": 0.02
+    },
+    {
+      "functionName": "authorizeSupervisor",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/shared/middlewares/auth.middleware.js",
+      "line": 114,
+      "selfTimeMs": 5.9,
+      "hitCount": 4,
+      "pctActiveCpu": 0.02
+    },
+    {
+      "functionName": "getUserStoriesRelatedToSprint",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_B/services/UserStory.service.js",
+      "line": 184,
+      "selfTimeMs": 5.66,
+      "hitCount": 4,
+      "pctActiveCpu": 0.02
+    },
+    {
+      "functionName": "getAllTasksForUserStory",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_C/services/task.service.js",
+      "line": 131,
+      "selfTimeMs": 5.17,
+      "hitCount": 3,
+      "pctActiveCpu": 0.02
+    },
+    {
+      "functionName": "(anonymous)",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_A/services/dashboard.service.js",
+      "line": 154,
+      "selfTimeMs": 4.56,
+      "hitCount": 3,
+      "pctActiveCpu": 0.02
+    },
+    {
+      "functionName": "getAllTasksForCompSupervisor",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_C/controllers/task.controller.js",
+      "line": 58,
+      "selfTimeMs": 4.42,
+      "hitCount": 3,
+      "pctActiveCpu": 0.02
+    },
+    {
+      "functionName": "getAllProjects",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_A/services/dashboard.service.js",
+      "line": 20,
+      "selfTimeMs": 4.17,
+      "hitCount": 3,
+      "pctActiveCpu": 0.01
+    },
+    {
+      "functionName": "getTaskById",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/facades/ProjectFacade.js",
+      "line": 60,
+      "selfTimeMs": 3.26,
+      "hitCount": 2,
+      "pctActiveCpu": 0.01
+    },
+    {
+      "functionName": "getStudentStandbyTasks",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_A/controllers/dashboard.controller.js",
+      "line": 103,
+      "selfTimeMs": 3.05,
+      "hitCount": 2,
+      "pctActiveCpu": 0.01
+    },
+    {
+      "functionName": "(anonymous)",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/src/modules/Team_A/services/dashboard.service.js",
+      "line": 174,
+      "selfTimeMs": 2.96,
+      "hitCount": 2,
+      "pctActiveCpu": 0.01
+    }
+  ],
+  "top15DepsSelfTime": [
+    {
+      "functionName": "json",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/express/lib/response.js",
+      "line": 237,
+      "selfTimeMs": 2912.12,
+      "hitCount": 1841,
+      "pctActiveCpu": 10.43
+    },
+    {
+      "functionName": "deserializeObject",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/bson/lib/bson.cjs",
+      "line": 3072,
+      "selfTimeMs": 2514.3,
+      "hitCount": 1577,
+      "pctActiveCpu": 9
+    },
+    {
+      "functionName": "exec",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/mongoose/lib/query.js",
+      "line": 4572,
+      "selfTimeMs": 798.58,
+      "hitCount": 497,
+      "pctActiveCpu": 2.86
+    },
+    {
+      "functionName": "toUTF8",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/bson/lib/bson.cjs",
+      "line": 276,
+      "selfTimeMs": 534.26,
+      "hitCount": 330,
+      "pctActiveCpu": 1.91
+    },
+    {
+      "functionName": "parseToElements",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/bson/lib/bson.cjs",
+      "line": 4434,
+      "selfTimeMs": 297.02,
+      "hitCount": 179,
+      "pctActiveCpu": 1.06
+    },
+    {
+      "functionName": "serializeInto",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/bson/lib/bson.cjs",
+      "line": 3751,
+      "selfTimeMs": 275.23,
+      "hitCount": 167,
+      "pctActiveCpu": 0.99
+    },
+    {
+      "functionName": "toJSValue",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/mongodb/lib/cmap/wire_protocol/on_demand/document.js",
+      "line": 94,
+      "selfTimeMs": 271.14,
+      "hitCount": 171,
+      "pctActiveCpu": 0.97
+    },
+    {
+      "functionName": "stringify",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/express/lib/response.js",
+      "line": 1015,
+      "selfTimeMs": 263.73,
+      "hitCount": 168,
+      "pctActiveCpu": 0.94
+    },
+    {
+      "functionName": "getElement",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/mongodb/lib/cmap/wire_protocol/on_demand/document.js",
+      "line": 57,
+      "selfTimeMs": 260.31,
+      "hitCount": 156,
+      "pctActiveCpu": 0.93
+    },
+    {
+      "functionName": "NativeCollection.<computed>",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/mongoose/lib/drivers/node-mongodb-native/collection.js",
+      "line": 96,
+      "selfTimeMs": 195.46,
+      "hitCount": 126,
+      "pctActiveCpu": 0.7
+    },
+    {
+      "functionName": "toLocalBufferType",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/bson/lib/bson.cjs",
+      "line": 230,
+      "selfTimeMs": 172.27,
+      "hitCount": 107,
+      "pctActiveCpu": 0.62
+    },
+    {
+      "functionName": "get",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/mongodb/lib/cmap/wire_protocol/on_demand/document.js",
+      "line": 168,
+      "selfTimeMs": 170.63,
+      "hitCount": 108,
+      "pctActiveCpu": 0.61
+    },
+    {
+      "functionName": "getModelsMapForPopulate",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/mongoose/lib/helpers/populate/getModelsMapForPopulate.js",
+      "line": 21,
+      "selfTimeMs": 168.76,
+      "hitCount": 107,
+      "pctActiveCpu": 0.6
+    },
+    {
+      "functionName": "internalDeserialize",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/bson/lib/bson.cjs",
+      "line": 3050,
+      "selfTimeMs": 167.78,
+      "hitCount": 108,
+      "pctActiveCpu": 0.6
+    },
+    {
+      "functionName": "prepareCommand",
+      "url": "C:/Users/yefer/Desktop/qualit%C3%A9%20-%20project/gestion_pfe_QL_DevOps/node_modules/mongodb/lib/cmap/connection.js",
+      "line": 158,
+      "selfTimeMs": 156.16,
+      "hitCount": 96,
+      "pctActiveCpu": 0.56
+    }
+  ]
+}

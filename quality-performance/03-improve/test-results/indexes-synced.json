@@ -1,0 +1,482 @@
+{
+  "gestion_pfe_bench_small": {
+    "durationMs": 217,
+    "objects": 446,
+    "indexesCount": 43,
+    "indexSizeBytes": 1241088,
+    "collections": {
+      "tasks": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "title_1_userStoryId_1",
+          "key": {
+            "title": 1,
+            "userStoryId": 1
+          }
+        },
+        {
+          "name": "userStoryId_1_status_1",
+          "key": {
+            "userStoryId": 1,
+            "status": 1
+          }
+        }
+      ],
+      "userstories": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "deletedAt_1",
+          "key": {
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "priority_1_deletedAt_1",
+          "key": {
+            "priority": 1,
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "storyName_1_sprintId_1",
+          "key": {
+            "storyName": 1,
+            "sprintId": 1
+          }
+        },
+        {
+          "name": "sprintId_1_deletedAt_1_createdAt_1",
+          "key": {
+            "sprintId": 1,
+            "deletedAt": 1,
+            "createdAt": 1
+          }
+        },
+        {
+          "name": "sprintId_1_deletedAt_1_startDate_1",
+          "key": {
+            "sprintId": 1,
+            "deletedAt": 1,
+            "startDate": 1
+          }
+        }
+      ],
+      "validations": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "deletedAt_1",
+          "key": {
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "validatorId_1_deletedAt_1",
+          "key": {
+            "validatorId": 1,
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "taskId_1_deletedAt_1_createdAt_-1",
+          "key": {
+            "taskId": 1,
+            "deletedAt": 1,
+            "createdAt": -1
+          }
+        }
+      ],
+      "sprints": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "deletedAt_1",
+          "key": {
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "projectId_1_orderIndex_1_deletedAt_1",
+          "key": {
+            "projectId": 1,
+            "orderIndex": 1,
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "projectId_1",
+          "key": {
+            "projectId": 1
+          }
+        }
+      ],
+      "meetings": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "deletedAt_1",
+          "key": {
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "createdBy_1_deletedAt_1",
+          "key": {
+            "createdBy": 1,
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "projectId_1_deletedAt_1_scheduledDate_-1",
+          "key": {
+            "projectId": 1,
+            "deletedAt": 1,
+            "scheduledDate": -1
+          }
+        }
+      ]
+    }
+  },
+  "gestion_pfe_bench_medium": {
+    "durationMs": 218,
+    "objects": 35482,
+    "indexesCount": 43,
+    "indexSizeBytes": 4636672,
+    "collections": {
+      "tasks": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "title_1_userStoryId_1",
+          "key": {
+            "title": 1,
+            "userStoryId": 1
+          }
+        },
+        {
+          "name": "userStoryId_1_status_1",
+          "key": {
+            "userStoryId": 1,
+            "status": 1
+          }
+        }
+      ],
+      "userstories": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "deletedAt_1",
+          "key": {
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "priority_1_deletedAt_1",
+          "key": {
+            "priority": 1,
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "storyName_1_sprintId_1",
+          "key": {
+            "storyName": 1,
+            "sprintId": 1
+          }
+        },
+        {
+          "name": "sprintId_1_deletedAt_1_createdAt_1",
+          "key": {
+            "sprintId": 1,
+            "deletedAt": 1,
+            "createdAt": 1
+          }
+        },
+        {
+          "name": "sprintId_1_deletedAt_1_startDate_1",
+          "key": {
+            "sprintId": 1,
+            "deletedAt": 1,
+            "startDate": 1
+          }
+        }
+      ],
+      "validations": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "deletedAt_1",
+          "key": {
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "validatorId_1_deletedAt_1",
+          "key": {
+            "validatorId": 1,
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "taskId_1_deletedAt_1_createdAt_-1",
+          "key": {
+            "taskId": 1,
+            "deletedAt": 1,
+            "createdAt": -1
+          }
+        }
+      ],
+      "sprints": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "deletedAt_1",
+          "key": {
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "projectId_1_orderIndex_1_deletedAt_1",
+          "key": {
+            "projectId": 1,
+            "orderIndex": 1,
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "projectId_1",
+          "key": {
+            "projectId": 1
+          }
+        }
+      ],
+      "meetings": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "deletedAt_1",
+          "key": {
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "createdBy_1_deletedAt_1",
+          "key": {
+            "createdBy": 1,
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "projectId_1_deletedAt_1_scheduledDate_-1",
+          "key": {
+            "projectId": 1,
+            "deletedAt": 1,
+            "scheduledDate": -1
+          }
+        }
+      ]
+    }
+  },
+  "gestion_pfe_bench_large": {
+    "durationMs": 604,
+    "objects": 228860,
+    "indexesCount": 43,
+    "indexSizeBytes": 15761408,
+    "collections": {
+      "tasks": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "title_1_userStoryId_1",
+          "key": {
+            "title": 1,
+            "userStoryId": 1
+          }
+        },
+        {
+          "name": "userStoryId_1_status_1",
+          "key": {
+            "userStoryId": 1,
+            "status": 1
+          }
+        }
+      ],
+      "userstories": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "deletedAt_1",
+          "key": {
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "priority_1_deletedAt_1",
+          "key": {
+            "priority": 1,
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "storyName_1_sprintId_1",
+          "key": {
+            "storyName": 1,
+            "sprintId": 1
+          }
+        },
+        {
+          "name": "sprintId_1_deletedAt_1_createdAt_1",
+          "key": {
+            "sprintId": 1,
+            "deletedAt": 1,
+            "createdAt": 1
+          }
+        },
+        {
+          "name": "sprintId_1_deletedAt_1_startDate_1",
+          "key": {
+            "sprintId": 1,
+            "deletedAt": 1,
+            "startDate": 1
+          }
+        }
+      ],
+      "validations": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "deletedAt_1",
+          "key": {
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "validatorId_1_deletedAt_1",
+          "key": {
+            "validatorId": 1,
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "taskId_1_deletedAt_1_createdAt_-1",
+          "key": {
+            "taskId": 1,
+            "deletedAt": 1,
+            "createdAt": -1
+          }
+        }
+      ],
+      "sprints": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "deletedAt_1",
+          "key": {
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "projectId_1_orderIndex_1_deletedAt_1",
+          "key": {
+            "projectId": 1,
+            "orderIndex": 1,
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "projectId_1",
+          "key": {
+            "projectId": 1
+          }
+        }
+      ],
+      "meetings": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "deletedAt_1",
+          "key": {
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "createdBy_1_deletedAt_1",
+          "key": {
+            "createdBy": 1,
+            "deletedAt": 1
+          }
+        },
+        {
+          "name": "projectId_1_deletedAt_1_scheduledDate_-1",
+          "key": {
+            "projectId": 1,
+            "deletedAt": 1,
+            "scheduledDate": -1
+          }
+        }
+      ]
+    }
+  }
+}

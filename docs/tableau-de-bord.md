@@ -14,13 +14,13 @@ Ne renseigner que des valeurs présentes dans un rapport de `docs/mesures/`.
 | Fiabilité | Couverture de tests (SonarQube) | M2 | | | | |
 | Fiabilité | Nombre de tests (unitaires / intégration) | M2 | | | | |
 | Maintenabilité | Erreurs ESLint | M2 | | | | |
-| (processus) | Taille de l'image Docker (naïve → multi-stage) | M3 | | | | |
-| (processus) | Reconstruction sur poste vierge (réussie ?) | M3 | | | | |
+| (processus) | Taille de l'image Docker (naïve → multi-stage) | M3 | 414,1 → 62,8 Mio (−84,8 %) [3] | | multi-stage < naïve | |
+| (processus) | Reconstruction sur poste vierge (réussie ?) | M3 | impossible (aucun Dockerfile ni Compose) | | réussie en une commande | |
 | Sécurité | Vulnérabilités critiques (npm audit) | M4 | | | | |
 | Sécurité | Secrets détectés dans l'historique (Gitleaks) | M4 | | | | |
 | Fiabilité | Smoke test après déploiement | M4 | | | | |
 
-Sources : [1] `docs/mesures/v0/devops/sonar/sonar-metrics.json` ; [2] `docs/mesures/v0/dora/DORA_v0.md`.
+Sources : [1] `docs/mesures/v0/devops/sonar/sonar-metrics.json` ; [2] `docs/mesures/v0/dora/DORA_v0.md` ; [3] `docs/mesures/v0/devops/image/image.json`.
 
 ## Point intermédiaire (M1) : `main` au commit 83534eb
 
@@ -37,6 +37,24 @@ Ce n'est pas la mesure v1, qui portera sur le tag `v1-final`.
 Source : `docs/mesures/main-83534eb/devops/sonar/`. La valeur `coverage: 0` de ces deux rapports ne veut pas dire
 « aucun test » : la mesure des tests (M2) n'est pas encore branchée sur `measure.sh`, donc SonarQube n'a reçu aucun
 rapport de couverture.
+
+## Point intermédiaire (M3) : `develop` au commit d937611
+
+Ce n'est pas la mesure v1, qui portera sur le tag `v1-final`. Les deux commits sont construits avec les mêmes
+Dockerfiles et le même `.dockerignore`, sur la même machine (stockage Docker : overlayfs linux/x86_64).
+
+| Mesure | v0-baseline | develop d937611 |
+|---|---|---|
+| Image naïve | 414,1 Mio | 429,4 Mio |
+| Image multi-stage | 62,8 Mio | 64,4 Mio |
+| Réduction | 84,8 % | 85 % |
+| Construction naïve, sans cache | 15 s | 20 s |
+| Construction multi-stage, sans cache | 11 s | 12 s |
+| Utilisateur du conteneur multi-stage | node | node |
+
+Reconstruction sur poste vierge : réussie en 46 s (job Image de GitHub Actions, machine neuve : https://github.com/didenamine/gestion_pfe_QL_DevOps/actions/runs/52625517999/job/162852119369).
+
+Sources : `docs/mesures/v0/devops/image/image.json`, `docs/mesures/develop-d937611/devops/image/image.json`.
 
 ## Lecture et analyse
 
