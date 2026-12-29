@@ -376,7 +376,7 @@ Chaque deploiement est ajoute a `deploiements/staging.csv`.
 Arreter le staging en gardant ses donnees :
 
 ```bash
-ENV_FILE=.env.example docker compose down
+ENV_FILE=.env.example docker compose -f docker-compose.yml down
 ```
 
 ## Documentation
