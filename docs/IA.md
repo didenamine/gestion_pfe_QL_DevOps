@@ -10,6 +10,7 @@
 | 2026-12-23 | Membre 1 | Claude Code | Outillage de mesure Sonar, calcul DORA, règles de contribution | Scripts du manuel adaptés au dépôt, puis exécutés sur `v0-baseline` et `main` | À compléter après relecture | | |
 | 2026-12-26 | NourBenRhouma | opencode (big-pickle) | Correction de `test:coverage`, contrôle d'accès `PATCH /status/:id`, tests de sécurité et description de la PR #19 | Terminer `test:coverage` par `npm run test:unit`, ajouter `authorizeTaskAccess` sur `PATCH /status/:id` avec les cas 200/403 dans `ds01.test.js`, générer le mot de passe du test S-03 par `randomUUID()`, remplir la description en français selon le modèle | À compléter après relecture | | `npm run lint`, `npm test`, `npm run test:coverage`, `npm run test:security`, `build-test` |
 | 2026-12-26 | Membre 4 | opencode (big-pickle) | Audit d'historique des secrets (Gitleaks) et contrôles de sécurité en CI | Exécution de Gitleaks sur les 47 commits avec `--redact`, qualification des 95 détections (faux positifs / données de test) et exclusion par 52 empreintes exactes dans `.gitleaksignore`, note d'audit, `security.yml` (npm audit informatif + Gitleaks bloquant) et branchement dans `ci.yml` | À compléter après relecture | | Gitleaks local (`--gitleaks-ignore-path`), `npm run lint`, `npm audit --omit=dev` |
+| 2026-12-29 | Membre 3 | Claude Code et Codex | Conteneurisation et Infrastructure as Code | compose.yaml, Dockerfile multi-stage, scripts IaC, workflow Image, mesures et documentation proposés puis adaptés au dépôt | Conservé : API existante, /health, uptime ; adapté : staging explicitement sur docker-compose.yml et fumée avec scripts/smoke_test.sh ; écarté : Python, make et g++ dans l'image Alpine | Préserver les changements déjà livrés par l'équipe ; isoler le staging de la pile Compose locale ; bcrypt 6 fournit un binaire Alpine | Vérifications locales : /health 200/503, uid=1000(node), persistance après down/up, sauvegarde relue, reset annulé ; CI et job Image verts |
 
 ## Exemples concrets d'erreurs de l'IA rattrapées par nos contrôles
 
@@ -31,5 +32,9 @@
 ### Membre 2
 
 ### Membre 3
+
+La contribution conserve `src/app.js`, `server.js`, `/health` et le champ `uptime`, déjà livrés par l’équipe. Le staging désigne `docker-compose.yml` explicitement pour ne pas être remplacé par la pile locale `compose.yaml`. Le test de fumée réutilise `scripts/smoke_test.sh`. L’image Alpine n’installe pas Python, make ou g++ car bcrypt 6 fournit un binaire précompilé.
+
+Vérifications exécutées dans cette session : pile saine ; `/health` répond 200 avec MongoDB actif et 503 quand MongoDB est arrêté ; le conteneur tourne en `uid=1000(node)` ; une donnée Mongo survit à `docker compose down` puis `up` ; la sauvegarde est relue par `mongorestore --dryRun` ; `reset.sh` avec `non` n’efface rien. Les checks CI des PR 23 à 26 et le job Image de la PR 26 sont verts. Les mesures sont dans `docs/mesures/v0/devops/image/` et `docs/mesures/develop-d937611/devops/image/`.
 
 ### Membre 4

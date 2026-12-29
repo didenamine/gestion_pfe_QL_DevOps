@@ -15,6 +15,7 @@ versions de rapports et dashboard d'avancement.
 - [Installation](#installation)
 - [Regles de contribution et de branches](#regles-de-contribution-et-de-branches)
 - [Execution et tests](#execution-et-tests)
+- [Docker Compose](#docker-compose-application-et-mongodb)
 - [Documentation](#documentation)
 
 ## Contexte
@@ -358,6 +359,44 @@ Le script attend dans `reports/` les fichiers `sonar-metrics.json`,
 d'image est fournie). Les seuils QG-01 et QG-02 sont cales sur les valeurs
 mesurees en v1 ; le contrat de qualite `docs/contrat-qualite.md` reste a
 fournir par l'equipe Qualite pour alignement.
+
+## Docker Compose (Application Et MongoDB)
+
+Seul Docker (avec Compose v2) est requis sur le poste : ni Node.js ni MongoDB. Sous
+Windows, lancer les commandes dans Git Bash.
+
+```bash
+bash infra/scripts/bootstrap.sh
+curl http://localhost:3000/health
+```
+
+`bootstrap.sh` cree `.env` a partir de `.env.example` avec un `JWT_SECRET`
+aleatoire (un `.env` existant est conserve), construit l'image, demarre la pile
+decrite par `compose.yaml` et attend que tout soit sain. Avec `--no-start`, il
+prepare seulement `.env`.
+
+- **`/health`** : 200 et `"db":"up"` si MongoDB repond, 503 et `"db":"down"` sinon.
+- **MongoDB** tourne en replica set `rs0` a un noeud, initialise par le
+  healthcheck, car l'inscription utilise des transactions. Il n'est publie que sur
+  `127.0.0.1` et n'a pas d'authentification : usage local uniquement.
+- **Image** : multi-stage, sur Node.js 22 Alpine, executee par l'utilisateur `node`.
+- **Ports** : `APP_PORT` et `MONGO_PORT` dans `.env` si 3000 ou 27017 est occupe.
+- **Volumes** : `mongo_data` et `mongo_config` (base), `uploads_data` (rapports).
+
+| Action | Commande |
+|---|---|
+| Etat et journaux | `docker compose ps`, `docker compose logs app` |
+| Arreter en gardant les donnees | `docker compose down` |
+| Sauvegarder la base dans `backups/` | `bash infra/scripts/mongo-backup.sh` |
+| Restaurer une sauvegarde | `docker compose exec -T mongo mongorestore --archive --gzip --drop < backups/<fichier>` |
+| **Destructif** : tout supprimer, volumes compris | `bash infra/scripts/reset.sh` (demande de taper `OUI`) |
+
+`docker compose` utilise `compose.yaml` par defaut. Le staging ci-dessous garde son
+propre fichier, `docker-compose.yml`, et ses propres volumes.
+
+Dans la CI, le workflow `image.yml` reconstruit et demarre cette pile sur une
+machine neuve, puis publie l'image testee (`image-tar`) et sa taille
+(`report-image`). Mesure locale : `infra/scripts/measure/30-image.sh`.
 
 ## Staging Local Et Deploiement
 
