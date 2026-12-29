@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { parse, VisitorKeys } from "espree";
 
 const ROOT = process.cwd();
 const OUT_OO = path.join(ROOT, "quality-performance", "04-control", "oo-metrics");

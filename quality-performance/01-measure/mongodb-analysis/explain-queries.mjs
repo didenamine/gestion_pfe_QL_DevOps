@@ -6,13 +6,13 @@ import { startIsolatedMongod, MONGO_PORT } from "../bench-lib.mjs";
 import User from "../../../src/modules/Authentication/models/user.models.js";
 import Student from "../../../src/modules/Authentication/models/student.model.js";
 import CompSupervisor from "../../../src/modules/Authentication/models/compSupervisor.model.js";
-import UniSupervisor from "../../../src/modules/Authentication/models/uniSupervisor.model.js";
+import "../../../src/modules/Authentication/models/uniSupervisor.model.js";
 import Project from "../../../src/modules/Team_A/models/project.model.js";
 import Sprint from "../../../src/modules/Team_A/models/sprint.model.js";
 import UserStory from "../../../src/modules/Team_B/models/UserStory.model.js";
 import Report from "../../../src/modules/Team_B/models/report.model.js";
 import Task from "../../../src/modules/Team_C/models/task.model.js";
-import TaskHistory from "../../../src/modules/Team_C/models/taskHistory.model.js";
+import "../../../src/modules/Team_C/models/taskHistory.model.js";
 import Meeting from "../../../src/modules/Team_D/models/meeting.model.js";
 import Validation from "../../../src/modules/Team_D/models/validation.model.js";
 
@@ -82,7 +82,6 @@ async function analyzeDb(profileKey, manifestPath) {
     const sprintOid = new mongoose.Types.ObjectId(target.sprintId);
     const usOid = new mongoose.Types.ObjectId(target.userStoryId);
     const taskOid = new mongoose.Types.ObjectId(target.taskId);
-    const studentOid = new mongoose.Types.ObjectId(target.studentId);
     const compSup = await CompSupervisor.findById(target.compSupervisorId).lean();
     const student = await Student.findById(target.studentId).lean();
 

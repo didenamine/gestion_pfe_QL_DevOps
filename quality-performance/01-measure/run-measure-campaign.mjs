@@ -192,55 +192,6 @@ async function main() {
       for (const r of runs) {
         await runOne(r);
       }
-    } else if (mode === "cpu-profile") {
-      await runOne({
-        runId: "s2_normal_medium_cpuprof",
-        dbName: "gestion_pfe_bench_medium",
-        manifestPath: "quality-performance/01-measure/datasets/manifest-medium.json",
-        scenario: "s2_normal",
-        cpuProf: true,
-      });
-    } else if (mode === "capacity-and-cpuprof") {
-      const runs = [
-        {
-          runId: "cap_small_primary",
-          dbName: "gestion_pfe_bench_small",
-          manifestPath: "quality-performance/01-measure/datasets/manifest-small.json",
-          scenario: "cap_volume",
-          targetKind: "primary",
-        },
-        {
-          runId: "cap_medium_primary",
-          dbName: "gestion_pfe_bench_medium",
-          manifestPath: "quality-performance/01-measure/datasets/manifest-medium.json",
-          scenario: "cap_volume",
-          targetKind: "primary",
-        },
-        {
-          runId: "cap_large_primary",
-          dbName: "gestion_pfe_bench_large",
-          manifestPath: "quality-performance/01-measure/datasets/manifest-large.json",
-          scenario: "cap_volume",
-          targetKind: "primary",
-        },
-        {
-          runId: "cap_large_mega",
-          dbName: "gestion_pfe_bench_large",
-          manifestPath: "quality-performance/01-measure/datasets/manifest-large.json",
-          scenario: "cap_volume",
-          targetKind: "mega",
-        },
-        {
-          runId: "s2_normal_medium_cpuprof",
-          dbName: "gestion_pfe_bench_medium",
-          manifestPath: "quality-performance/01-measure/datasets/manifest-medium.json",
-          scenario: "s2_normal",
-          cpuProf: true,
-        },
-      ];
-      for (const r of runs) {
-        await runOne(r);
-      }
     }
   } finally {
     await mongod.stop();
