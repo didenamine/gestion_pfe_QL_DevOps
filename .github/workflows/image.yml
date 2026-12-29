@@ -1,0 +1,69 @@
+# Image Docker (M3) : construction, taille, utilisateur non-root, pile Compose et test de fumée.
+# L'image testée est publiée en artefact, pour être déployée ou analysée sans reconstruction.
+name: Image
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    name: Image Docker (build, taille, Compose)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IMAGE_REF: gestion-pfe:ci
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construire l'image multi-stage
+        run: docker build -t "$IMAGE_REF" .
+
+      - name: Mesurer la taille
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          BYTES="$(docker image inspect -f '{{.Size}}' "$IMAGE_REF")"
+          jq -n --argjson b "$BYTES" '{size_bytes: $b, size_mb: ($b / 1048576 * 10 | round / 10)}' > reports/image.json
+          { echo "### Image Docker"; echo '```json'; cat reports/image.json; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Vérifier l'utilisateur non-root
+        run: test "$(docker run --rm "$IMAGE_REF" id -un)" = node
+
+      - name: Créer la configuration d'environnement
+        run: bash infra/scripts/bootstrap.sh --no-start
+
+      - name: Démarrer la pile avec l'image construite
+        run: docker compose up -d --no-build --wait --wait-timeout 180
+
+      - name: Test de fumée
+        run: scripts/smoke_test.sh http://localhost:3000
+
+      - name: Journaux en cas d'échec
+        if: failure()
+        run: docker compose logs --tail 100
+
+      - name: Nettoyage
+        if: always()
+        run: docker compose down -v
+
+      - name: Exporter l'image testée
+        shell: bash
+        run: set -o pipefail; docker save "$IMAGE_REF" | gzip > image.tar.gz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-tar
+          path: image.tar.gz
+          retention-days: 3
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-image
+          path: reports/image.json
+          if-no-files-found: error
