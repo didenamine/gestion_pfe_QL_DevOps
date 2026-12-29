@@ -1,0 +1,69 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.naive
+#1 transferring dockerfile: 269B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 347B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/node:22@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63
+#4 resolve docker.io/library/node:22@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63 0.0s done
+#4 ...
+
+#5 [internal] load build context
+#5 transferring context: 482.32kB 0.1s done
+#5 DONE 0.2s
+
+#4 [1/4] FROM docker.io/library/node:22@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63
+#4 DONE 0.4s
+
+#6 [2/4] WORKDIR /app
+#6 DONE 1.0s
+
+#7 [3/4] COPY . .
+#7 DONE 0.2s
+
+#8 [4/4] RUN npm install
+#8 2.550 npm warn deprecated lodash.get@4.4.2: This package is deprecated. Use the optional chaining (?.) operator instead.
+#8 2.551 npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+#8 2.574 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+#8 3.189 npm warn deprecated glob@7.1.6: Glob versions prior to v9 are no longer supported
+#8 7.137 
+#8 7.137 added 268 packages, and audited 269 packages in 6s
+#8 7.137 
+#8 7.137 51 packages are looking for funding
+#8 7.137   run `npm fund` for details
+#8 7.176 
+#8 7.176 19 vulnerabilities (6 moderate, 9 high, 4 critical)
+#8 7.176 
+#8 7.176 To address issues that do not require attention, run:
+#8 7.176   npm audit fix
+#8 7.176 
+#8 7.176 To address all issues (including breaking changes), run:
+#8 7.176   npm audit fix --force
+#8 7.176 
+#8 7.176 Run `npm audit` for details.
+#8 7.177 npm notice
+#8 7.177 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#8 7.177 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 7.177 npm notice To update run: npm install -g npm@12.2.3
+#8 7.177 npm notice
+#8 DONE 7.4s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 2.5s done
+#9 exporting manifest sha256:fd867b14f2f9049b56cf89b77fc6762d1a0567ffc4cad42b37f96dd33c0942fe 0.0s done
+#9 exporting config sha256:9ebb73d055365bd74ca4188efb33a9e110ea0e04f47b144677a1be4f95a679a7 0.0s done
+#9 exporting attestation manifest sha256:cd6c33cac5d14f2f00f327375704c81d4b869ec591e38120fca12b5d2915440d 0.0s done
+#9 exporting manifest list sha256:a7a3c9b3526d5a8ec8bba817c6ae273bda3d583a9760eb18682db97a6395e3fd 0.0s done
+#9 naming to docker.io/library/gestion-pfe-measure:naive done
+#9 unpacking to docker.io/library/gestion-pfe-measure:naive
+#9 unpacking to docker.io/library/gestion-pfe-measure:naive 1.6s done
+#9 DONE 4.3s

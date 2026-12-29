@@ -1,0 +1,64 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.27kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22.22.0-alpine@sha256:e4bf2a82ad0a4037d28035ae71529873c069b13eb0455466ae0bc13363826e34
+#2 DONE 0.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 347B done
+#3 DONE 0.0s
+
+#4 [base 1/2] FROM docker.io/library/node:22.22.0-alpine@sha256:e4bf2a82ad0a4037d28035ae71529873c069b13eb0455466ae0bc13363826e34
+#4 resolve docker.io/library/node:22.22.0-alpine@sha256:e4bf2a82ad0a4037d28035ae71529873c069b13eb0455466ae0bc13363826e34 0.0s done
+#4 DONE 0.0s
+
+#5 [base 2/2] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 8.20kB 0.0s done
+#6 DONE 0.0s
+
+#7 [build 1/2] COPY package.json package-lock.json ./
+#7 DONE 0.1s
+
+#8 [build 2/2] RUN npm ci --omit=dev --no-audit --no-fund
+#8 2.436 npm warn deprecated lodash.get@4.4.2: This package is deprecated. Use the optional chaining (?.) operator instead.
+#8 2.469 npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+#8 2.501 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+#8 2.891 npm warn deprecated glob@7.1.6: Glob versions prior to v9 are no longer supported
+#8 5.151 
+#8 5.151 added 173 packages in 5s
+#8 5.152 npm notice
+#8 5.152 npm notice New major version of npm available! 10.9.4 -> 12.2.3
+#8 5.152 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 5.152 npm notice To update run: npm install -g npm@12.2.3
+#8 5.152 npm notice
+#8 DONE 5.3s
+
+#9 [runtime 1/4] COPY --from=build /app/node_modules ./node_modules
+#9 DONE 0.5s
+
+#10 [runtime 2/4] COPY package.json server.js ./
+#10 DONE 0.1s
+
+#11 [runtime 3/4] COPY src ./src
+#11 DONE 0.1s
+
+#12 [runtime 4/4] RUN mkdir -p uploads/reports && chown -R node:node uploads
+#12 DONE 0.3s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 1.4s done
+#13 exporting manifest sha256:564d32643da4401ac00e22196fc3654a9be608eaf53185a8103007fb61718971 0.0s done
+#13 exporting config sha256:9ca35ca31958046ffd52e94c1d15d0b0be5f9699c38a9ebcf9b8ca4143206ade 0.0s done
+#13 exporting attestation manifest sha256:61ecfa7a6b98e354f46f745d89622d5060a506ac4a2f506a9124adfaa3408e16 0.0s done
+#13 exporting manifest list sha256:f495fc44f34f494b6ff851da9ba3b37ce54f5b566bd27f30246729def7fc6896 0.0s done
+#13 naming to docker.io/library/gestion-pfe-measure:multistage done
+#13 unpacking to docker.io/library/gestion-pfe-measure:multistage
+#13 unpacking to docker.io/library/gestion-pfe-measure:multistage 0.8s done
+#13 DONE 2.4s
