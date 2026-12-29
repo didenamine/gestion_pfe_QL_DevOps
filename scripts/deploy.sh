@@ -7,6 +7,8 @@ cd "$(dirname "$0")/.." || exit 1
 
 export API_PORT="${API_PORT:-3001}"
 export ENV_FILE="${ENV_FILE:-.env.staging}"
+# Staging : à désigner explicitement, sinon Compose choisit compose.yaml (pile locale).
+export COMPOSE_FILE="${COMPOSE_FILE:-docker-compose.yml}"
 LOG="${DEPLOY_LOG:-deploiements/staging.csv}"
 URL="http://localhost:$API_PORT"
 START_ISO="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
