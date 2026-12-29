@@ -1,0 +1,28 @@
+pr	lead_time_h	titre
+1	0.08	docs(measure): v0 reliability, DORA and DevOps audit evidence
+2	0.05	docs(measure): add F-04 review, ignore .DS_Store
+3	332.16	fix(db): reconnexion initiale, 503 rapide, /health
+4	331.84	fix(fiabilite): endSession + défauts D1-D3
+5	331.83	ci: pipeline GitHub Actions
+6	219.36	feat(dmaic): améliorer la qualité du backend (analyser, améliorer, contrôler)
+7	0.08	fix(fiabilite): S9383 server.js et résultats de mesure sur main
+8	0.05	fix(fiabilite): transactions pour les écritures multi-collections (F-04)
+9	0.06	fix(fiabilite): codes HTTP des erreurs client (F-05)
+10	0.04	feat(devops): Docker, staging local, test de fumée et retour arrière (F-09)
+11	0.04	ci: contrôles bloquants, lint corrigé et Quality Gate local (A-15)
+13	88.54	feat(m2): testing, coverage and quality gate
+14	0.19	ci(measure): mesure Sonar rejouable et artefact report-sonar
+15	0.16	chore(dora): calcul des indicateurs DORA, tests et méthode
+16	0.17	docs(git): règles de contribution, modèle de PR et déclaration IA
+17	32.85	docs(mesures): résultats F-03 à F-09 et DORA sur main 83534eb
+18	0.21	refactor(fiabilite): note de fiabilité SonarQube de C à A (F-01)
+19	532.15	Securite dependances
+20	1.96	ci(security): npm audit et Gitleaks avec exclusions par empreinte
+21	0.34	ci(pipeline): orchestrateur, verrou Quality Gate et script de démonstration
+23	0.26	chore(compose): application et MongoDB en replica set
+24	0.19	chore(docker): Dockerfile multi-stage Alpine et image naïve de comparaison
+25	0.10	chore(iac): reset confirmé et sauvegarde MongoDB
+26	0.10	ci(image): construire, tester et exporter l'image Docker
+27	0.19	ci(measure): mesurer l'image naïve et l'image multi-stage
+28	0.24	docs(docker): README Docker Compose et lignes M3 du tableau de bord
+29	127.26	perf(dmaic): optimisation et mesures de performance du backend

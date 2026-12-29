@@ -1,0 +1,6 @@
+ref=v1-final
+commit=7f5a2e9a50bd23945c11e73e24527cce6d3aa74d
+outillage=62613c4d49b1bfd409272a99969a427a5aace492
+date_mesure=2026-12-29T23:26:29Z
+node=v22.22.0
+docker=Docker version 29.8.2, build 7fc2dff

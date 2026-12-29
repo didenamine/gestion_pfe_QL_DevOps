@@ -1,0 +1,533 @@
+Error: message métier
+    at file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/tests/errorResponses.test.js:18:65
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:117:3)
+    at handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
+    at /private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:295:15
+    at processParams (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:582:12)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:291:5)
+    at read (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/body-parser/lib/read.js:59:5) {
+  status: 401
+}
+Error: message métier
+    at file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/tests/errorResponses.test.js:18:65
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:117:3)
+    at handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
+    at /private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:295:15
+    at processParams (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:582:12)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:291:5)
+    at read (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/body-parser/lib/read.js:59:5) {
+  statusCode: 409
+}
+Error: message métier
+    at file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/tests/errorResponses.test.js:18:65
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:117:3)
+    at handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
+    at /private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:295:15
+    at processParams (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:582:12)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:291:5)
+    at read (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/body-parser/lib/read.js:59:5)
+✔ le middleware d'erreur respecte err.status et err.statusCode, sinon 500 (22.942625ms)
+CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "Task"
+    at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:252:11)
+    at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+    at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+    at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+    at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+    at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+    at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+    at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async Module.getTaskById (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/modules/Team_C/services/task.service.js:94:16) {
+  stringValue: '"identifiant-invalide"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'identifiant-invalide',
+  path: '_id',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/bson/lib/bson.cjs:2758:23)
+      at castObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast/objectid.js:25:12)
+      at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:250:12)
+      at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+      at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+      at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+      at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+      at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+      at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+      at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83),
+  valueType: 'string'
+}
+✔ identifiant mal formé : GET /tasks/identifiant-invalide renvoie 404 sans détail interne (3.631125ms)
+CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "CompSupervisor"
+    at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:252:11)
+    at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+    at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+    at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+    at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+    at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+    at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+    at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async getAllTasksForCompSupervisor (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/modules/Team_C/controllers/task.controller.js:76:22) {
+  stringValue: '"identifiant-invalide"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'identifiant-invalide',
+  path: '_id',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/bson/lib/bson.cjs:2758:23)
+      at castObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast/objectid.js:25:12)
+      at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:250:12)
+      at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+      at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+      at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+      at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+      at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+      at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+      at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83),
+  valueType: 'string'
+}
+✔ identifiant mal formé : GET /tasks/comp/identifiant-invalide renvoie 404 sans détail interne (1.233583ms)
+CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "UniSupervisor"
+    at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:252:11)
+    at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+    at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+    at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+    at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+    at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+    at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+    at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async getAllTasksForUnivSupervisor (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/modules/Team_C/controllers/task.controller.js:100:22) {
+  stringValue: '"identifiant-invalide"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'identifiant-invalide',
+  path: '_id',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/bson/lib/bson.cjs:2758:23)
+      at castObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast/objectid.js:25:12)
+      at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:250:12)
+      at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+      at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+      at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+      at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+      at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+      at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+      at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83),
+  valueType: 'string'
+}
+✔ identifiant mal formé : GET /tasks/univ/identifiant-invalide renvoie 404 sans détail interne (0.941375ms)
+CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "userStoryId" for model "Task"
+    at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:252:11)
+    at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+    at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+    at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+    at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+    at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+    at model.Query._find (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2455:8)
+    at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async Module.getAllTasksForUserStory (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/modules/Team_C/services/task.service.js:135:17) {
+  stringValue: '"identifiant-invalide"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'identifiant-invalide',
+  path: 'userStoryId',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/bson/lib/bson.cjs:2758:23)
+      at castObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast/objectid.js:25:12)
+      at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:250:12)
+      at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+      at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+      at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+      at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+      at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+      at model.Query._find (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2455:8)
+      at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83),
+  valueType: 'string'
+}
+✔ identifiant mal formé : GET /tasks/userstory/identifiant-invalide renvoie 404 sans détail interne (0.866708ms)
+CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "Project"
+    at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:252:11)
+    at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+    at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+    at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+    at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+    at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+    at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+    at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async Module.makeFullReport (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/modules/Team_C/services/task.service.js:228:19) {
+  stringValue: '"identifiant-invalide"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'identifiant-invalide',
+  path: '_id',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/bson/lib/bson.cjs:2758:23)
+      at castObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast/objectid.js:25:12)
+      at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:250:12)
+      at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+      at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+      at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+      at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+      at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+      at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+      at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83),
+  valueType: 'string'
+}
+✔ identifiant mal formé : GET /tasks/report/identifiant-invalide renvoie 404 sans détail interne (1.059833ms)
+CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "Sprint"
+    at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:252:11)
+    at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+    at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+    at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+    at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+    at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+    at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+    at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async Module.makeSprintReport (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/modules/Team_C/services/task.service.js:289:18) {
+  stringValue: '"identifiant-invalide"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'identifiant-invalide',
+  path: '_id',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/bson/lib/bson.cjs:2758:23)
+      at castObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast/objectid.js:25:12)
+      at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:250:12)
+      at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+      at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+      at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+      at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+      at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+      at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+      at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83),
+  valueType: 'string'
+}
+✔ identifiant mal formé : GET /tasks/sprintreport/identifiant-invalide renvoie 404 sans détail interne (1.421792ms)
+CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "taskId" for model "TaskHistory"
+    at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:252:11)
+    at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+    at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+    at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+    at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+    at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+    at model.Query._find (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2455:8)
+    at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async Module.getTaskHistory (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/modules/Team_C/services/taskHistory.service.js:5:25) {
+  stringValue: '"identifiant-invalide"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'identifiant-invalide',
+  path: 'taskId',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/bson/lib/bson.cjs:2758:23)
+      at castObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast/objectid.js:25:12)
+      at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:250:12)
+      at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+      at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+      at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+      at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+      at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+      at model.Query._find (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2455:8)
+      at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83),
+  valueType: 'string'
+}
+✔ identifiant mal formé : GET /tasks/history/identifiant-invalide renvoie 404 sans détail interne (0.963792ms)
+CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "Task"
+    at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:252:11)
+    at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+    at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+    at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+    at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+    at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+    at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+    at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async Module.updateTaskStatus (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/modules/Team_C/services/task.service.js:146:16) {
+  stringValue: '"identifiant-invalide"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'identifiant-invalide',
+  path: '_id',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/bson/lib/bson.cjs:2758:23)
+      at castObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast/objectid.js:25:12)
+      at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:250:12)
+      at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+      at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+      at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+      at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+      at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+      at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+      at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83),
+  valueType: 'string'
+}
+✔ identifiant mal formé : PATCH /tasks/status/identifiant-invalide renvoie 404 sans détail interne (0.943834ms)
+CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "TaskValidator"
+    at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:252:11)
+    at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+    at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+    at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+    at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+    at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+    at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+    at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async loadValidationRequest (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/modules/Team_C/services/task.service.js:168:25) {
+  stringValue: '"identifiant-invalide"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'identifiant-invalide',
+  path: '_id',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/bson/lib/bson.cjs:2758:23)
+      at castObjectId (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast/objectid.js:25:12)
+      at SchemaObjectId.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schema/objectId.js:250:12)
+      at SchemaType.applySetters (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1407:12)
+      at SchemaType.castForQuery (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/schemaType.js:1833:17)
+      at cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/cast.js:385:32)
+      at Query.cast (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:5308:12)
+      at Query._castConditions (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2428:10)
+      at model.Query._findOne (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:2811:8)
+      at maybeTracedQueryExec (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/mongoose/lib/query.js:4877:83),
+  valueType: 'string'
+}
+✔ identifiant mal formé : PATCH /tasks/validate/identifiant-invalide renvoie 404 sans détail interne (0.862792ms)
+✔ une erreur métier des tâches garde son code et son format (1.29975ms)
+Error: Only PDF/DOC files are allowed
+    at fileFilter (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/modules/Team_B/middlewares/UploadReport.middleware.js:16:19)
+    at wrappedFileFilter (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/multer/index.js:134:7)
+    at Multipart.<anonymous> (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/multer/lib/make-middleware.js:358:7)
+    at Multipart.emit (node:events:519:28)
+    at HeaderParser.cb (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/busboy/lib/types/multipart.js:358:14)
+    at HeaderParser.push (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/busboy/lib/types/multipart.js:162:20)
+    at SBMH.ssCb [as _cb] (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/busboy/lib/types/multipart.js:394:37)
+    at feed (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/streamsearch/lib/sbmh.js:219:14)
+    at SBMH.push (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/streamsearch/lib/sbmh.js:104:16)
+    at Multipart._write (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/busboy/lib/types/multipart.js:567:19) {
+  statusCode: 415,
+  storageErrors: []
+}
+✔ rapport : un type de fichier refusé renvoie 415 (5.934208ms)
+MulterError: File too large
+    at abortWithCode (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/multer/lib/make-middleware.js:225:22)
+    at FileStream.<anonymous> (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/multer/lib/make-middleware.js:330:11)
+    at FileStream.emit (node:events:519:28)
+    at SBMH.ssCb [as _cb] (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/busboy/lib/types/multipart.js:479:32)
+    at feed (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/streamsearch/lib/sbmh.js:248:10)
+    at SBMH.push (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/streamsearch/lib/sbmh.js:104:16)
+    at Multipart._write (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/busboy/lib/types/multipart.js:567:19)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10) {
+  code: 'LIMIT_FILE_SIZE',
+  field: 'file',
+  filename: 'rapport.pdf',
+  storageErrors: [],
+  statusCode: 400
+}
+✔ rapport : un fichier de plus de 10 Mo renvoie 400 (16.957083ms)
+✔ rapport : un PDF valide est accepté (1.607209ms)
+✔ IEventObserver : notify non implémentée renvoie une promesse rejetée (0.583209ms)
+✔ IEmailObserver : notify non implémentée renvoie une promesse rejetée (0.079041ms)
+✔ ILogObserver : notify non implémentée renvoie une promesse rejetée (0.060875ms)
+✔ INotificationObserver : notify non implémentée renvoie une promesse rejetée (0.053708ms)
+✔ un observateur incomplet n'empêche pas les autres d'être notifiés (0.921ms)
+✔ ITaskState cannot be instantiated directly (0.668333ms)
+✔ ITaskState.canTransitionTo() must be implemented by subclasses (0.115791ms)
+✔ TaskStateManager rejects missing or non-object task arguments (0.201125ms)
+✔ TaskStateManager rejects task objects without a status property (0.084542ms)
+✔ LSP: all concrete states are substitutable for ITaskState (0.5085ms)
+✔ TaskStateManager enforces allowed transitions (0.129042ms)
+✔ TaskStateManager validates transitions without mutating the task (0.062708ms)
+✔ TaskStateManager blocks forbidden transitions (0.31675ms)
+✔ TaskStateManager rejects unknown statuses (0.1135ms)
+✔ TaskStateManager rejects prototype-inherited status keys (0.062375ms)
+✔ TaskStateManager rejects blank target status (0.046666ms)
+✔ DORA : la médiane gère les listes paires, impaires et vides (1.224334ms)
+✔ DORA : le délai part du premier commit de la PR jusqu'à sa fusion (0.2035ms)
+✔ DORA : le taux d'échec compte les PR dont le titre commence par fix: ou hotfix: (1.371584ms)
+✔ DORA : le temps de rétablissement va du premier échec au succès suivant (0.281333ms)
+✔ DORA : un échec jamais rétabli n'invente pas de durée (0.106125ms)
+✔ DORA : la période inclut toute la journée de fin (0.1595ms)
+✔ DORA : la fréquence ne compte que les déploiements réussis de la période (0.307666ms)
+✔ errorMiddleware : lit error.status (401) et non un 500 générique (0.987958ms)
+✔ errorMiddleware : lit error.statusCode (404) (0.126917ms)
+✔ errorMiddleware : sans statut porté par l'erreur, renvoie 500 (0.066625ms)
+[EventBus] Subscribed to "TEST_DELIVERY"
+[EventBus] Publishing "TEST_DELIVERY"
+[EventBus] Subscribed to "TEST_UNSUBSCRIBE"
+[EventBus] Publishing "TEST_UNSUBSCRIBE"
+[EventBus] Subscribed to "TEST_ISOLATION"
+[EventBus] Subscribed to "TEST_ISOLATION"
+[EventBus] Publishing "TEST_ISOLATION"
+[EventBus] Publishing "TEST_NOBODY_LISTENS"
+✔ EventBus : publish transmet le nom d'événement et la charge utile à l'observateur abonné (2.600667ms)
+✔ EventBus : un observateur désabonné ne reçoit plus rien (0.15625ms)
+✔ EventBus : l'échec asynchrone d'un observateur n'empêche pas les autres d'être notifiés (0.15375ms)
+✔ EventBus : publier un événement sans abonné se termine sans erreur (0.125625ms)
+✔ ProjectFactory.create : refuse une date de fin qui n'est pas strictement postérieure au début (0.610375ms)
+✔ ProjectFactory.create : nettoie le titre et dédoublonne les contributeurs (2.68075ms)
+✔ ProjectFactory.createSprint : applique la contrainte OCL (sprint dans la période du projet) (0.756334ms)
+✔ TaskFactory.create : refuse un statut hors du workflow (0.127625ms)
+✔ TaskFactory.createUserStory : refuse une échéance antérieure ou égale au début (0.114917ms)
+✔ ValidatorFactory.get : rejette un rôle de superviseur non enregistré (0.064083ms)
+✔ Quality Gate : toutes les règles respectées => aucune en échec (0.699459ms)
+✔ Quality Gate : un seuil franchi est signalé en échec (0.354666ms)
+✔ Quality Gate : une mesure absente fait échouer la règle (échec par défaut) (0.285084ms)
+✔ Quality Gate : un opérateur inconnu est une erreur de configuration (0.262125ms)
+✔ Quality Gate : le rapport Markdown affiche le verdict bloqué (0.138375ms)
+✔ Quality Gate : le script retourne 0 si tous les seuils sont respectés, puis 1 sinon (79.224292ms)
+✔ Quality Gate : normalise les mesures SonarQube component.measures en nombres réels (0.82425ms)
+✔ Adaptateur Sonar : convertit component.measures en JSON plat et refuse une forme invalide (25.880917ms)
+✔ Quality Gate : une mesure npm audit absente n'est pas remplacée par zéro (0.577208ms)
+✔ validate : un corps invalide renvoie 400 avec le détail et n'appelle pas next (1.2915ms)
+✔ validate : un corps valide appelle next et retire les champs inconnus (0.898625ms)
+Error: No project assigned to your account
+    at Module.getUserStories (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/modules/Team_B/services/UserStory.service.js:128:19)
+    at getUserStories (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/modules/Team_B/controllers/UserStory.controller.js:26:43)
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:157:13)
+    at file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/tests/userStoryList.test.js:11:56
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:117:3)
+    at handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17) {
+  statusCode: 404
+}
+✔ liste des user stories : un étudiant sans projet reçoit 404 (23.511375ms)
+✔ computeIsSprintChanging returns a falsy value when sprintId is undefined (0.511041ms)
+✔ computeIsSprintChanging is false when the same id is represented by strings (0.060333ms)
+✔ computeIsSprintChanging is true when the ids differ (0.042583ms)
+✔ computeIsSprintChanging compares ObjectId-like values through String conversion (0.052958ms)
+✔ assertSprintBelongsToProject accepts a sprint from the same project (0.145792ms)
+✔ assertSprintBelongsToProject rejects a sprint from another project with 403 (0.193625ms)
+✔ assertSprintBelongsToProject preserves the caller-supplied message (0.047375ms)
+✔ assertValidDateRange rejects a due date before the start date with 400 (0.05375ms)
+✔ assertValidDateRange rejects a due date equal to the start date with 400 (0.042584ms)
+✔ assertValidDateRange accepts a due date after the start date (0.036542ms)
+✔ buildUpdateFields returns an empty object when every field is undefined (0.370667ms)
+✔ buildUpdateFields updates only the single supplied field (0.08925ms)
+✔ buildUpdateFields updates multiple supplied fields (0.047875ms)
+✔ buildUpdateFields preserves an empty description string (0.04175ms)
+✔ buildUpdateFields preserves a zero story point estimate (0.050917ms)
+✔ buildUpdateFields converts a supplied start date to a Date object (1.663375ms)
+✔ buildUpdateFields converts a supplied due date to a Date object (0.849375ms)
+✔ buildUpdateFields passes sprintId through unchanged (0.07175ms)
+✔ buildUpdateFields does not leak existing values for omitted fields (0.054834ms)
+ℹ tests 81
+ℹ suites 0
+ℹ pass 81
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 254.397375
+ℹ start of coverage report
+ℹ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ file                             | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ infra                            |        |          |         | 
+ℹ  scripts                         |        |          |         | 
+ℹ   dora.mjs                       |  56.38 |    94.29 |   79.17 | 79-88 90-97 100-107 109-147
+ℹ   quality-gate.mjs               | 100.00 |    87.50 |   82.35 | 
+ℹ   sonar-metrics-adapter.mjs      |  82.61 |    75.00 |  100.00 | 33-38 54-56 66-68
+ℹ src                              |        |          |         | 
+ℹ  events                          |        |          |         | 
+ℹ   EventBus.js                    | 100.00 |   100.00 |  100.00 | 
+ℹ   IEventObserver.js              | 100.00 |   100.00 |  100.00 | 
+ℹ   interfaces                     |        |          |         | 
+ℹ    IEmailObserver.js             |  73.33 |   100.00 |   50.00 | 11-14
+ℹ    ILogObserver.js               |  84.62 |   100.00 |   50.00 | 11-12
+ℹ    INotificationObserver.js      |  84.62 |   100.00 |   50.00 | 11-12
+ℹ  factories                       |        |          |         | 
+ℹ   ProjectFactory.js              |  45.16 |    33.33 |   66.67 | 9-10 12-13 17-18 35-36 38-39 41-42 46-47 53-70 74-92
+ℹ   TaskFactory.js                 |  50.00 |    25.00 |  100.00 | 13-14 16-17 21-29 36-37 39-40 42-43 45-46 50-51 55-64
+ℹ  modules                         |        |          |         | 
+ℹ   Authentication                 |        |          |         | 
+ℹ    models                        |        |          |         | 
+ℹ     compSupervisor.model.js      | 100.00 |   100.00 |  100.00 | 
+ℹ     student.model.js             |  94.29 |   100.00 |    0.00 | 22-23
+ℹ     uniSupervisor.model.js       | 100.00 |   100.00 |  100.00 | 
+ℹ   facades                        |        |          |         | 
+ℹ    index.js                      | 100.00 |   100.00 |  100.00 | 
+ℹ    ProjectFacade.js              |  59.20 |   100.00 |   31.82 | 10-11 14-15 18-19 29-30 33-34 37-38 41-42 45-46 49-50 53-54 57-58 65-66 69-70 73-74 99-121
+ℹ   Team_A                         |        |          |         | 
+ℹ    models                        |        |          |         | 
+ℹ     project.model.js             | 100.00 |   100.00 |  100.00 | 
+ℹ     sprint.model.js              | 100.00 |   100.00 |  100.00 | 
+ℹ    services                      |        |          |         | 
+ℹ     project.service.js           |   4.60 |   100.00 |    0.00 | 7-113 117-238 242-272 276-313 317-363 367-440 444-542
+ℹ     sprint.service.js            |   6.30 |   100.00 |    0.00 | 8-56 60-133 137-191 195-269
+ℹ   Team_B                         |        |          |         | 
+ℹ    controllers                   |        |          |         | 
+ℹ     UserStory.controller.js      |  26.96 |    66.67 |   16.67 | 6-19 27-32 40-55 61-74 78-94 98-114
+ℹ    middlewares                   |        |          |         | 
+ℹ     UploadReport.middleware.js   | 100.00 |   100.00 |  100.00 | 
+ℹ    models                        |        |          |         | 
+ℹ     report.model.js              | 100.00 |   100.00 |  100.00 | 
+ℹ     UserStory.model.js           |  32.23 |   100.00 |    0.00 | 41-44 46-52 54-58 60-64 66-76 78-90 92-122 124-140 142-149 158-168 173-183 186-194 198-208
+ℹ    services                      |        |          |         | 
+ℹ     Report.service.js            |   9.83 |   100.00 |    0.00 | 17-140 147-229 238-270 277-330 338-409 416-485 493-579
+ℹ     userStory.rules.js           | 100.00 |   100.00 |  100.00 | 
+ℹ     UserStory.service.js         |   8.70 |    66.67 |   14.29 | 21-122 132-185 190-243 248-287 295-471 478-585
+ℹ   Team_C                         |        |          |         | 
+ℹ    controllers                   |        |          |         | 
+ℹ     task.controller.js           |  60.22 |    42.86 |   75.00 | 16-27 31-36 44-45 48 55-66 72-73 77-87 96-97 101-111 122-123 126 136-137 139 150-151 155 166-167 169 179-180 182
+ℹ     taskHistory.controller.js    |  90.00 |    66.67 |  100.00 | 6
+ℹ    models                        |        |          |         | 
+ℹ     task.model.js                | 100.00 |   100.00 |  100.00 | 
+ℹ     taskHistory.model.js         | 100.00 |   100.00 |  100.00 | 
+ℹ     taskValidator.model.js       | 100.00 |   100.00 |  100.00 | 
+ℹ    services                      |        |          |         | 
+ℹ     task.service.js              |  36.56 |    50.00 |   31.82 | 13-21 24-48 52-53 58-71 75-88 95-100 115-129 136-141 147-164 169-180 185-199 205-222 231-247 254-255 266-268 271-276 279-282 292-305 315-320 323-326
+ℹ     taskHistory.service.js       |  85.71 |    66.67 |  100.00 | 6
+ℹ  shared                          |        |          |         | 
+ℹ   db                             |        |          |         | 
+ℹ    transaction.js                |  44.44 |   100.00 |    0.00 | 8-17
+ℹ   middlewares                    |        |          |         | 
+ℹ    error.middleware.js           |  72.22 |    66.67 |   50.00 | 18-21 25-28 32-33
+ℹ    validate.js                   | 100.00 |   100.00 |  100.00 | 
+ℹ  states                          |        |          |         | 
+ℹ   DoneState.js                   | 100.00 |   100.00 |  100.00 | 
+ℹ   InProgressState.js             | 100.00 |   100.00 |  100.00 | 
+ℹ   ITaskState.js                  | 100.00 |   100.00 |  100.00 | 
+ℹ   StandbyState.js                | 100.00 |   100.00 |  100.00 | 
+ℹ   TaskStateManager.js            | 100.00 |   100.00 |  100.00 | 
+ℹ   taskStatuses.js                | 100.00 |   100.00 |  100.00 | 
+ℹ   ToDoState.js                   | 100.00 |   100.00 |  100.00 | 
+ℹ  validators                      |        |          |         | 
+ℹ   ValidatorFactory.js            |  76.47 |    75.00 |   66.67 | 5-6 14-15
+ℹ tests                            |        |          |         | 
+ℹ  errorResponses.test.js          | 100.00 |   100.00 |  100.00 | 
+ℹ  eventObservers.test.js          | 100.00 |   100.00 |  100.00 | 
+ℹ  taskStateContracts.test.js      | 100.00 |   100.00 |  100.00 | 
+ℹ  taskStateLsp.test.js            | 100.00 |   100.00 |  100.00 | 
+ℹ  unit                            |        |          |         | 
+ℹ   dora.test.js                   | 100.00 |   100.00 |  100.00 | 
+ℹ   errorMiddleware.test.js        | 100.00 |   100.00 |   88.89 | 
+ℹ   eventBus.test.js               | 100.00 |   100.00 |   90.00 | 
+ℹ   factories.test.js              | 100.00 |   100.00 |  100.00 | 
+ℹ   qualityGate.test.js            | 100.00 |   100.00 |  100.00 | 
+ℹ   validateMiddleware.test.js     | 100.00 |   100.00 |   85.71 | 
+ℹ  userStoryList.test.js           | 100.00 |   100.00 |  100.00 | 
+ℹ  userStoryUpdateRules.test.js    | 100.00 |   100.00 |  100.00 | 
+ℹ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                        |  48.48 |    86.92 |   72.67 | 
+ℹ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report
+code_sortie=0

@@ -5,12 +5,12 @@ Ne renseigner que des valeurs présentes dans un rapport de `docs/mesures/`.
 
 | Caractéristique ISO | Métrique | Responsable | v0-baseline | v1-final | Cible | Atteinte ? (justification) |
 |---|---|---|---|---|---|---|
-| Maintenabilité | Dette technique (SonarQube, `sqale_index`) | M1 | 20 min [1] | | | |
-| Fiabilité | Bugs (SonarQube) | M1 | 23 [1] | | | |
-| (processus) | Fréquence de déploiement | M1 | 0 traçable [2] | | | |
-| (processus) | Délai de mise en production (lead time) | M1 | médiane 25,7 h [2] | | | |
-| (processus) | Taux de déploiements problématiques | M1 | 21 % à 43 % (proxy) [2] | | | |
-| (processus) | Temps de rétablissement | M1 | non mesurable [2] | | | |
+| Maintenabilité | Dette technique (SonarQube, `sqale_index`) | M1 | 20 min [1] | 0 min [4] | non fixée | Baisse de 20 min : SonarQube ne relève plus aucun `code_smell` (10 en v0) |
+| Fiabilité | Bugs (SonarQube) | M1 | 23 [1] | 0 [4] | 0 (règle QG-02) | Oui : les 23 bugs sont corrigés et le Quality Gate bloque toute régression |
+| (processus) | Fréquence de déploiement | M1 | 0 traçable [2] | 3 réussis sur 4 tentatives, 0,81 par semaine [5] | non fixée | Staging local uniquement, tous le 22/12 ; `v1-final` n'y a pas été déployé |
+| (processus) | Délai de mise en production (lead time) | M1 | médiane 25,7 h [2] | médiane 0,19 h, max 532,1 h [5] | non fixée | Comparaison indicative : beaucoup de PR fusionnées en quelques minutes, 8 sur 27 au-delà de 24 h |
+| (processus) | Taux de déploiements problématiques | M1 | 21 % à 43 % (proxy) [2] | 18,5 % (proxy, 5 PR sur 27) [5] | non fixée | Les 5 PR corrigent des défauts déjà présents en v0, pas des pannes de déploiement |
+| (processus) | Temps de rétablissement | M1 | non mesurable [2] | non mesurable [5] | non fixée | Aucun échec du pipeline sur `main` (17 exécutions), donc aucun rétablissement à mesurer |
 | Fiabilité | Couverture de tests (SonarQube) | M2 | | | | |
 | Fiabilité | Nombre de tests (unitaires / intégration) | M2 | | | | |
 | Maintenabilité | Erreurs ESLint | M2 | | | | |
@@ -20,7 +20,8 @@ Ne renseigner que des valeurs présentes dans un rapport de `docs/mesures/`.
 | Sécurité | Secrets détectés dans l'historique (Gitleaks) | M4 | | | | |
 | Fiabilité | Smoke test après déploiement | M4 | | | | |
 
-Sources : [1] `docs/mesures/v0/devops/sonar/sonar-metrics.json` ; [2] `docs/mesures/v0/dora/DORA_v0.md` ; [3] `docs/mesures/v0/devops/image/image.json`.
+Sources : [1] `docs/mesures/v0/devops/sonar/sonar-metrics.json` ; [2] `docs/mesures/v0/dora/DORA_v0.md` ; [3] `docs/mesures/v0/devops/image/image.json` ;
+[4] `docs/mesures/v1/devops/sonar/sonar-metrics.json` ; [5] `docs/mesures/v1/dora/DORA.md`.
 
 ## Point intermédiaire (M1) : `main` au commit 83534eb
 
