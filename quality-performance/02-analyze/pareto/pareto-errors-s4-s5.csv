@@ -1,0 +1,3 @@
+rank,item,value,contribution_pct,cumulative_pct
+1,"GET /api/dashboard/supervisor/validations/:projectId",98.00,100.00,100.00
+2,"All 10 other endpoints combined",0.00,0.00,100.00

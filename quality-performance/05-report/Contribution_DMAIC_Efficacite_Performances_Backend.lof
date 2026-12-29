@@ -1,0 +1,6 @@
+\contentsline {figure}{\numberline {1}{\ignorespaces Chaîne d'exécution du backend Gestion PFE analysée durant l'étude DMAIC.}}{4}{}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Pareto du temps d'attente cumulé par endpoint (\texttt {s2\_normal\_medium}, \texttt {v0-baseline}).}}{7}{}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Diagramme d'Ishikawa des causes de dégradation (D : démontrée, P : probable, H : hypothétique).}}{7}{}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Comparaison du débit HTTP (req/s) avant et après optimisation sur le jeu \textit {Medium}.}}{9}{}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Capacité multi-volumes (débit req/s à 10 VUs) : effondrement initial vs résistance à l'échelle.}}{11}{}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Évolution de la mémoire RSS durant l'endurance \texttt {s6\_soak\_medium} (180 s, 15 VUs). Plateau stable sans dérive.}}{12}{}%

@@ -1,0 +1,12 @@
+rank,item,value,contribution_pct,cumulative_pct
+1,"GET /api/dashboard/supervisor/validations/:projectId",304297.28,65.43,65.43
+2,"GET /api/dashboard/:projectId",126750.64,27.26,92.69
+3,"GET /api/tasks/compsupervisor/:compSupervisorId",8813.18,1.90,94.58
+4,"GET /api/tasks/report/:projectId",5065.87,1.09,95.67
+5,"GET /api/dashboard/student/tasks/standby",4972.07,1.07,96.74
+6,"GET /api/tasks/sprintreport/:sprintId",3850.49,0.83,97.57
+7,"GET /api/tasks/userstory/:userStoryId",3292.38,0.71,98.28
+8,"GET /api/user-story",2797.92,0.60,98.88
+9,"GET /api/user-story/sprint/:sprintId",1980.52,0.43,99.31
+10,"GET /api/tasks/:id",1619.39,0.35,99.65
+11,"GET /api/dashboard/projects",1604.80,0.35,100.00

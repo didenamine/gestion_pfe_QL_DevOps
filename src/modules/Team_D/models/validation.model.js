@@ -50,4 +50,6 @@ ValidationSchema.index(
     }
 );
 
+ValidationSchema.index({ taskId: 1, deletedAt: 1, createdAt: -1 });
+
 export default model('Validation', ValidationSchema);

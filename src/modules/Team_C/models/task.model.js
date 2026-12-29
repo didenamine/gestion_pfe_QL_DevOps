@@ -21,5 +21,6 @@ const taskSchema = new Schema({
 }, { timestamps: true })
 
 taskSchema.index({ title: 1, userStoryId: 1 })
+taskSchema.index({ userStoryId: 1, status: 1 })
 
 export default model("Task", taskSchema)

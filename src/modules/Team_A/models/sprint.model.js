@@ -22,4 +22,6 @@ SprintSchema.index({
     background: true
   });
 
+SprintSchema.index({ projectId: 1 });
+
 export default model('Sprint', SprintSchema);
