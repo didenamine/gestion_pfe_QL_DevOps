@@ -1,0 +1,619 @@
+
+> mini-projet-backend@1.0.0 test
+> node --test
+
+TAP version 13
+# Error: message métier
+#     at file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/tests/errorResponses.test.js:18:65
+#     at Layer.handleRequest (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/layer.js:152:17)
+#     at next (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/route.js:157:13)
+#     at Route.dispatch (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/route.js:117:3)
+#     at handle (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/index.js:435:11)
+#     at Layer.handleRequest (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/layer.js:152:17)
+#     at /Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/index.js:295:15
+#     at processParams (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/index.js:582:12)
+#     at next (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/index.js:291:5)
+#     at read (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/body-parser/lib/read.js:54:5) {
+#   status: 401
+# }
+# Error: message métier
+#     at file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/tests/errorResponses.test.js:18:65
+#     at Layer.handleRequest (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/layer.js:152:17)
+#     at next (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/route.js:157:13)
+#     at Route.dispatch (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/route.js:117:3)
+#     at handle (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/index.js:435:11)
+#     at Layer.handleRequest (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/layer.js:152:17)
+#     at /Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/index.js:295:15
+#     at processParams (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/index.js:582:12)
+#     at next (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/index.js:291:5)
+#     at read (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/body-parser/lib/read.js:54:5) {
+#   statusCode: 409
+# }
+# Error: message métier
+#     at file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/tests/errorResponses.test.js:18:65
+#     at Layer.handleRequest (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/layer.js:152:17)
+#     at next (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/route.js:157:13)
+#     at Route.dispatch (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/route.js:117:3)
+#     at handle (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/index.js:435:11)
+#     at Layer.handleRequest (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/layer.js:152:17)
+#     at /Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/index.js:295:15
+#     at processParams (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/index.js:582:12)
+#     at next (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/index.js:291:5)
+#     at read (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/body-parser/lib/read.js:54:5)
+# Subtest: le middleware d'erreur respecte err.status et err.statusCode, sinon 500
+ok 1 - le middleware d'erreur respecte err.status et err.statusCode, sinon 500
+  ---
+  duration_ms: 21.49875
+  type: 'test'
+  ...
+# CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "Task"
+#     at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:251:11)
+#     at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#     at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#     at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#     at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#     at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#     at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#     at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+#     at async Module.getTaskById (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_C/services/task.service.js:98:16) {
+#   stringValue: '"identifiant-invalide"',
+#   messageFormat: undefined,
+#   kind: 'ObjectId',
+#   value: 'identifiant-invalide',
+#   path: '_id',
+#   reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+#       at new ObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/bson/lib/bson.cjs:2538:23)
+#       at castObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast/objectid.js:25:12)
+#       at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:249:12)
+#       at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#       at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#       at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#       at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#       at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#       at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#       at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80),
+#   valueType: 'string'
+# }
+# Subtest: identifiant mal formé : GET /tasks/identifiant-invalide renvoie 404 sans détail interne
+ok 2 - identifiant mal formé : GET /tasks/identifiant-invalide renvoie 404 sans détail interne
+  ---
+  duration_ms: 3.711208
+  type: 'test'
+  ...
+# CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "CompSupervisor"
+#     at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:251:11)
+#     at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#     at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#     at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#     at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#     at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#     at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#     at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+#     at async getAllTasksForCompSupervisor (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_C/controllers/task.controller.js:76:22) {
+#   stringValue: '"identifiant-invalide"',
+#   messageFormat: undefined,
+#   kind: 'ObjectId',
+#   value: 'identifiant-invalide',
+#   path: '_id',
+#   reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+#       at new ObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/bson/lib/bson.cjs:2538:23)
+#       at castObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast/objectid.js:25:12)
+#       at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:249:12)
+#       at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#       at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#       at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#       at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#       at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#       at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#       at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80),
+#   valueType: 'string'
+# }
+# Subtest: identifiant mal formé : GET /tasks/comp/identifiant-invalide renvoie 404 sans détail interne
+ok 3 - identifiant mal formé : GET /tasks/comp/identifiant-invalide renvoie 404 sans détail interne
+  ---
+  duration_ms: 1.828958
+  type: 'test'
+  ...
+# CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "UniSupervisor"
+#     at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:251:11)
+#     at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#     at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#     at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#     at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#     at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#     at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#     at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+#     at async getAllTasksForUnivSupervisor (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_C/controllers/task.controller.js:100:22) {
+#   stringValue: '"identifiant-invalide"',
+#   messageFormat: undefined,
+#   kind: 'ObjectId',
+#   value: 'identifiant-invalide',
+#   path: '_id',
+#   reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+#       at new ObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/bson/lib/bson.cjs:2538:23)
+#       at castObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast/objectid.js:25:12)
+#       at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:249:12)
+#       at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#       at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#       at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#       at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#       at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#       at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#       at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80),
+#   valueType: 'string'
+# }
+# Subtest: identifiant mal formé : GET /tasks/univ/identifiant-invalide renvoie 404 sans détail interne
+ok 4 - identifiant mal formé : GET /tasks/univ/identifiant-invalide renvoie 404 sans détail interne
+  ---
+  duration_ms: 1.4215
+  type: 'test'
+  ...
+# CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "userStoryId" for model "Task"
+#     at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:251:11)
+#     at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#     at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#     at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#     at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#     at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#     at model.Query._find (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2401:8)
+#     at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+#     at async Module.getAllTasksForUserStory (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_C/services/task.service.js:139:17) {
+#   stringValue: '"identifiant-invalide"',
+#   messageFormat: undefined,
+#   kind: 'ObjectId',
+#   value: 'identifiant-invalide',
+#   path: 'userStoryId',
+#   reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+#       at new ObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/bson/lib/bson.cjs:2538:23)
+#       at castObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast/objectid.js:25:12)
+#       at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:249:12)
+#       at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#       at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#       at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#       at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#       at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#       at model.Query._find (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2401:8)
+#       at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80),
+#   valueType: 'string'
+# }
+# Subtest: identifiant mal formé : GET /tasks/userstory/identifiant-invalide renvoie 404 sans détail interne
+ok 5 - identifiant mal formé : GET /tasks/userstory/identifiant-invalide renvoie 404 sans détail interne
+  ---
+  duration_ms: 2.212041
+  type: 'test'
+  ...
+# CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "Project"
+#     at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:251:11)
+#     at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#     at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#     at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#     at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#     at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#     at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#     at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+#     at async Module.makeFullReport (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_C/services/task.service.js:232:19) {
+#   stringValue: '"identifiant-invalide"',
+#   messageFormat: undefined,
+#   kind: 'ObjectId',
+#   value: 'identifiant-invalide',
+#   path: '_id',
+#   reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+#       at new ObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/bson/lib/bson.cjs:2538:23)
+#       at castObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast/objectid.js:25:12)
+#       at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:249:12)
+#       at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#       at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#       at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#       at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#       at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#       at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#       at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80),
+#   valueType: 'string'
+# }
+# Subtest: identifiant mal formé : GET /tasks/report/identifiant-invalide renvoie 404 sans détail interne
+ok 6 - identifiant mal formé : GET /tasks/report/identifiant-invalide renvoie 404 sans détail interne
+  ---
+  duration_ms: 1.422459
+  type: 'test'
+  ...
+# CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "Sprint"
+#     at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:251:11)
+#     at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#     at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#     at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#     at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#     at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#     at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#     at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+#     at async Module.makeSprintReport (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_C/services/task.service.js:281:18) {
+#   stringValue: '"identifiant-invalide"',
+#   messageFormat: undefined,
+#   kind: 'ObjectId',
+#   value: 'identifiant-invalide',
+#   path: '_id',
+#   reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+#       at new ObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/bson/lib/bson.cjs:2538:23)
+#       at castObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast/objectid.js:25:12)
+#       at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:249:12)
+#       at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#       at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#       at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#       at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#       at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#       at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#       at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80),
+#   valueType: 'string'
+# }
+# Subtest: identifiant mal formé : GET /tasks/sprintreport/identifiant-invalide renvoie 404 sans détail interne
+ok 7 - identifiant mal formé : GET /tasks/sprintreport/identifiant-invalide renvoie 404 sans détail interne
+  ---
+  duration_ms: 2.306084
+  type: 'test'
+  ...
+# CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "taskId" for model "TaskHistory"
+#     at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:251:11)
+#     at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#     at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#     at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#     at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#     at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#     at model.Query._find (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2401:8)
+#     at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+#     at async Module.getTaskHistory (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_C/services/taskHistory.service.js:5:25) {
+#   stringValue: '"identifiant-invalide"',
+#   messageFormat: undefined,
+#   kind: 'ObjectId',
+#   value: 'identifiant-invalide',
+#   path: 'taskId',
+#   reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+#       at new ObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/bson/lib/bson.cjs:2538:23)
+#       at castObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast/objectid.js:25:12)
+#       at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:249:12)
+#       at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#       at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#       at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#       at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#       at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#       at model.Query._find (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2401:8)
+#       at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80),
+#   valueType: 'string'
+# }
+# Subtest: identifiant mal formé : GET /tasks/history/identifiant-invalide renvoie 404 sans détail interne
+ok 8 - identifiant mal formé : GET /tasks/history/identifiant-invalide renvoie 404 sans détail interne
+  ---
+  duration_ms: 1.10275
+  type: 'test'
+  ...
+# CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "Task"
+#     at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:251:11)
+#     at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#     at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#     at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#     at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#     at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#     at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#     at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+#     at async Module.updateTaskStatus (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_C/services/task.service.js:150:16) {
+#   stringValue: '"identifiant-invalide"',
+#   messageFormat: undefined,
+#   kind: 'ObjectId',
+#   value: 'identifiant-invalide',
+#   path: '_id',
+#   reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+#       at new ObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/bson/lib/bson.cjs:2538:23)
+#       at castObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast/objectid.js:25:12)
+#       at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:249:12)
+#       at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#       at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#       at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#       at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#       at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#       at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#       at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80),
+#   valueType: 'string'
+# }
+# Subtest: identifiant mal formé : PATCH /tasks/status/identifiant-invalide renvoie 404 sans détail interne
+ok 9 - identifiant mal formé : PATCH /tasks/status/identifiant-invalide renvoie 404 sans détail interne
+  ---
+  duration_ms: 1.057959
+  type: 'test'
+  ...
+# CastError: Cast to ObjectId failed for value "identifiant-invalide" (type string) at path "_id" for model "TaskValidator"
+#     at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:251:11)
+#     at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#     at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#     at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#     at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#     at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#     at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#     at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+#     at async loadValidationRequest (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_C/services/task.service.js:172:25) {
+#   stringValue: '"identifiant-invalide"',
+#   messageFormat: undefined,
+#   kind: 'ObjectId',
+#   value: 'identifiant-invalide',
+#   path: '_id',
+#   reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+#       at new ObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/bson/lib/bson.cjs:2538:23)
+#       at castObjectId (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast/objectid.js:25:12)
+#       at SchemaObjectId.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schema/objectId.js:249:12)
+#       at SchemaType.applySetters (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1258:12)
+#       at SchemaType.castForQuery (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/schemaType.js:1694:17)
+#       at cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/cast.js:390:32)
+#       at Query.cast (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:5060:12)
+#       at Query._castConditions (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2374:10)
+#       at model.Query._findOne (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:2697:8)
+#       at model.Query.exec (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/mongoose/lib/query.js:4627:80),
+#   valueType: 'string'
+# }
+# Subtest: identifiant mal formé : PATCH /tasks/validate/identifiant-invalide renvoie 404 sans détail interne
+ok 10 - identifiant mal formé : PATCH /tasks/validate/identifiant-invalide renvoie 404 sans détail interne
+  ---
+  duration_ms: 1.292666
+  type: 'test'
+  ...
+# Subtest: une erreur métier des tâches garde son code et son format
+ok 11 - une erreur métier des tâches garde son code et son format
+  ---
+  duration_ms: 1.090209
+  type: 'test'
+  ...
+# Error: Only PDF/DOC files are allowed
+#     at fileFilter (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_B/middlewares/UploadReport.middleware.js:16:19)
+#     at wrappedFileFilter (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/multer/index.js:45:7)
+#     at Multipart.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/multer/lib/make-middleware.js:183:7)
+#     at Multipart.emit (node:events:519:28)
+#     at HeaderParser.cb (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/busboy/lib/types/multipart.js:358:14)
+#     at HeaderParser.push (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/busboy/lib/types/multipart.js:162:20)
+#     at SBMH.ssCb [as _cb] (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/busboy/lib/types/multipart.js:394:37)
+#     at feed (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/streamsearch/lib/sbmh.js:219:14)
+#     at SBMH.push (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/streamsearch/lib/sbmh.js:104:16)
+#     at Multipart._write (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/busboy/lib/types/multipart.js:567:19) {
+#   statusCode: 415,
+#   storageErrors: []
+# }
+# Subtest: rapport : un type de fichier refusé renvoie 415
+ok 12 - rapport : un type de fichier refusé renvoie 415
+  ---
+  duration_ms: 4.472334
+  type: 'test'
+  ...
+# MulterError: File too large
+#     at abortWithCode (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/multer/lib/make-middleware.js:101:22)
+#     at FileStream.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/multer/lib/make-middleware.js:211:11)
+#     at FileStream.emit (node:events:519:28)
+#     at SBMH.ssCb [as _cb] (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/busboy/lib/types/multipart.js:479:32)
+#     at feed (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/streamsearch/lib/sbmh.js:219:14)
+#     at SBMH.push (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/streamsearch/lib/sbmh.js:104:16)
+#     at Multipart._write (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/busboy/lib/types/multipart.js:567:19)
+#     at writeOrBuffer (node:internal/streams/writable:572:12)
+#     at _write (node:internal/streams/writable:501:10)
+#     at Writable.write (node:internal/streams/writable:510:10) {
+#   code: 'LIMIT_FILE_SIZE',
+#   field: 'file',
+#   storageErrors: [],
+#   statusCode: 400
+# }
+# Subtest: rapport : un fichier de plus de 10 Mo renvoie 400
+ok 13 - rapport : un fichier de plus de 10 Mo renvoie 400
+  ---
+  duration_ms: 16.012333
+  type: 'test'
+  ...
+# Subtest: rapport : un PDF valide est accepté
+ok 14 - rapport : un PDF valide est accepté
+  ---
+  duration_ms: 1.409917
+  type: 'test'
+  ...
+# Subtest: ITaskState cannot be instantiated directly
+ok 15 - ITaskState cannot be instantiated directly
+  ---
+  duration_ms: 0.546334
+  type: 'test'
+  ...
+# Subtest: ITaskState.canTransitionTo() must be implemented by subclasses
+ok 16 - ITaskState.canTransitionTo() must be implemented by subclasses
+  ---
+  duration_ms: 0.076459
+  type: 'test'
+  ...
+# Subtest: TaskStateManager rejects missing or non-object task arguments
+ok 17 - TaskStateManager rejects missing or non-object task arguments
+  ---
+  duration_ms: 0.138916
+  type: 'test'
+  ...
+# Subtest: TaskStateManager rejects task objects without a status property
+ok 18 - TaskStateManager rejects task objects without a status property
+  ---
+  duration_ms: 0.114916
+  type: 'test'
+  ...
+# Subtest: LSP: all concrete states are substitutable for ITaskState
+ok 19 - LSP: all concrete states are substitutable for ITaskState
+  ---
+  duration_ms: 0.41425
+  type: 'test'
+  ...
+# Subtest: TaskStateManager enforces allowed transitions
+ok 20 - TaskStateManager enforces allowed transitions
+  ---
+  duration_ms: 0.138875
+  type: 'test'
+  ...
+# Subtest: TaskStateManager validates transitions without mutating the task
+ok 21 - TaskStateManager validates transitions without mutating the task
+  ---
+  duration_ms: 0.058917
+  type: 'test'
+  ...
+# Subtest: TaskStateManager blocks forbidden transitions
+ok 22 - TaskStateManager blocks forbidden transitions
+  ---
+  duration_ms: 0.287667
+  type: 'test'
+  ...
+# Subtest: TaskStateManager rejects unknown statuses
+ok 23 - TaskStateManager rejects unknown statuses
+  ---
+  duration_ms: 0.070583
+  type: 'test'
+  ...
+# Subtest: TaskStateManager rejects blank target status
+ok 24 - TaskStateManager rejects blank target status
+  ---
+  duration_ms: 0.049166
+  type: 'test'
+  ...
+# Error: No project assigned to your account
+#     at Module.getUserStories (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_B/services/UserStory.service.js:128:19)
+#     at getUserStories (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Team_B/controllers/UserStory.controller.js:26:43)
+#     at Layer.handleRequest (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/layer.js:152:17)
+#     at next (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/route.js:157:13)
+#     at file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/tests/userStoryList.test.js:11:56
+#     at Layer.handleRequest (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/layer.js:152:17)
+#     at next (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/route.js:157:13)
+#     at Route.dispatch (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/route.js:117:3)
+#     at handle (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/index.js:435:11)
+#     at Layer.handleRequest (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/router/lib/layer.js:152:17) {
+#   statusCode: 404
+# }
+# Subtest: liste des user stories : un étudiant sans projet reçoit 404
+ok 25 - liste des user stories : un étudiant sans projet reçoit 404
+  ---
+  duration_ms: 21.012042
+  type: 'test'
+  ...
+# Subtest: computeIsSprintChanging returns a falsy value when sprintId is undefined
+ok 26 - computeIsSprintChanging returns a falsy value when sprintId is undefined
+  ---
+  duration_ms: 0.878166
+  type: 'test'
+  ...
+# Subtest: computeIsSprintChanging is false when the same id is represented by strings
+ok 27 - computeIsSprintChanging is false when the same id is represented by strings
+  ---
+  duration_ms: 0.098083
+  type: 'test'
+  ...
+# Subtest: computeIsSprintChanging is true when the ids differ
+ok 28 - computeIsSprintChanging is true when the ids differ
+  ---
+  duration_ms: 0.042209
+  type: 'test'
+  ...
+# Subtest: computeIsSprintChanging compares ObjectId-like values through String conversion
+ok 29 - computeIsSprintChanging compares ObjectId-like values through String conversion
+  ---
+  duration_ms: 0.045541
+  type: 'test'
+  ...
+# Subtest: assertSprintBelongsToProject accepts a sprint from the same project
+ok 30 - assertSprintBelongsToProject accepts a sprint from the same project
+  ---
+  duration_ms: 0.079959
+  type: 'test'
+  ...
+# Subtest: assertSprintBelongsToProject rejects a sprint from another project with 403
+ok 31 - assertSprintBelongsToProject rejects a sprint from another project with 403
+  ---
+  duration_ms: 0.148541
+  type: 'test'
+  ...
+# Subtest: assertSprintBelongsToProject preserves the caller-supplied message
+ok 32 - assertSprintBelongsToProject preserves the caller-supplied message
+  ---
+  duration_ms: 0.113
+  type: 'test'
+  ...
+# Subtest: assertValidDateRange rejects a due date before the start date with 400
+ok 33 - assertValidDateRange rejects a due date before the start date with 400
+  ---
+  duration_ms: 0.051708
+  type: 'test'
+  ...
+# Subtest: assertValidDateRange rejects a due date equal to the start date with 400
+ok 34 - assertValidDateRange rejects a due date equal to the start date with 400
+  ---
+  duration_ms: 0.291334
+  type: 'test'
+  ...
+# Subtest: assertValidDateRange accepts a due date after the start date
+ok 35 - assertValidDateRange accepts a due date after the start date
+  ---
+  duration_ms: 0.27525
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields returns an empty object when every field is undefined
+ok 36 - buildUpdateFields returns an empty object when every field is undefined
+  ---
+  duration_ms: 0.345833
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields updates only the single supplied field
+ok 37 - buildUpdateFields updates only the single supplied field
+  ---
+  duration_ms: 0.072875
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields updates multiple supplied fields
+ok 38 - buildUpdateFields updates multiple supplied fields
+  ---
+  duration_ms: 0.035
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields preserves an empty description string
+ok 39 - buildUpdateFields preserves an empty description string
+  ---
+  duration_ms: 0.028958
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields preserves a zero story point estimate
+ok 40 - buildUpdateFields preserves a zero story point estimate
+  ---
+  duration_ms: 0.030125
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields converts a supplied start date to a Date object
+ok 41 - buildUpdateFields converts a supplied start date to a Date object
+  ---
+  duration_ms: 0.88325
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields converts a supplied due date to a Date object
+ok 42 - buildUpdateFields converts a supplied due date to a Date object
+  ---
+  duration_ms: 0.083583
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields passes sprintId through unchanged
+ok 43 - buildUpdateFields passes sprintId through unchanged
+  ---
+  duration_ms: 0.0485
+  type: 'test'
+  ...
+# Subtest: buildUpdateFields does not leak existing values for omitted fields
+ok 44 - buildUpdateFields does not leak existing values for omitted fields
+  ---
+  duration_ms: 0.039625
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 231.027584

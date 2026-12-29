@@ -1,0 +1,32 @@
+[dotenv@17.2.2] injecting env (0) from .env -- tip: ⚙️  write to custom object with { processEnv: myObject }
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "PASSWORD_RESET_REQUESTED"
+[EventBus] Subscribed to "PASSWORD_RESET_REQUESTED"
+[EventBus] Subscribed to "EMAIL_VERIFICATION_REQUESTED"
+[EventBus] Subscribed to "EMAIL_VERIFICATION_REQUESTED"
+[Bootstrap] Observer pattern initialized
+Server is running on port 3000
+❌ Nodemailer configuration error: Error: Missing credentials for "PLAIN"
+    at SMTPConnection._formatError (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:809:19)
+    at SMTPConnection.login (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:454:38)
+    at /Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-transport/index.js:375:32
+    at SMTPConnection.<anonymous> (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:215:17)
+    at Object.onceWrapper (node:events:633:28)
+    at SMTPConnection.emit (node:events:519:28)
+    at SMTPConnection._actionEHLO (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:1376:14)
+    at SMTPConnection._processResponse (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:993:20)
+    at SMTPConnection._onData (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:774:14)
+    at SMTPConnection._onSocketData (/Users/didenamine/Desktop/DevOpsQL/remesure_final/node_modules/nodemailer/lib/smtp-connection/index.js:195:44) {
+  code: 'EAUTH',
+  command: 'API'
+}
+Connected to DB: localhost (tentative 1)
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/remesure_final/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [22/Dec/2026:14:20:41 +0000] "POST /api/auth/login HTTP/1.1" 401 53 "-" "curl/8.7.1"

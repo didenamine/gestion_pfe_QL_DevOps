@@ -1,0 +1,34 @@
+45b4624|Mohamed Ali Hosni|2026-03-29 09:43:14 +0100|Merge pull request #21 from MA-Hosni/dashboard
+e6a0810|Mohamed Ali Hosni|2026-02-01 22:12:49 +0100|Merge pull request #17 from MA-Hosni/last_fixes
+6c59ad6|Mohamed Ali Hosni|2026-02-01 22:11:22 +0100|Merge pull request #16 from MA-Hosni/last-fixes
+334d953|Mohamed Ali Hosni|2026-02-01 22:10:25 +0100|Merge pull request #15 from MA-Hosni/team-d-v2
+f4560fd|Mohamed Ali Hosni|2025-12-07 18:31:23 +0100|Merge pull request #14 from MA-Hosni/Weddou-dummy-branch Update README with Team C deadlines
+bfabbf8|Mohamed Ali Hosni|2025-12-07 18:14:27 +0100|Merge pull request #13 from MA-Hosni/team-d-v2 adding deadlines to readme file
+84852a4|Mohamed Ali Hosni|2025-12-07 15:52:22 +0100|Merge pull request #12 from MA-Hosni/team-d-v2 last fixed, adding the only access for university supervisors
+314069d|Mohamed Ali Hosni|2025-12-07 08:34:56 +0100|Add CRUD operations for User Stories and Reports in Postman collections; update README with deadlines
+073c6d7|ghayaammari|2025-12-06 08:42:48 +0100|merge main on gerer report
+9e28bda|Mohamed Ali Hosni|2025-12-06 08:02:51 +0100|Refactor report management: implement create, get, and delete report functionalities; add validation schema and upload middleware
+54b7997|Mohamed Ali Hosni|2025-12-05 18:14:04 +0100|Merge branch 'diden'
+e73ab06|Mohamed Ali Hosni|2025-12-05 18:08:02 +0100|Merge branch 'hosni'
+60d2b44|Mohamed Ali Hosni|2025-12-05 17:46:45 +0100|Merge pull request #10 from MA-Hosni/diden
+8141391|Mohamed Ali Hosni|2025-12-05 17:46:18 +0100|Merge branch 'main' into diden
+83ee0ff|Mohamed Ali Hosni|2025-12-05 17:44:51 +0100|Merge pull request #9 from MA-Hosni/my-fix-branch
+cf15293|Mohamed Ali Hosni|2025-12-05 17:44:07 +0100|Merge branch 'main' into my-fix-branch
+b628f40|Mohamed Ali Hosni|2025-12-03 22:44:18 +0100|Merge branch 'gerer-report'
+1e974de|Mohamed Ali Hosni|2025-12-03 22:43:30 +0100|Merge branch 'gere_us'
+7e98e97|mohamed ali|2025-12-03 00:19:35 +0100|Merge branch 'main' into gere_us
+c8e9a38|Mohamed Ali Hosni|2025-12-02 23:23:09 +0100|Merge branch 'diden_test'
+5b4f2c0|Mohamed Ali Hosni|2025-12-02 23:19:23 +0100|Merge branch 'diden'
+cf5119d|Diden Amine|2025-12-02 23:13:03 +0100|Merge branch 'main' into diden_test
+665e310|Mohamed Ali Hosni|2025-12-02 23:12:23 +0100|Merge branch 'team-d'
+1e85062|Mohamed Ali Hosni|2025-12-02 23:05:38 +0100|Merge branch 'main' of https://github.com/MA-Hosni/gestion_PFE
+18ce31f|Mohamed Ali Hosni|2025-11-28 00:10:21 +0100|Merge branch 'team-d'
+4f50199|mohamed ali|2025-11-27 21:11:37 +0100|Merge branch 'diden'
+334afe7|mohamed ali|2025-11-27 21:10:43 +0100|Merge branch 'taskRoutes'
+0cfc44b|mohamed ali|2025-11-27 21:09:24 +0100|Merge branch 'gere_us'
+a2ecdca|Mohamed Ali Hosni|2025-11-27 20:56:14 +0100|Merge branch 'main' into taskRoutes
+e9829a7|Mohamed Ali Hosni|2025-11-25 08:15:02 +0100|Merge branch 'gere_us'
+de4a1f1|Mohamed Ali Hosni|2025-11-25 08:01:29 +0100|Merge branch 'hosni' implemented sprint routes,controllers and services for Team A module
+ce55cab|Mohamed Ali Hosni|2025-11-24 11:24:04 +0100|Merge branch 'team-d' we must merge works from team-d into main branch
+c5fe828|Mohamed Ali Hosni|2025-11-24 11:22:07 +0100|Merge branch 'diden'
+c3f4f31|Mohamed Ali Hosni|2025-11-24 11:18:02 +0100|Merge branch 'hosni'

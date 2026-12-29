@@ -1,0 +1,53 @@
+# Analyse SonarQube dans la CI (M1) : produit l'artefact report-sonar lu par le Quality Gate.
+# SonarQube démarre dans le runner puis est détruit : aucun serveur ni secret à configurer.
+# Workflow réutilisable, à appeler APRÈS les jobs qui publient coverage-unit et coverage-integration :
+#
+#   sonar:
+#     needs: [build-test, integration]
+#     uses: ./.github/workflows/sonar.yml
+#   quality-gate:
+#     needs: [build-test, integration, sonar]
+name: Analyse SonarQube
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  sonarqube:
+    name: Analyse statique SonarQube
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Sans rapport de couverture, SonarQube annonce 0 % : mieux vaut échouer ici.
+      - uses: actions/download-artifact@v4
+        with:
+          name: coverage-unit
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: coverage-integration
+
+      - name: Chemins de couverture relatifs
+        run: bash infra/scripts/prepare-coverage.sh .
+
+      # Installe aussi les dépendances : sans leurs types, des bugs échappent à l'analyse.
+      - name: Analyser et exporter les mesures
+        run: bash infra/scripts/sonar-run.sh . reports/sonar-metrics.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-sonar
+          path: |
+            reports/sonar-metrics.json
+            reports/sonar-issues.json
+          if-no-files-found: error

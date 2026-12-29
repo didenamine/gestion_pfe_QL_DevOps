@@ -1,0 +1,3 @@
+F-08 main (MongoDB démarré 0 s après l'API) : rétablissement en 5.2 s
+Server is running on port 3000
+Connected to DB: localhost (tentative 1)

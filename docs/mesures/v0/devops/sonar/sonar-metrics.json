@@ -1,0 +1,20 @@
+{
+  "ncloc": 7789,
+  "files": 99,
+  "bugs": 23,
+  "vulnerabilities": 4,
+  "code_smells": 10,
+  "security_hotspots": 0,
+  "coverage": 0,
+  "duplicated_lines_density": 3.5,
+  "sqale_index": 20,
+  "reliability_rating": 3,
+  "security_rating": 3,
+  "sqale_rating": 1,
+  "software_quality_reliability_issues": 33,
+  "software_quality_security_issues": 4,
+  "software_quality_maintainability_issues": 10,
+  "software_quality_reliability_rating": 3,
+  "software_quality_security_rating": 3,
+  "software_quality_maintainability_rating": 1
+}

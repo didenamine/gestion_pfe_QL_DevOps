@@ -1,0 +1,44 @@
+# Orchestrateur du pipeline (M1) : déclencheurs, enchaînement des étapes et verrou final.
+# Les étapes vivent dans ci.yml (M2), qui appelle security.yml (M4) et sonar.yml (M1).
+name: Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+# Un nouveau push annule l'exécution précédente de la même branche, sauf sur main.
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
+  image:
+    name: Image
+    needs: [ci]
+    uses: ./.github/workflows/image.yml
+
+  # Check exigé par la règle protect-main : ne pas le renommer, sinon plus aucune fusion n'est possible.
+  # Les seuils sont appliqués par « CI / Quality Gate » ; ce verrou exige en plus que toutes les étapes
+  # soient réussies, staging compris. Une étape sautée ou annulée ne passe pas pour verte.
+  quality-gate:
+    name: Quality Gate
+    needs: [ci]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Vérifier que toute la CI a réussi
+        env:
+          RESULT: ${{ needs.ci.result }}
+        run: |
+          echo "Résultat de la CI : $RESULT"
+          [ "$RESULT" = success ] || { echo "Fusion bloquée : voir le job en échec, ou le tableau de CI / Quality Gate" >&2; exit 1; }

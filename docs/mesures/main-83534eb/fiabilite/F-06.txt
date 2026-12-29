@@ -1,0 +1,6 @@
+== F-06 main 83534eb : MongoDB arrêté (15:19:52)
+{"success":false,"error":"Service temporairement indisponible, veuillez réessayer."} | HTTP 503 | 0.000982s
+{"success":false,"error":"Service temporairement indisponible, veuillez réessayer."} | HTTP 503 | 0.000798s
+{"success":false,"error":"Service temporairement indisponible, veuillez réessayer."} | HTTP 503 | 0.000659s
+{"status":"degraded","db":"down","uptime":8} | /health HTTP 503 | 0.000632s
+process API toujours actif

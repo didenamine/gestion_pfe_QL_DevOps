@@ -1,0 +1,50 @@
+
+> mini-projet-backend@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: LSP: all concrete states are substitutable for ITaskState
+ok 1 - LSP: all concrete states are substitutable for ITaskState
+  ---
+  duration_ms: 0.350417
+  type: 'test'
+  ...
+# Subtest: TaskStateManager enforces allowed transitions
+ok 2 - TaskStateManager enforces allowed transitions
+  ---
+  duration_ms: 0.113917
+  type: 'test'
+  ...
+# Subtest: TaskStateManager validates transitions without mutating the task
+ok 3 - TaskStateManager validates transitions without mutating the task
+  ---
+  duration_ms: 0.048458
+  type: 'test'
+  ...
+# Subtest: TaskStateManager blocks forbidden transitions
+ok 4 - TaskStateManager blocks forbidden transitions
+  ---
+  duration_ms: 0.233417
+  type: 'test'
+  ...
+# Subtest: TaskStateManager rejects unknown statuses
+ok 5 - TaskStateManager rejects unknown statuses
+  ---
+  duration_ms: 0.059292
+  type: 'test'
+  ...
+# Subtest: TaskStateManager rejects blank target status
+ok 6 - TaskStateManager rejects blank target status
+  ---
+  duration_ms: 0.040125
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 46.783333

@@ -13,7 +13,9 @@ versions de rapports et dashboard d'avancement.
 - [Design patterns et principes](#design-patterns-et-principes)
 - [Structure du projet](#structure-du-projet)
 - [Installation](#installation)
+- [Regles de contribution et de branches](#regles-de-contribution-et-de-branches)
 - [Execution et tests](#execution-et-tests)
+- [Docker Compose](#docker-compose-application-et-mongodb)
 - [Documentation](#documentation)
 
 ## Contexte
@@ -244,9 +246,9 @@ dans le code :
 
 ### Prerequis
 
-- Node.js 18+
+- Node.js 22 (version fixee dans `.nvmrc`)
 - npm
-- MongoDB accessible localement ou via une URI distante
+- MongoDB en replica set (l'application utilise des transactions), local ou distant
 
 ### Etapes
 
@@ -264,13 +266,21 @@ JWT_SECRET=change_me
 JWT_ACCESS_EXPIRES_IN=15m
 JWT_REFRESH_EXPIRES_IN=7d
 BCRYPT_SALT_ROUNDS=12
-CORS_ORIGIN=http://localhost:3000
+CORS_ORIGIN=http://localhost:5173
 NODEMAILER_EMAIL=
 NODEMAILER_PASSWORD=
 APP_NAME=PFE Management System
 FRONTEND_URL=http://localhost:5173
 EMAIL_FROM_NAME=PFE Management Team
 ```
+
+## Regles De Contribution Et De Branches
+
+`main` est protegee et `develop` sert d'integration. Une branche `feature/*` ou
+`refactor/*` par action, des messages au format Conventional Commits, une pull
+request relue par un autre membre et un pipeline vert avant la fusion. Le detail
+est dans [CONTRIBUTING.md](CONTRIBUTING.md), et l'usage de l'IA se declare dans
+[docs/IA.md](docs/IA.md).
 
 ## Execution Et Tests
 
@@ -286,16 +296,126 @@ Demarrer en mode standard :
 npm start
 ```
 
-Lancer les tests :
+Lancer les tests unitaires (aucune base de donnees requise) :
 
 ```bash
 npm test
+npm run test:unit
 ```
 
-Lancer ESLint :
+Generer les rapports de couverture et JUnit :
+
+```bash
+npm run cov:unit
+npm run cov:integration
+```
+
+Les rapports sont produits dans `coverage/unit/lcov.info`,
+`coverage/integration/lcov.info`, `reports/unit-junit.xml` et
+`reports/integration-junit.xml`.
+
+Lancer ESLint ou produire son rapport JSON :
 
 ```bash
 npm run lint
+npm run lint:report
+```
+
+Lancer les tests d'integration (MongoDB en replica set sur le port 27017, base
+`gestion_pfe_itest` videe a chaque execution) :
+
+```bash
+npm run test:integration
+```
+
+La CI GitHub Actions bloque sur le lint, les tests, la couverture de
+`src/states`, les tests d'integration et le deploiement avec test de fumee.
+SonarQube tourne en local ; avec `SONAR_TOKEN` dans l'environnement :
+
+```bash
+scripts/sonar_gate.sh
+```
+
+## Quality Gate
+
+Les seuils sont definis dans `docs/quality-gate.json` (reference prevue :
+`docs/contrat-qualite.md`) et appliques par `infra/scripts/quality-gate.mjs`.
+Le gate est fail-closed : une mesure absente fait echouer la regle.
+
+```bash
+npm run quality-gate
+```
+
+| Regle | Mesure | Seuil |
+|---|---|---|
+| QG-01 | Couverture de lignes (SonarQube) | >= 50 |
+| QG-02 | Bugs de fiabilite (SonarQube) | <= 0 |
+| QG-03 | Vulnerabilites de code (SonarQube) | <= 0 |
+| QG-04 | Erreurs ESLint | <= 0 |
+| QG-05 | Vulnerabilites npm critiques (production) | <= 0 |
+
+Le script attend dans `reports/` les fichiers `sonar-metrics.json`,
+`eslint.json` et `npm-audit.json` (et `image.json` si une mesure de taille
+d'image est fournie). Les seuils QG-01 et QG-02 sont cales sur les valeurs
+mesurees en v1 ; le contrat de qualite `docs/contrat-qualite.md` reste a
+fournir par l'equipe Qualite pour alignement.
+
+## Docker Compose (Application Et MongoDB)
+
+Seul Docker (avec Compose v2) est requis sur le poste : ni Node.js ni MongoDB. Sous
+Windows, lancer les commandes dans Git Bash.
+
+```bash
+bash infra/scripts/bootstrap.sh
+curl http://localhost:3000/health
+```
+
+`bootstrap.sh` cree `.env` a partir de `.env.example` avec un `JWT_SECRET`
+aleatoire (un `.env` existant est conserve), construit l'image, demarre la pile
+decrite par `compose.yaml` et attend que tout soit sain. Avec `--no-start`, il
+prepare seulement `.env`.
+
+- **`/health`** : 200 et `"db":"up"` si MongoDB repond, 503 et `"db":"down"` sinon.
+- **MongoDB** tourne en replica set `rs0` a un noeud, initialise par le
+  healthcheck, car l'inscription utilise des transactions. Il n'est publie que sur
+  `127.0.0.1` et n'a pas d'authentification : usage local uniquement.
+- **Image** : multi-stage, sur Node.js 22 Alpine, executee par l'utilisateur `node`.
+- **Ports** : `APP_PORT` et `MONGO_PORT` dans `.env` si 3000 ou 27017 est occupe.
+- **Volumes** : `mongo_data` et `mongo_config` (base), `uploads_data` (rapports).
+
+| Action | Commande |
+|---|---|
+| Etat et journaux | `docker compose ps`, `docker compose logs app` |
+| Arreter en gardant les donnees | `docker compose down` |
+| Sauvegarder la base dans `backups/` | `bash infra/scripts/mongo-backup.sh` |
+| Restaurer une sauvegarde | `docker compose exec -T mongo mongorestore --archive --gzip --drop < backups/<fichier>` |
+| **Destructif** : tout supprimer, volumes compris | `bash infra/scripts/reset.sh` (demande de taper `OUI`) |
+
+`docker compose` utilise `compose.yaml` par defaut. Le staging ci-dessous garde son
+propre fichier, `docker-compose.yml`, et ses propres volumes.
+
+Dans la CI, le workflow `image.yml` reconstruit et demarre cette pile sur une
+machine neuve, puis publie l'image testee (`image-tar`) et sa taille
+(`report-image`). Mesure locale : `infra/scripts/measure/30-image.sh`.
+
+## Staging Local Et Deploiement
+
+Le staging tourne sur le poste local avec Docker Compose (API sur le port 3001,
+MongoDB 7.0 en replica set, non expose). Ce n'est pas un serveur distant.
+
+```bash
+scripts/deploy.sh
+```
+
+Le script cree `.env.staging` au premier lancement (secret aleatoire, fichier
+ignore par Git), construit une image etiquetee avec le commit, la demarre et
+lance `scripts/smoke_test.sh`. En cas d'echec, il remet l'image precedente.
+Chaque deploiement est ajoute a `deploiements/staging.csv`.
+
+Arreter le staging en gardant ses donnees :
+
+```bash
+ENV_FILE=.env.example docker compose -f docker-compose.yml down
 ```
 
 ## Documentation

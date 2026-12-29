@@ -1,0 +1,9 @@
+F-08 apres (MongoDB démarré 45 s après l'API) : rétablissement en 5.3 s
+Server is running on port 3000
+DB connection error (tentative 1) : connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+DB connection error (tentative 2) : connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+DB connection error (tentative 3) : connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+DB connection error (tentative 4) : connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+DB connection error (tentative 5) : connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+DB connection error (tentative 6) : connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+Connected to DB: localhost (tentative 7)

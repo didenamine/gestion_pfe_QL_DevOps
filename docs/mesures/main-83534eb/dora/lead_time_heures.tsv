@@ -1,0 +1,12 @@
+pr	auteur	lead_time_h	relectures	titre
+1	didenamine	0.08	0	docs(measure): v0 reliability, DORA and DevOps audit evidence
+2	didenamine	0.05	0	docs(measure): add F-04 review, ignore .DS_Store
+3	didenamine	332.16	0	fix(db): reconnexion initiale, 503 rapide, /health
+4	didenamine	331.84	0	fix(fiabilite): endSession + défauts D1-D3
+5	didenamine	331.83	0	ci: pipeline GitHub Actions
+6	Yosr-MEDDAH	219.36	1	feat(dmaic): améliorer la qualité du backend (analyser, améliorer, contrôler)
+7	didenamine	0.08	0	fix(fiabilite): S9383 server.js et résultats de mesure sur main
+8	didenamine	0.05	0	fix(fiabilite): transactions pour les écritures multi-collections (F-04)
+9	didenamine	0.06	0	fix(fiabilite): codes HTTP des erreurs client (F-05)
+10	didenamine	0.04	0	feat(devops): Docker, staging local, test de fumée et retour arrière (F-09)
+11	didenamine	0.04	0	ci: contrôles bloquants, lint corrigé et Quality Gate local (A-15)

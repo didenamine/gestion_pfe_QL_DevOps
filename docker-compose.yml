@@ -1,0 +1,49 @@
+# Staging local : projet, volumes et port distincts du poste de developpement.
+name: gestion-pfe-staging
+
+services:
+  mongo:
+    # MongoDB 7.0, meme image que les mesures v0
+    image: mongo@sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - mongo_data:/data/db
+      - mongo_config:/data/configdb
+    healthcheck:
+      # Initialise le replica set au premier demarrage (les transactions l'exigent),
+      # puis attend que le noeud soit primaire.
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - |
+          try { rs.status() } catch (e) {
+            rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "mongo:27017" }] })
+          }
+          if (!db.hello().isWritablePrimary) quit(1)
+      interval: 3s
+      timeout: 10s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: .
+    image: gestion-pfe-api:${IMAGE_TAG:-local}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    env_file: ${ENV_FILE:-.env.staging}
+    environment:
+      PORT: 3000
+      MONGO_URI: mongodb://mongo:27017/gestion_pfe_staging?replicaSet=rs0
+    ports:
+      - "127.0.0.1:${API_PORT:-3001}:3000"
+    volumes:
+      - uploads:/app/uploads
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  mongo_config:
+  uploads:

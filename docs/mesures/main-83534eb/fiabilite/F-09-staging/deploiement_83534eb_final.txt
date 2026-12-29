@@ -1,0 +1,19 @@
+== Déploiement de 83534eb (version précédente : 430b762)
+ Image gestion-pfe-api:83534eb Building 
+ Image gestion-pfe-api:83534eb Built 
+ Container gestion-pfe-staging-mongo-1 Running 
+ Container gestion-pfe-staging-api-1 Recreate 
+ Container gestion-pfe-staging-api-1 Recreated 
+ Container gestion-pfe-staging-mongo-1 Waiting 
+ Container gestion-pfe-staging-mongo-1 Healthy 
+ Container gestion-pfe-staging-api-1 Starting 
+ Container gestion-pfe-staging-api-1 Started 
+ Container gestion-pfe-staging-mongo-1 Waiting 
+ Container gestion-pfe-staging-api-1 Waiting 
+ Container gestion-pfe-staging-mongo-1 Healthy 
+ Container gestion-pfe-staging-api-1 Healthy 
+OK    | /health, base connectée | HTTP 200
+OK    | connexion avec des identifiants incorrects | HTTP 401
+OK    | route protégée sans jeton | HTTP 401
+F-09 : 3/3 vérifications réussies
+== Succès : 83534eb sur http://localhost:3001

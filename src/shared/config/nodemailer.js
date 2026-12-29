@@ -4,6 +4,7 @@ import { NODEMAILER_EMAIL, NODEMAILER_PASSWORD } from './index.js';
 const transporter = nodemailer.createTransport({
   service: "gmail",
   secure: false,
+  requireTLS: true,
   auth: {
     user: NODEMAILER_EMAIL,
     pass: NODEMAILER_PASSWORD,
@@ -16,7 +17,7 @@ const transporter = nodemailer.createTransport({
 });
 
 // Verify transporter configuration
-transporter.verify(function (error, success) {
+transporter.verify(function (error) {
   if (error) {
     console.error('❌ Nodemailer configuration error:', error);
   } else {

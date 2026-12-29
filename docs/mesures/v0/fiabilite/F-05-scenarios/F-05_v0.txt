@@ -1,0 +1,97 @@
+F-05 — exécution 5635236 — API http://localhost:3000
+
+OK    | S6 Messagerie indisponible (inscription) | attendu 201 | obtenu 201 en 501 ms | détail interne : non | processus : actif
+        réponse : {"success":true,"message":"University supervisor registered successfully. Please check your email to verify your account.","data":{"userId":"6b12ab63e3f8c0b656933800","email":"f05.uni.5635236@example.
+OK    | S1 Entrée invalide (e-mail mal formé) | attendu 400 | obtenu 400 en 1 ms | détail interne : non | processus : actif
+        réponse : {"message":"Validation failed","details":["Please provide a valid email address"]}
+ECHEC | S2 Identifiant mal formé (tâche) | attendu 400/404 | obtenu 500 en 4 ms | détail interne : oui | processus : actif
+        réponse : {"message":"Cast to ObjectId failed for value \"identifiant-invalide\" (type string) at path \"_id\" for model \"Task\""}
+ECHEC | S3 Doublon (inscription avec un e-mail existant) | attendu 409 | obtenu 500 en 2 ms | détail interne : non | processus : actif
+        réponse : {"success":false,"error":"User already exists with this email or phone number"}
+ECHEC | S4 Fichier refusé (rapport .txt) | attendu 400/415 | obtenu 500 en 5 ms | détail interne : non | processus : actif
+        réponse : {"success":false,"error":"Only PDF/DOC files are allowed"}
+ECHEC | S5 Base de données indisponible | voir F-06 : HTTP 500 après 30,0 s, détail interne exposé
+
+Complément | identifiants incorrects | attendu 401 | obtenu 500 | réponse : {"success":false,"error":"Invalid email or password"}
+
+F-05 : 2/6 scénarios correctement traités (33.3 %) — seuil du contrat : 100 %
+
+JSON :
+{
+  "execution": "5635236",
+  "api": "http://localhost:3000",
+  "score": "2/6",
+  "pourcentage": 33.3,
+  "scenarios": [
+    {
+      "id": "S6",
+      "label": "Messagerie indisponible (inscription)",
+      "attendu": "201",
+      "obtenu": 201,
+      "ms": 501,
+      "fuite_detail_interne": false,
+      "processus_actif": true,
+      "verdict": "OK",
+      "reponse": "{\"success\":true,\"message\":\"University supervisor registered successfully. Please check your email to verify your account.\",\"data\":{\"userId\":\"6b12ab63e3f8c0b656933800\",\"email\":\"f05.uni.5635236@example.com\",\"role\":\"UniSupervisor\"}}"
+    },
+    {
+      "id": "S1",
+      "label": "Entrée invalide (e-mail mal formé)",
+      "attendu": "400",
+      "obtenu": 400,
+      "ms": 1,
+      "fuite_detail_interne": false,
+      "processus_actif": true,
+      "verdict": "OK",
+      "reponse": "{\"message\":\"Validation failed\",\"details\":[\"Please provide a valid email address\"]}"
+    },
+    {
+      "id": "S2",
+      "label": "Identifiant mal formé (tâche)",
+      "attendu": "400/404",
+      "obtenu": 500,
+      "ms": 4,
+      "fuite_detail_interne": true,
+      "processus_actif": true,
+      "verdict": "ECHEC",
+      "reponse": "{\"message\":\"Cast to ObjectId failed for value \\\"identifiant-invalide\\\" (type string) at path \\\"_id\\\" for model \\\"Task\\\"\"}"
+    },
+    {
+      "id": "S3",
+      "label": "Doublon (inscription avec un e-mail existant)",
+      "attendu": "409",
+      "obtenu": 500,
+      "ms": 2,
+      "fuite_detail_interne": false,
+      "processus_actif": true,
+      "verdict": "ECHEC",
+      "reponse": "{\"success\":false,\"error\":\"User already exists with this email or phone number\"}"
+    },
+    {
+      "id": "S4",
+      "label": "Fichier refusé (rapport .txt)",
+      "attendu": "400/415",
+      "obtenu": 500,
+      "ms": 5,
+      "fuite_detail_interne": false,
+      "processus_actif": true,
+      "verdict": "ECHEC",
+      "reponse": "{\"success\":false,\"error\":\"Only PDF/DOC files are allowed\"}"
+    },
+    {
+      "id": "S5",
+      "label": "Base de données indisponible",
+      "attendu": "503",
+      "obtenu": 500,
+      "ms": 30010,
+      "fuite_detail_interne": true,
+      "processus_actif": true,
+      "verdict": "ECHEC",
+      "reponse": "voir F-06_v0.txt"
+    }
+  ],
+  "complement_identifiants_incorrects": {
+    "attendu": 401,
+    "obtenu": 500
+  }
+}

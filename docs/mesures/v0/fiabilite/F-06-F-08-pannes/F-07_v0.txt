@@ -1,0 +1,4 @@
+F-07 v0 : rétablissement en 0.7 s (seuil : 30 s)
+F-07 v0 essai 1 : 0.6 s
+F-07 v0 essai 2 : 0.7 s
+F-07 v0 essai 3 : 0.7 s

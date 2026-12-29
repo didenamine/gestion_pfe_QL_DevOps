@@ -1,0 +1,78 @@
+[dotenv@17.2.2] injecting env (6) from .env -- tip: ⚙️  write to custom object with { processEnv: myObject }
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "PASSWORD_RESET_REQUESTED"
+[EventBus] Subscribed to "PASSWORD_RESET_REQUESTED"
+[EventBus] Subscribed to "EMAIL_VERIFICATION_REQUESTED"
+[EventBus] Subscribed to "EMAIL_VERIFICATION_REQUESTED"
+[Bootstrap] Observer pattern initialized
+Server is running on port 3000
+✅ Email server is ready to send messages
+[DB] connexion perdue
+DB connection error (tentative 1) : connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+[DB] connexion perdue
+DB connection error (tentative 2) : connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+[DB] connexion perdue
+DB connection error (tentative 3) : connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+[DB] connexion perdue
+DB connection error (tentative 4) : connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+[DB] connexion perdue
+DB connection error (tentative 5) : connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+[DB] connexion perdue
+DB connection error (tentative 6) : connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+::1 - - [08/Dec/2026:17:25:12 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+Connected to DB: localhost (tentative 7)
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/gestion_pfe_QL_DevOps/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/gestion_pfe_QL_DevOps/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [08/Dec/2026:17:25:17 +0000] "POST /api/auth/login HTTP/1.1" 500 53 "-" "curl/8.7.1"
+[DB] connexion perdue
+::1 - - [08/Dec/2026:17:25:55 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [08/Dec/2026:17:25:59 +0000] "GET /health HTTP/1.1" 503 45 "-" "curl/8.7.1"
+[DB] connexion rétablie
+[DB] connexion perdue
+::1 - - [08/Dec/2026:17:28:51 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [08/Dec/2026:17:28:52 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [08/Dec/2026:17:28:53 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [08/Dec/2026:17:28:54 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [08/Dec/2026:17:28:55 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+[DB] connexion rétablie
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/gestion_pfe_QL_DevOps/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/gestion_pfe_QL_DevOps/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [08/Dec/2026:17:28:56 +0000] "POST /api/auth/login HTTP/1.1" 500 53 "-" "curl/8.7.1"
+[DB] connexion perdue
+::1 - - [08/Dec/2026:17:29:03 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [08/Dec/2026:17:29:04 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [08/Dec/2026:17:29:05 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [08/Dec/2026:17:29:06 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [08/Dec/2026:17:29:07 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+[DB] connexion rétablie
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/gestion_pfe_QL_DevOps/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/gestion_pfe_QL_DevOps/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [08/Dec/2026:17:29:08 +0000] "POST /api/auth/login HTTP/1.1" 500 53 "-" "curl/8.7.1"
+[DB] connexion perdue
+::1 - - [08/Dec/2026:17:29:14 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [08/Dec/2026:17:29:15 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [08/Dec/2026:17:29:16 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [08/Dec/2026:17:29:17 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+::1 - - [08/Dec/2026:17:29:18 +0000] "POST /api/auth/login HTTP/1.1" 503 85 "-" "curl/8.7.1"
+[DB] connexion rétablie
+Error: Invalid email or password
+    at Module.login (file:///Users/didenamine/Desktop/DevOpsQL/gestion_pfe_QL_DevOps/src/modules/Authentication/services/auth.service.js:335:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///Users/didenamine/Desktop/DevOpsQL/gestion_pfe_QL_DevOps/src/modules/Authentication/controllers/auth.controller.js:91:20) {
+  status: 401
+}
+::1 - - [08/Dec/2026:17:29:20 +0000] "POST /api/auth/login HTTP/1.1" 500 53 "-" "curl/8.7.1"

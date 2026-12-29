@@ -1,0 +1,34 @@
+== Déploiement de e719cc3 (version précédente : 430b762)
+ Image gestion-pfe-api:e719cc3 Building 
+ Image gestion-pfe-api:e719cc3 Built 
+ Container gestion-pfe-staging-mongo-1 Running 
+ Container gestion-pfe-staging-api-1 Recreate 
+ Container gestion-pfe-staging-api-1 Recreated 
+ Container gestion-pfe-staging-mongo-1 Waiting 
+ Container gestion-pfe-staging-mongo-1 Healthy 
+ Container gestion-pfe-staging-api-1 Starting 
+ Container gestion-pfe-staging-api-1 Started 
+ Container gestion-pfe-staging-api-1 Waiting 
+ Container gestion-pfe-staging-mongo-1 Waiting 
+ Container gestion-pfe-staging-mongo-1 Healthy 
+ Container gestion-pfe-staging-api-1 Healthy 
+OK    | /health, base connectée | HTTP 200
+ECHEC | connexion avec des identifiants incorrects | attendu 401, obtenu 500 | {"success":false,"error":"Invalid email or password"}
+ECHEC | route protégée sans jeton | attendu 401, obtenu 500 | {"success":false,"error":"Access token is required"}
+F-09 : 1/3 vérifications réussies
+ Container gestion-pfe-staging-mongo-1 Running 
+ Container gestion-pfe-staging-api-1 Recreate 
+ Container gestion-pfe-staging-api-1 Recreated 
+ Container gestion-pfe-staging-mongo-1 Waiting 
+ Container gestion-pfe-staging-mongo-1 Healthy 
+ Container gestion-pfe-staging-api-1 Starting 
+ Container gestion-pfe-staging-api-1 Started 
+ Container gestion-pfe-staging-api-1 Waiting 
+ Container gestion-pfe-staging-mongo-1 Waiting 
+ Container gestion-pfe-staging-mongo-1 Healthy 
+ Container gestion-pfe-staging-api-1 Healthy 
+OK    | /health, base connectée | HTTP 200
+OK    | connexion avec des identifiants incorrects | HTTP 401
+OK    | route protégée sans jeton | HTTP 401
+F-09 : 3/3 vérifications réussies
+== Échec : retour à 430b762

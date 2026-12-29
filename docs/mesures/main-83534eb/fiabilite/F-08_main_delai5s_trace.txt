@@ -1,0 +1,2 @@
+0.1 s : {"success":false,"error":"Service temporairement indisponible, veuillez réessayer."}
+5.2 s : {"success":false,"error":"Invalid email or password"}

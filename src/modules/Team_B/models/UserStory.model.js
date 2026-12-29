@@ -182,22 +182,16 @@ function validatePostConditionFibonacci(savedUserStory) {
   }
 }
 
-UserStorySchema.pre("save", async function (next) {
-  try {
-    validateDueDateAfterStartDate(this.startDate, this.dueDate);
+UserStorySchema.pre("save", async function () {
+  validateDueDateAfterStartDate(this.startDate, this.dueDate);
 
-    validateFibonacciStoryPoints(this.storyPointEstimate);
+  validateFibonacciStoryPoints(this.storyPointEstimate);
 
-    await validateStoryWithinSprint(this);
+  await validateStoryWithinSprint(this);
 
-    await validateUniqueStoryNamePerSprint(this);
+  await validateUniqueStoryNamePerSprint(this);
 
-    validatePriority(this.priority);
-
-    next();
-  } catch (error) {
-    next(error);
-  }
+  validatePriority(this.priority);
 });
 
 UserStorySchema.statics.createWithOCL = async function (userStoryData) {

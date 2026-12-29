@@ -1,0 +1,39 @@
+non reproduit   | D1 Refus d'une validation de tâche
+        attendu : validatorStatus = "invalid" après le refus
+        observé : message renvoyé : "Task validation request updated" ; validatorStatus en base = "invalid"
+non reproduit   | D2 Suppression d'une tâche avec une demande de validation
+        attendu : tâche supprimée et 0 demande de validation restante
+        observé : message renvoyé : "Task deleted successfully" ; tâches restantes = 0 ; demandes de validation restantes = 0
+non reproduit   | D3 Création d'une réunion pour un étudiant inexistant
+        attendu : erreur 404 et aucune réunion créée
+        observé : réponse : code 404, "Student not found" ; réunions créées en base = 0
+
+Défauts confirmés par exécution : 0/3
+
+JSON :
+{
+  "base": "mongodb://localhost:27017/gestion_pfe_f05?replicaSet=rs0",
+  "defauts": [
+    {
+      "id": "D1",
+      "label": "Refus d'une validation de tâche",
+      "attendu": "validatorStatus = \"invalid\" après le refus",
+      "observe": "message renvoyé : \"Task validation request updated\" ; validatorStatus en base = \"invalid\"",
+      "defaut_confirme": false
+    },
+    {
+      "id": "D2",
+      "label": "Suppression d'une tâche avec une demande de validation",
+      "attendu": "tâche supprimée et 0 demande de validation restante",
+      "observe": "message renvoyé : \"Task deleted successfully\" ; tâches restantes = 0 ; demandes de validation restantes = 0",
+      "defaut_confirme": false
+    },
+    {
+      "id": "D3",
+      "label": "Création d'une réunion pour un étudiant inexistant",
+      "attendu": "erreur 404 et aucune réunion créée",
+      "observe": "réponse : code 404, \"Student not found\" ; réunions créées en base = 0",
+      "defaut_confirme": false
+    }
+  ]
+}
