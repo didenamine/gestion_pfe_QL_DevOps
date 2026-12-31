@@ -1,6 +1,6 @@
 ref=v1-final
-commit=7f5a2e9a50bd23945c11e73e24527cce6d3aa74d
-outillage=62613c4d49b1bfd409272a99969a427a5aace492
-date_mesure=2026-12-29T23:26:29Z
+commit=37a635fd5449136df0e400545a382ed75cab74cc
+outillage=9199aae1d7fd12f859e02c733c82fad582af2bf2
+date_mesure=2026-12-31T17:56:14Z
 node=v22.22.0
 docker=Docker version 29.8.2, build 7fc2dff

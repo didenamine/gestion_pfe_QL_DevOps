@@ -1,12 +1,12 @@
 {
-  "commit": "7f5a2e9a50bd23945c11e73e24527cce6d3aa74d",
-  "naive_bytes": 1816915056,
-  "naive_mb": 1732.7,
-  "naive_build_s": 16,
-  "multistage_bytes": 296531047,
-  "multistage_mb": 282.8,
-  "multistage_build_s": 10,
-  "size_mb": 282.8,
+  "commit": "37a635fd5449136df0e400545a382ed75cab74cc",
+  "naive_bytes": 1815556915,
+  "naive_mb": 1731.4,
+  "naive_build_s": 9,
+  "multistage_bytes": 302410672,
+  "multistage_mb": 288.4,
+  "multistage_build_s": 128,
+  "size_mb": 288.4,
   "utilisateur": "node",
   "stockage": "overlayfs linux/aarch64"
 }
