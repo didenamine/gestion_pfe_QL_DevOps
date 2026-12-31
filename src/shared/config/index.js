@@ -4,7 +4,12 @@ dotenv.config();
 
 export const NODE_ENV = process.env.NODE_ENV;
 export const PORT = process.env.PORT;
-export const MONGO_URI = process.env.MONGO_URI;
+// MONGODB_URI : nom injecté par l'intégration MongoDB Atlas de Vercel.
+export const MONGO_URI = process.env.MONGO_URI || process.env.MONGODB_URI;
+// Facultatif : nom de la base, si l'adresse de connexion n'en contient pas (cas d'Atlas).
+export const DB_NAME = process.env.DB_NAME || undefined;
+// Nombre de proxys devant l'API. Sans lui, la limite de connexion compterait tous les clients ensemble.
+export const TRUST_PROXY = Number(process.env.TRUST_PROXY) || 0;
 export const BCRYPT_SALT_ROUNDS = process.env.BCRYPT_SALT_ROUNDS;
 export const JWT_SECRET = process.env.JWT_SECRET;
 export const JWT_ACCESS_EXPIRES_IN = process.env.JWT_ACCESS_EXPIRES_IN;

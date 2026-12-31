@@ -425,6 +425,24 @@ Chaque deploiement est enregistre dans l'environnement GitHub `staging`, lu par
 `infra/scripts/dora.mjs`. Le runner est detruit a la fin : ce staging verifie la
 livraison, mais ne reste pas en ligne.
 
+### Staging en ligne (Vercel)
+
+Si la variable de depot `VERCEL_URL` existe, le CD deploie ensuite la meme image sur Vercel,
+relance le test de fumee sur l'adresse publique et revient a la version precedente en cas
+d'echec. Sans cette variable, l'etape est sautee.
+
+| Ou | Nom | Valeur |
+|---|---|---|
+| GitHub, variables | `VERCEL_URL`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | adresse publique (sans `/` final) et identifiants du projet |
+| GitHub, secrets | `VERCEL_TOKEN` | jeton cree dans le compte Vercel |
+| Vercel | `MONGODB_URI` | ajoutee par l'integration MongoDB Atlas |
+| Vercel | `JWT_SECRET` | valeur aleatoire (`openssl rand -hex 32`) |
+| Vercel | `PORT=3000`, `DB_NAME=gestion_pfe`, `TRUST_PROXY=1`, `NODE_ENV=production` | reglages |
+| Vercel | `JWT_ACCESS_EXPIRES_IN`, `JWT_REFRESH_EXPIRES_IN`, `BCRYPT_SALT_ROUNDS`, `CORS_ORIGIN` | comme dans `.env.example` |
+
+Limites : les fichiers deposes dans `uploads/` ne sont pas conserves, et la premiere requete
+apres une periode d'inactivite est plus lente.
+
 Aucun secret n'est stocke dans le depot. GHCR utilise le jeton temporaire du workflow,
 et `deploy.sh` cree un `JWT_SECRET` aleatoire.
 

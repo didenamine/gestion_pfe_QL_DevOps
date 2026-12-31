@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { MONGO_URI } from '../config/index.js';
+import { MONGO_URI, DB_NAME } from '../config/index.js';
 
 const RETRY_DELAY_MS = Number(process.env.DB_RETRY_DELAY_MS) || 2000;
 const SERVER_SELECTION_TIMEOUT_MS = Number(process.env.DB_SERVER_SELECTION_TIMEOUT_MS) || 5000;
@@ -20,6 +20,7 @@ export const connectDB = async () => {
         try {
             const conn = await mongoose.connect(MONGO_URI, {
                 serverSelectionTimeoutMS: SERVER_SELECTION_TIMEOUT_MS,
+                dbName: DB_NAME,
             });
             console.log(`Connected to DB: ${conn.connection.host} (tentative ${attempt})`);
             return conn;
