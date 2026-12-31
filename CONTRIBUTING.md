@@ -10,6 +10,7 @@ Un nouveau développeur doit comprendre ces règles en dix minutes.
 - `demo/<sujet>` : démonstration d'un pipeline rouge. Jamais fusionnée.
 
 Les tags `v0-baseline` et `v1-final` sont annotés et ne sont jamais déplacés.
+Exception du 31/12/2026 : `v1-final` a été reposé une dernière fois sur la version finale de `main`, puis les mesures v1 rejouées.
 
 ## Commits (Conventional Commits)
 

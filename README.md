@@ -377,6 +377,7 @@ decrite par `compose.yaml` et attend que tout soit sain. Avec `--no-start`, il
 prepare seulement `.env`.
 
 - **`/health`** : 200 et `"db":"up"` si MongoDB repond, 503 et `"db":"down"` sinon.
+  Avec `APP_VERSION`, la reponse contient aussi la version deployee.
 - **MongoDB** tourne en replica set `rs0` a un noeud, initialise par le
   healthcheck, car l'inscription utilise des transactions. Il n'est publie que sur
   `127.0.0.1` et n'a pas d'authentification : usage local uniquement.
