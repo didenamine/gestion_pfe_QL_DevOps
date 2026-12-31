@@ -1,5 +1,6 @@
 # Orchestrateur du pipeline (M1) : déclencheurs, enchaînement des étapes et verrou final.
-# Les étapes vivent dans ci.yml (M2), qui appelle security.yml (M4) et sonar.yml (M1).
+# Les étapes vivent dans ci.yml (M2), qui appelle security.yml (M4) et sonar.yml (M1),
+# puis image.yml (M3) et image-scan.yml (M4).
 name: Pipeline
 
 on:
@@ -49,4 +50,3 @@ jobs:
           for result in $RESULTS; do
             [ "$result" = "success" ] || { echo "Fusion bloquée : une étape a échoué, a été sautée ou annulée ($result). Voir le job en échec, ou le tableau de CI / Quality Gate." >&2; exit 1; }
           done
-

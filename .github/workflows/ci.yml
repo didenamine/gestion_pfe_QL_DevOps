@@ -8,15 +8,16 @@ permissions:
   contents: read
 
 jobs:
-  build-test:
+  build:
+    name: Build et packaging
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Installation des dépendances
@@ -28,6 +29,33 @@ jobs:
           JWT_SECRET: build-check
         run: node --input-type=module -e "await import('./src/app.js'); console.log('application chargée'); process.exit(0)"
 
+      - name: Assembler l'artefact de build
+        run: |
+          mkdir -p dist
+          tar -czf "dist/gestion-pfe-${GITHUB_SHA::7}.tar.gz" package.json package-lock.json server.js src
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: build-artifact
+          path: dist/
+          if-no-files-found: error
+
+  lint:
+    name: Lint ESLint
+    needs: [build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installation des dépendances
+        run: npm ci
+
       - name: Lint
         run: npm run lint
 
@@ -35,16 +63,29 @@ jobs:
         if: always()
         run: npm run lint:report
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: report-eslint
           path: reports/eslint.json
 
-      - name: Tests automatisés
-        run: npm test
+  unit-tests:
+    name: Tests unitaires et de sécurité
+    needs: [build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
 
-      - name: Couverture et rapport JUnit des tests unitaires
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installation des dépendances
+        run: npm ci
+
+      - name: Tests unitaires, couverture et rapport JUnit
         shell: bash
         run: |
           set -euo pipefail
@@ -56,13 +97,16 @@ jobs:
         run: |
           { echo '### Tests unitaires et couverture'; echo '```'; tail -n 45 reports/unit-console.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: coverage-unit
           path: |
             coverage/unit/lcov.info
             reports/unit-junit.xml
+
+      - name: Tests de sécurité
+        run: npm run test:security
 
       - name: Couverture de src/states (seuil 100 %)
         run: npm run test:coverage
@@ -72,16 +116,18 @@ jobs:
     uses: ./.github/workflows/security.yml
 
   integration:
+    name: Tests d'intégration (MongoDB)
+    needs: [build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       MONGO_IMAGE: mongo@sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Installation des dépendances
@@ -120,7 +166,7 @@ jobs:
         if: failure()
         run: docker logs mongo --tail 50
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: coverage-integration
@@ -130,21 +176,21 @@ jobs:
 
   sonar:
     name: Analyse SonarQube
-    needs: [build-test, integration]
+    needs: [unit-tests, integration]
     uses: ./.github/workflows/sonar.yml
 
   quality-gate:
     name: Quality Gate
-    needs: [build-test, integration, sonar, security]
+    needs: [build, lint, unit-tests, integration, sonar, security]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
 
       - name: Vérifier que toutes les étapes amont ont réussi
         env:
@@ -160,7 +206,7 @@ jobs:
             fi
           done
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: report-*
           merge-multiple: true
@@ -181,10 +227,14 @@ jobs:
         run: npm run quality-gate
 
   staging:
+    name: Staging éphémère (déploiement et test de fumée)
+    needs: [build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      COMPOSE_FILE: docker-compose.yml
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Déploiement et test de fumée
         run: scripts/deploy.sh
@@ -194,4 +244,3 @@ jobs:
         run: docker compose logs --tail 100
         env:
           ENV_FILE: .env.example
-          COMPOSE_FILE: docker-compose.yml
