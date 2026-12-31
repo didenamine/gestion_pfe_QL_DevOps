@@ -1,6 +1,6 @@
 # Image de production, en deux étapes : les dépendances sont installées dans « build »,
 # et seul le résultat est copié dans « runtime ».
-FROM node:22.22.0-alpine@sha256:e4bf2a82ad0a4037d28035ae71529873c069b13eb0455466ae0bc13363826e34 AS base
+FROM node:22.24.0-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS base
 ENV NODE_ENV=production
 WORKDIR /app
 
@@ -13,6 +13,9 @@ RUN npm ci --omit=dev --no-audit --no-fund
 
 # ---------- Étape 2 : exécution ----------
 FROM base AS runtime
+# L'API se lance avec node : npm est inutile ici, et ses dépendances embarquées (tar, cross-spawn)
+# ont des vulnérabilités signalées par Trivy.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=build /app/node_modules ./node_modules
 COPY package.json server.js ./
 COPY src ./src

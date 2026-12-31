@@ -26,19 +26,27 @@ jobs:
     needs: [ci]
     uses: ./.github/workflows/image.yml
 
+  image-scan:
+    name: Scan
+    needs: [image]
+    uses: ./.github/workflows/image-scan.yml
+
   # Check exigé par la règle protect-main : ne pas le renommer, sinon plus aucune fusion n'est possible.
   # Les seuils sont appliqués par « CI / Quality Gate » ; ce verrou exige en plus que toutes les étapes
-  # soient réussies, staging compris. Une étape sautée ou annulée ne passe pas pour verte.
+  # soient réussies, scan compris. Une étape sautée ou annulée ne passe pas pour verte.
   quality-gate:
     name: Quality Gate
-    needs: [ci]
+    needs: [ci, image, image-scan]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Vérifier que toute la CI a réussi
         env:
-          RESULT: ${{ needs.ci.result }}
+          RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
-          echo "Résultat de la CI : $RESULT"
-          [ "$RESULT" = success ] || { echo "Fusion bloquée : voir le job en échec, ou le tableau de CI / Quality Gate" >&2; exit 1; }
+          echo "Résultats : $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = "success" ] || { echo "Fusion bloquée : une étape a échoué, a été sautée ou annulée ($result). Voir le job en échec, ou le tableau de CI / Quality Gate." >&2; exit 1; }
+          done
+
