@@ -340,8 +340,8 @@ scripts/sonar_gate.sh
 
 ## Quality Gate
 
-Les seuils sont definis dans `docs/quality-gate.json` (reference prevue :
-`docs/contrat-qualite.md`) et appliques par `infra/scripts/quality-gate.mjs`.
+Les seuils sont definis dans `docs/quality-gate.json` (reference :
+[docs/contrat-qualite.md](docs/contrat-qualite.md)) et appliques par `infra/scripts/quality-gate.mjs`.
 Le gate est fail-closed : une mesure absente fait echouer la regle.
 
 ```bash
@@ -359,8 +359,7 @@ npm run quality-gate
 Le script attend dans `reports/` les fichiers `sonar-metrics.json`,
 `eslint.json` et `npm-audit.json` (et `image.json` si une mesure de taille
 d'image est fournie). Les seuils QG-01 et QG-02 sont cales sur les valeurs
-mesurees en v1 ; le contrat de qualite `docs/contrat-qualite.md` reste a
-fournir par l'equipe Qualite pour alignement.
+mesurees en v1. Changer un seuil passe par une pull request qui le justifie.
 
 ## Docker Compose (Application Et MongoDB)
 

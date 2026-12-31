@@ -1,0 +1,77 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.27kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22.22.0-alpine@sha256:e4bf2a82ad0a4037d28035ae71529873c069b13eb0455466ae0bc13363826e34
+#2 ...
+
+#3 [auth] library/node:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22.22.0-alpine@sha256:e4bf2a82ad0a4037d28035ae71529873c069b13eb0455466ae0bc13363826e34
+#2 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 347B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 8.48kB done
+#5 DONE 0.0s
+
+#6 [base 1/2] FROM docker.io/library/node:22.22.0-alpine@sha256:e4bf2a82ad0a4037d28035ae71529873c069b13eb0455466ae0bc13363826e34
+#6 resolve docker.io/library/node:22.22.0-alpine@sha256:e4bf2a82ad0a4037d28035ae71529873c069b13eb0455466ae0bc13363826e34 done
+#6 extracting sha256:d8ad8cd72600f46cc068e16c39046ebc76526e41051f43a8c249884b200936c0 0.1s done
+#6 extracting sha256:2088de1f599b117d4fd7d0109d786f2f3c2a8e74b063a11730c106ea3c795cb6
+#6 extracting sha256:2088de1f599b117d4fd7d0109d786f2f3c2a8e74b063a11730c106ea3c795cb6 0.6s done
+#6 DONE 0.7s
+
+#6 [base 1/2] FROM docker.io/library/node:22.22.0-alpine@sha256:e4bf2a82ad0a4037d28035ae71529873c069b13eb0455466ae0bc13363826e34
+#6 extracting sha256:3691184ba0a570957c383fb80dd573d665b8d320f9e4a8168e6dd18c5e702c0c 0.0s done
+#6 extracting sha256:6558f33bb3b6e9c80d4c77bec5c801380ee995c9c4a2ac331712725f5e7b5509 done
+#6 DONE 0.7s
+
+#7 [base 2/2] WORKDIR /app
+#7 DONE 0.3s
+
+#8 [build 1/2] COPY package.json package-lock.json ./
+#8 DONE 0.0s
+
+#9 [build 2/2] RUN npm ci --omit=dev --no-audit --no-fund
+#9 3.926 npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#9 5.933 
+#9 5.933 added 176 packages in 6s
+#9 5.934 npm notice
+#9 5.934 npm notice New major version of npm available! 10.9.4 -> 12.2.3
+#9 5.934 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#9 5.934 npm notice To update run: npm install -g npm@12.2.3
+#9 5.934 npm notice
+#9 DONE 6.1s
+
+#10 [runtime 1/4] COPY --from=build /app/node_modules ./node_modules
+#10 DONE 0.3s
+
+#11 [runtime 2/4] COPY package.json server.js ./
+#11 DONE 0.0s
+
+#12 [runtime 3/4] COPY src ./src
+#12 DONE 0.0s
+
+#13 [runtime 4/4] RUN mkdir -p uploads/reports && chown -R node:node uploads
+#13 DONE 0.1s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 1.0s done
+#14 exporting manifest sha256:73eb21c7508b8ef16ea9411a209f4b1f097b3bb5fdf878f22016c846aa98d592 done
+#14 exporting config sha256:acf0e1342cdb7d1fa899f1f01275473646a4218d8adcf0173f77fe5f9660950d done
+#14 exporting attestation manifest sha256:4b9ca0cf50c28e62ec63a5b4e77686c04fdbc7c75389ae2ee07a4edbf7d92105 done
+#14 exporting manifest list sha256:f932e20e31bff05b8cea133d3a762487d421108beae730ed78888e2062304681 done
+#14 naming to docker.io/library/gestion-pfe-measure:multistage done
+#14 unpacking to docker.io/library/gestion-pfe-measure:multistage
+#14 unpacking to docker.io/library/gestion-pfe-measure:multistage 0.3s done
+#14 DONE 1.3s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/x4d0dbcdirl16eqwj11cc0wv7
