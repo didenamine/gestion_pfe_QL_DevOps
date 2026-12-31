@@ -1,11 +1,11 @@
 {
-  "ncloc": 7927,
+  "ncloc": 7934,
   "files": 104,
   "bugs": 0,
   "vulnerabilities": 0,
   "code_smells": 0,
   "security_hotspots": 0,
-  "coverage": 53.3,
+  "coverage": 53.4,
   "duplicated_lines_density": 3.4,
   "sqale_index": 0,
   "reliability_rating": 1,

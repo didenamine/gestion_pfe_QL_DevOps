@@ -1,4 +1,4 @@
-[dotenv@17.2.2] injecting env (0) from .env -- tip: 📡 version env with Radar: https://dotenvx.com/radar
+[dotenv@17.2.2] injecting env (0) from .env -- tip: ⚙️  enable debug logging with { debug: true }
 [EventBus] Subscribed to "USER_REGISTERED"
 [EventBus] Subscribed to "USER_REGISTERED"
 [EventBus] Subscribed to "USER_REGISTERED"
@@ -7,56 +7,56 @@
 [EventBus] Subscribed to "EMAIL_VERIFICATION_REQUESTED"
 [EventBus] Subscribed to "EMAIL_VERIFICATION_REQUESTED"
 [Bootstrap] Observer pattern initialized
-127.0.0.1 - - [29/Dec/2026:23:26:34 +0000] "GET /health HTTP/1.1" 200 36 "-" "node"
-✔ GET /health : l'application répond 200 quand MongoDB est connecté (261.170208ms)
-127.0.0.1 - - [29/Dec/2026:23:26:34 +0000] "GET /docs/ HTTP/1.1" 200 3060 "-" "node"
-✔ GET /docs/ : la documentation Swagger est servie (5.809ms)
-127.0.0.1 - - [29/Dec/2026:23:26:34 +0000] "POST /api/auth/login HTTP/1.1" 400 86 "-" "node"
-✔ POST /api/auth/login avec un corps vide : 400 et détail de validation (10.581333ms)
+127.0.0.1 - - [31/Dec/2026:17:56:17 +0000] "GET /health HTTP/1.1" 200 36 "-" "node"
+✔ GET /health : l'application répond 200 quand MongoDB est connecté (249.466ms)
+127.0.0.1 - - [31/Dec/2026:17:56:17 +0000] "GET /docs/ HTTP/1.1" 200 3060 "-" "node"
+✔ GET /docs/ : la documentation Swagger est servie (5.892125ms)
+127.0.0.1 - - [31/Dec/2026:17:56:17 +0000] "POST /api/auth/login HTTP/1.1" 400 86 "-" "node"
+✔ POST /api/auth/login avec un corps vide : 400 et détail de validation (7.730334ms)
 Error: Access token is required
-    at authenticateToken (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/shared/middlewares/auth.middleware.js:13:21)
-    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
-    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:157:13)
-    at Route.dispatch (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:117:3)
-    at handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:435:11)
-    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
-    at /private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:295:15
-    at processParams (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:582:12)
-    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:291:5)
-    at Function.handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:186:3) {
+    at authenticateToken (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/src/shared/middlewares/auth.middleware.js:13:21)
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/lib/layer.js:152:17)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/lib/route.js:117:3)
+    at handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/lib/layer.js:152:17)
+    at /private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/index.js:295:15
+    at processParams (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/index.js:582:12)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/index.js:291:5)
+    at Function.handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/index.js:186:3) {
   status: 401
 }
-127.0.0.1 - - [29/Dec/2026:23:26:34 +0000] "GET /api/project HTTP/1.1" 401 52 "-" "node"
-✔ GET /api/project sans jeton : 401 (et non 500) (5.343416ms)
+127.0.0.1 - - [31/Dec/2026:17:56:17 +0000] "GET /api/project HTTP/1.1" 401 52 "-" "node"
+✔ GET /api/project sans jeton : 401 (et non 500) (2.710666ms)
 Error: Invalid or expired access token
-    at authenticateToken (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/shared/middlewares/auth.middleware.js:30:21)
-    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
-    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:157:13)
-    at Route.dispatch (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:117:3)
-    at handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:435:11)
-    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
-    at /private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:295:15
-    at processParams (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:582:12)
-    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:291:5)
-    at Function.handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:186:3) {
+    at authenticateToken (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/src/shared/middlewares/auth.middleware.js:30:21)
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/lib/layer.js:152:17)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/lib/route.js:117:3)
+    at handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/lib/layer.js:152:17)
+    at /private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/index.js:295:15
+    at processParams (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/index.js:582:12)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/index.js:291:5)
+    at Function.handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.t9tTmrCm8m/wt/node_modules/router/index.js:186:3) {
   status: 401
 }
-127.0.0.1 - - [29/Dec/2026:23:26:34 +0000] "GET /api/project HTTP/1.1" 401 59 "-" "node"
-✔ GET /api/project avec un jeton invalide : 401 (et non 500) (2.383833ms)
+127.0.0.1 - - [31/Dec/2026:17:56:17 +0000] "GET /api/project HTTP/1.1" 401 59 "-" "node"
+✔ GET /api/project avec un jeton invalide : 401 (et non 500) (1.620958ms)
 [DB] connexion perdue
-✔ createTask : la tâche est créée et rattachée à la user story (182.306792ms)
-✔ createTask : aucune tâche ne reste si le rattachement échoue (9.405333ms)
-✔ createTask : codes 404 et 409 conservés (11.596291ms)
-✔ createTask : 10 créations simultanées sur la même user story réussissent (99.633125ms)
-✔ deleteTask : supprime la tâche, ses demandes et la référence (14.634292ms)
-✔ deleteTask : rien n'est supprimé si une écriture suivante échoue (12.351583ms)
-✔ deleteTask : code 404 conservé (4.870208ms)
-✔ validateTaskStatus : statut, historique et demande mis à jour ensemble (25.710959ms)
-✔ validateTaskStatus : rien n'est modifié si une écriture suivante échoue (18.021041ms)
-✔ validateTaskStatus : un refus est enregistré sans modifier la tâche (16.335958ms)
-✔ createMeeting : la réunion est créée et rattachée à l'étudiant (15.091708ms)
-✔ createMeeting : aucune réunion ne reste si le rattachement échoue (10.655958ms)
-✔ createMeeting : étudiant inexistant, code 404 et aucune réunion (11.018ms)
+✔ createTask : la tâche est créée et rattachée à la user story (176.321125ms)
+✔ createTask : aucune tâche ne reste si le rattachement échoue (9.704ms)
+✔ createTask : codes 404 et 409 conservés (10.572667ms)
+✔ createTask : 10 créations simultanées sur la même user story réussissent (126.82975ms)
+✔ deleteTask : supprime la tâche, ses demandes et la référence (14.343166ms)
+✔ deleteTask : rien n'est supprimé si une écriture suivante échoue (10.640209ms)
+✔ deleteTask : code 404 conservé (4.898833ms)
+✔ validateTaskStatus : statut, historique et demande mis à jour ensemble (24.052417ms)
+✔ validateTaskStatus : rien n'est modifié si une écriture suivante échoue (18.807208ms)
+✔ validateTaskStatus : un refus est enregistré sans modifier la tâche (14.847291ms)
+✔ createMeeting : la réunion est créée et rattachée à l'étudiant (16.220541ms)
+✔ createMeeting : aucune réunion ne reste si le rattachement échoue (10.713583ms)
+✔ createMeeting : étudiant inexistant, code 404 et aucune réunion (9.083333ms)
 ℹ tests 18
 ℹ suites 0
 ℹ pass 18
@@ -64,13 +64,13 @@ Error: Invalid or expired access token
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 578.318542
+ℹ duration_ms 583.609042
 ℹ start of coverage report
 ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ file                             | line % | branch % | funcs % | uncovered lines
 ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ src                              |        |          |         | 
-ℹ  app.js                          | 100.00 |   100.00 |  100.00 | 
+ℹ  app.js                          | 100.00 |    50.00 |  100.00 | 
 ℹ  events                          |        |          |         | 
 ℹ   EventBus.js                    |  51.35 |   100.00 |   50.00 | 15-18 21-34
 ℹ   IEventObserver.js              |  42.86 |   100.00 |    0.00 | 3-6
@@ -187,15 +187,15 @@ Error: Invalid or expired access token
 ℹ     validation.validator.js      | 100.00 |   100.00 |  100.00 | 
 ℹ  shared                          |        |          |         | 
 ℹ   config                         |        |          |         | 
-ℹ    index.js                      | 100.00 |   100.00 |  100.00 | 
+ℹ    index.js                      | 100.00 |    50.00 |  100.00 | 
 ℹ    nodemailer.js                 |  82.14 |   100.00 |    0.00 | 21-25
 ℹ    swagger.js                    | 100.00 |   100.00 |  100.00 | 
 ℹ   db                             |        |          |         | 
-ℹ    db_config.js                  |  54.84 |   100.00 |   40.00 | 17-30
+ℹ    db_config.js                  |  53.13 |   100.00 |   40.00 | 17-31
 ℹ    transaction.js                | 100.00 |   100.00 |  100.00 | 
 ℹ   middlewares                    |        |          |         | 
 ℹ    auth.middleware.js            |  20.29 |    66.67 |   25.00 | 21-24 34-64 71-111 115-167 171-206
-ℹ    dbAvailability.middleware.js  |  87.50 |    40.00 |   75.00 | 17-18 25-26 35-36
+ℹ    dbAvailability.middleware.js  |  88.00 |    40.00 |   75.00 | 18-19 26-27 36-37
 ℹ    error.middleware.js           |  61.11 |    25.00 |   50.00 | 11-14 18-21 25-28 32-33
 ℹ    taskAccess.middleware.js      |  32.65 |   100.00 |    0.00 | 11-13 19-48
 ℹ    validate.js                   |  81.82 |    80.00 |  100.00 | 9-10
@@ -223,7 +223,7 @@ Error: Invalid or expired access token
 ℹ   api.int.js                     | 100.00 |   100.00 |  100.00 | 
 ℹ   transactions.int.js            | 100.00 |   100.00 |  100.00 | 
 ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-ℹ all files                        |  50.85 |    82.68 |   25.76 | 
+ℹ all files                        |  50.88 |    82.03 |   25.76 | 
 ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ end of coverage report
 code_sortie=0

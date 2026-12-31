@@ -1,7 +1,7 @@
 {
   "periode": {
     "since": "2026-12-04",
-    "until": "2026-12-29",
+    "until": "2026-12-31",
     "jour_de_fin": "inclus (UTC)"
   },
   "sources": {
@@ -33,7 +33,14 @@
       26,
       27,
       28,
-      29
+      29,
+      31,
+      32,
+      33,
+      34,
+      37,
+      39,
+      41
     ],
     "deploiements": [
       "GitHub (environnement staging)",
@@ -44,24 +51,24 @@
         "pipeline.yml",
         "ci.yml"
       ],
-      "executions_sur_main": 17
+      "executions_sur_main": 21
     }
   },
   "deployment_frequency": {
-    "count": 3,
-    "per_week": 0.8076923076923077,
-    "attempts": 4
+    "count": 10,
+    "per_week": 2.5,
+    "attempts": 11
   },
   "lead_time_for_changes_hours": {
-    "median": 0.19361111111111112,
+    "median": 0.22555555555555556,
     "max": 532.1497222222222,
-    "pr_count": 27,
+    "pr_count": 34,
     "definition": "premier commit de la PR -> fusion dans develop ou main (proxy, comme en v0)"
   },
   "change_failure_rate": {
-    "fixes": 5,
-    "total": 27,
-    "rate": 0.18518518518518517
+    "fixes": 6,
+    "total": 34,
+    "rate": 0.17647058823529413
   },
   "time_to_restore": {
     "incidents": 0,

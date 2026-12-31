@@ -26,3 +26,10 @@ pr	lead_time_h	titre
 27	0.19	ci(measure): mesurer l'image naïve et l'image multi-stage
 28	0.24	docs(docker): README Docker Compose et lignes M3 du tableau de bord
 29	127.26	perf(dmaic): optimisation et mesures de performance du backend
+31	15.90	ci(security): scan Trivy bloquant de l'image
+32	16.00	ci(pipeline): étapes nommées, artefact de build et résumé sans faux verdict
+33	16.01	ci(cd): publier l'image dans GHCR, déployer en staging et vérifier le retour arrière
+34	39.99	docs(mesures): mesures v1, tableau de bord et contrat de qualité
+37	0.45	ci(cd): staging en ligne sur Vercel
+39	0.15	docs(ia): compléter la section Membre 1
+41	0.10	fix(cd): vérifier que la nouvelle version répond en ligne avant de valider le déploiement

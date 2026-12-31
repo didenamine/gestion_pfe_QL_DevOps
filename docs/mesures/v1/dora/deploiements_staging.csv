@@ -3,3 +3,6 @@ date_utc,commit,duree_s,resultat,detail
 2026-12-22T14:15:10Z,430b762,14,succes,test de fumee reussi
 2026-12-22T14:15:25Z,e719cc3,19,echec,retour a 430b762 reussi
 2026-12-22T14:21:45Z,83534eb,17,succes,test de fumee reussi
+2026-12-31T17:03:07Z,6fb4db9,27,succes,staging en ligne (Vercel)
+2026-12-31T17:34:03Z,75712e5,35,succes,staging en ligne (Vercel)
+2026-12-31T18:02:08Z,37a635f,36,succes,staging en ligne (Vercel)
