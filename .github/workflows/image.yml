@@ -17,7 +17,7 @@ jobs:
     env:
       IMAGE_REF: gestion-pfe:ci
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Construire l'image multi-stage
         run: docker build -t "$IMAGE_REF" .
@@ -55,14 +55,14 @@ jobs:
         shell: bash
         run: set -o pipefail; docker save "$IMAGE_REF" | gzip > image.tar.gz
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: image-tar
           path: image.tar.gz
           retention-days: 3
           if-no-files-found: error
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: report-image
           path: reports/image.json
