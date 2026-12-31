@@ -227,7 +227,7 @@ jobs:
         run: npm run quality-gate
 
   staging:
-    name: Staging éphémère (déploiement et test de fumée)
+    name: Staging éphémère (déploiement et retour arrière)
     needs: [build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -238,6 +238,10 @@ jobs:
 
       - name: Déploiement et test de fumée
         run: scripts/deploy.sh
+
+      # Une image qui démarre mais répond mal doit être refusée et la version précédente remise.
+      - name: Vérifier le retour arrière avec une image volontairement défectueuse
+        run: infra/scripts/verify-rollback.sh
 
       - name: Journaux en cas d'échec
         if: failure()

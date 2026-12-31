@@ -29,7 +29,7 @@ services:
 
   api:
     build: .
-    image: gestion-pfe-api:${IMAGE_TAG:-local}
+    image: ${IMAGE_REF:-gestion-pfe-api:local}
     depends_on:
       mongo:
         condition: service_healthy
