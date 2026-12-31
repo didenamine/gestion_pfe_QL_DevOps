@@ -14,6 +14,13 @@ const gateScript = path.join(rootDir, "infra/scripts/quality-gate.mjs");
 const adapterScript = path.join(rootDir, "infra/scripts/sonar-metrics-adapter.mjs");
 const gateContract = path.join(rootDir, "docs/quality-gate.json");
 
+// Sans GITHUB_STEP_SUMMARY : ces verdicts « BLOQUÉ » de test ne doivent pas s'afficher dans le résumé du pipeline.
+const runGate = (reportsDir) => {
+  const env = { ...process.env };
+  delete env.GITHUB_STEP_SUMMARY;
+  return spawnSync(process.execPath, [gateScript, gateContract, reportsDir], { encoding: "utf8", env });
+};
+
 const rules = [
   { id: "QG-01", label: "Couverture", metric: "sonar.coverage", op: ">=", limit: 50 },
   { id: "QG-04", label: "Erreurs ESLint", metric: "eslint.errors", op: "<=", limit: 0 },
@@ -62,17 +69,17 @@ test("Quality Gate : le script retourne 0 si tous les seuils sont respectés, pu
       metadata: { vulnerabilities: { critical: 0, high: 2 } },
     }));
 
-    const passing = spawnSync(process.execPath, [gateScript, gateContract, reportsDir], { encoding: "utf8" });
+    const passing = runGate(reportsDir);
     assert.equal(passing.status, 0, passing.stderr);
 
     writeFileSync(path.join(reportsDir, "sonar-metrics.json"), JSON.stringify({
       coverage: 3, bugs: 0, vulnerabilities: 0,
     }));
-    const failingThreshold = spawnSync(process.execPath, [gateScript, gateContract, reportsDir], { encoding: "utf8" });
+    const failingThreshold = runGate(reportsDir);
     assert.equal(failingThreshold.status, 1);
 
     unlinkSync(path.join(reportsDir, "eslint.json"));
-    const missingMeasure = spawnSync(process.execPath, [gateScript, gateContract, reportsDir], { encoding: "utf8" });
+    const missingMeasure = runGate(reportsDir);
     assert.equal(missingMeasure.status, 1);
   } finally {
     rmSync(reportsDir, { recursive: true, force: true });
