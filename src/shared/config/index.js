@@ -3,6 +3,8 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 export const NODE_ENV = process.env.NODE_ENV;
+// Facultatif : version déployée, renvoyée par /health pour vérifier laquelle répond en ligne.
+export const APP_VERSION = process.env.APP_VERSION || undefined;
 export const PORT = process.env.PORT;
 // MONGODB_URI : nom injecté par l'intégration MongoDB Atlas de Vercel.
 export const MONGO_URI = process.env.MONGO_URI || process.env.MONGODB_URI;

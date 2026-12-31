@@ -132,7 +132,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/vercel" && cd "$RUNNER_TEMP/vercel"
-          echo "FROM $IMAGE_REF" > Dockerfile
+          printf 'FROM %s\nENV APP_VERSION=%s\n' "$IMAGE_REF" "$GITHUB_SHA" > Dockerfile
           echo '{ "framework": "container" }' > vercel.json
           url="$(npx --yes "$VERCEL_CLI" deploy --prod --skip-domain --yes --token "$VERCEL_TOKEN")"
           # Promotion explicite : après un retour arrière, Vercel n'attribue plus l'adresse publique tout seul.
@@ -142,6 +142,8 @@ jobs:
         id: fumee
         env:
           SMOKE_WAIT_S: 60
+          # L'adresse publique peut servir l'ancienne version quelques secondes après la promotion.
+          SMOKE_VERSION: ${{ github.sha }}
         run: scripts/smoke_test.sh "$VERCEL_URL_PUBLIQUE"
 
       # Seulement si la nouvelle version est en ligne et refusée : un déploiement raté ne remplace rien.
