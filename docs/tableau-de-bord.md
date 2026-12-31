@@ -11,17 +11,22 @@ Ne renseigner que des valeurs présentes dans un rapport de `docs/mesures/`.
 | (processus) | Délai de mise en production (lead time) | M1 | médiane 25,7 h [2] | médiane 0,19 h, max 532,1 h [5] | non fixée | Comparaison indicative : beaucoup de PR fusionnées en quelques minutes, 8 sur 27 au-delà de 24 h |
 | (processus) | Taux de déploiements problématiques | M1 | 21 % à 43 % (proxy) [2] | 18,5 % (proxy, 5 PR sur 27) [5] | non fixée | Les 5 PR corrigent des défauts déjà présents en v0, pas des pannes de déploiement |
 | (processus) | Temps de rétablissement | M1 | non mesurable [2] | non mesurable [5] | non fixée | Aucun échec du pipeline sur `main` (17 exécutions), donc aucun rétablissement à mesurer |
-| Fiabilité | Couverture de tests (SonarQube) | M2 | | | | |
-| Fiabilité | Nombre de tests (unitaires / intégration) | M2 | | | | |
-| Maintenabilité | Erreurs ESLint | M2 | | | | |
-| (processus) | Taille de l'image Docker (naïve → multi-stage) | M3 | 414,1 → 62,8 Mio (−84,8 %) [3] | | multi-stage < naïve | |
-| (processus) | Reconstruction sur poste vierge (réussie ?) | M3 | impossible (aucun Dockerfile ni Compose) | | réussie en une commande | |
-| Sécurité | Vulnérabilités critiques (npm audit) | M4 | | | | |
-| Sécurité | Secrets détectés dans l'historique (Gitleaks) | M4 | | | | |
-| Fiabilité | Smoke test après déploiement | M4 | | | | |
+| Fiabilité | Couverture de tests (SonarQube) | M2 | non mesurée par SonarQube ; 1,32 % avec c8 [7] | 53,3 % [4] | ≥ 50 % (règle QG-01) | Oui. Le contrat vise aussi 80 % sur le nouveau code, non mesuré |
+| Fiabilité | Nombre de tests (unitaires / intégration) | M2 | 6 / 0 [8] | 81 / 18, tous réussis [9] | ≥ 5 / ≥ 2 | Oui |
+| Maintenabilité | Erreurs ESLint | M2 | 20 [10] | 0 [11] | 0 (règle QG-04) | Oui |
+| (processus) | Taille de l'image Docker (naïve → multi-stage) | M3 | 414,1 → 62,8 Mio (−84,8 %) [3] | 1 732,7 → 282,8 Mio (−83,7 %) [6] | multi-stage < naïve | Oui. Stockages Docker différents : comparer les réductions, pas les Mio. Sur le runner GitHub, l'image finale fait 64,4 Mio [14] |
+| (processus) | Reconstruction sur poste vierge (réussie ?) | M3 | impossible (aucun Dockerfile ni Compose) | réussie, job Image en 45 s sur une machine neuve [14] | réussie en une commande | Oui |
+| Sécurité | Vulnérabilités critiques (npm audit) | M4 | 3 [12] | 0 [13] | 0 (règle QG-05) | Oui. Il restait 1 vulnérabilité haute et 4 modérées sur `v1-final`. L'image Docker n'était pas encore analysée |
+| Sécurité | Secrets détectés dans l'historique (Gitleaks) | M4 | 0 [12] | 0 non qualifié, 95 détections examinées [13] | 0 non qualifié | Oui. Les 95 détections sont des données de test ou de mesure (`docs/mesures/v0/devops/security/audit-secrets-v0.md`) |
+| Fiabilité | Smoke test après déploiement | M4 | absent | 3/3 [14] | 100 %, bloquant | Oui : un échec rend le pipeline rouge |
 
 Sources : [1] `docs/mesures/v0/devops/sonar/sonar-metrics.json` ; [2] `docs/mesures/v0/dora/DORA_v0.md` ; [3] `docs/mesures/v0/devops/image/image.json` ;
-[4] `docs/mesures/v1/devops/sonar/sonar-metrics.json` ; [5] `docs/mesures/v1/dora/DORA.md`.
+[4] `docs/mesures/v1/devops/sonar/sonar-metrics.json` ; [5] `docs/mesures/v1/dora/DORA.md` ;
+[6] `docs/mesures/v1/devops/image/image.json` ; [7] `docs/dmaic/control/control-log.md`, C5 ;
+[8] `docs/mesures/v0/fiabilite/F-03-tests/npm_test.txt` ; [9] `docs/mesures/v1/devops/tests/tests_unitaires.txt` et `tests_integration.txt` ;
+[10] `docs/audit-devops/eslint_v0.txt` ; [11] `docs/mesures/v1/devops/tests/eslint_resume.json` ;
+[12] `docs/mesures/v0/devops/security/resume_securite.json` ; [13] `docs/mesures/v1/devops/security/resume_securite.json`, mesurés le même jour (31/12/2026) ;
+[14] pipeline de `v1-final` : https://github.com/didenamine/gestion_pfe_QL_DevOps/actions/runs/52635326055.
 
 ## Point intermédiaire (M1) : `main` au commit 83534eb
 
@@ -59,4 +64,11 @@ Sources : `docs/mesures/v0/devops/image/image.json`, `docs/mesures/develop-d9376
 
 ## Lecture et analyse
 
-<!-- Pour chaque ligne : ce que révèle l'écart et, pour une cible non atteinte, pourquoi et ce qu'il aurait fallu. -->
+- **Ce qui progresse nettement** : les 23 bugs, les 20 erreurs ESLint et les 3 vulnérabilités critiques sont corrigés, et
+  le Quality Gate refuse leur retour.
+- **Ce qui reste fragile** : la couverture dépasse à peine le seuil de 50 %. Les services métier sont peu testés ; la
+  relever demande surtout des tests d'intégration.
+- **Ce qui ne se compare pas directement** : les indicateurs DORA viennent de deux périodes et de deux équipes
+  différentes, et les tailles d'image de deux stockages Docker. Seules les réductions en pourcentage se comparent.
+- **Ce que la mesure ne dit pas** : le temps de rétablissement reste inconnu, car le pipeline n'a jamais échoué sur `main`.
+  `v1-final` n'a été déployée que dans des environnements temporaires du pipeline.

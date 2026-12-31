@@ -1,0 +1,18 @@
+{
+  "commit": "5372e3d410a0b11da84d08ea04a1ec9ac25836fa",
+  "date_mesure": "2026-12-31T15:18:45.904Z",
+  "npm_audit_production": {
+    "info": 0,
+    "low": 0,
+    "moderate": 5,
+    "high": 8,
+    "critical": 3,
+    "total": 16
+  },
+  "gitleaks": {
+    "outil": "zricethezav/gitleaks:v8.21.2",
+    "commits_historique": 2,
+    "detections_brutes": 0,
+    "detections_non_qualifiees": 0
+  }
+}
