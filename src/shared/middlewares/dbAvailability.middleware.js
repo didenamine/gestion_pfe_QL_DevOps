@@ -1,4 +1,5 @@
 import { isDbConnected } from '../db/db_config.js';
+import { APP_VERSION } from '../config/index.js';
 
 const UNAVAILABLE = {
   success: false,
@@ -44,5 +45,6 @@ export const healthHandler = (req, res) => {
     status: up ? 'ok' : 'degraded',
     db: up ? 'up' : 'down',
     uptime: Math.round(process.uptime()),
+    version: APP_VERSION,
   });
 };
