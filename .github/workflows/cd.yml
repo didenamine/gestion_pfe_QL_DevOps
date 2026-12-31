@@ -1,5 +1,6 @@
 # Déploiement continu : publie dans GHCR l'image déjà testée et scannée, puis la déploie en staging.
 # Appelé par pipeline.yml sur main, après un Quality Gate vert. L'image n'est jamais reconstruite.
+# Le staging en ligne (Vercel) s'active avec la variable VERCEL_URL ; voir le README.
 name: CD
 
 on:
@@ -100,3 +101,50 @@ jobs:
         run: docker compose logs --tail 100
         env:
           ENV_FILE: .env.example
+
+  deploy-vercel:
+    name: Déployer le staging en ligne (Vercel)
+    needs: [publish, deploy-staging]
+    # Sans configuration Vercel, l'étape est sautée et le pipeline reste vert.
+    if: ${{ vars.VERCEL_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: staging-en-ligne
+      url: ${{ vars.VERCEL_URL }}
+    env:
+      IMAGE_REF: ${{ needs.publish.outputs.image_ref }}
+      VERCEL_URL_PUBLIQUE: ${{ vars.VERCEL_URL }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_CLI: vercel@69.12.0
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # Vercel construit à partir d'un Dockerfile : celui-ci reprend telle quelle l'image publiée.
+      - name: Déployer l'image publiée
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/vercel" && cd "$RUNNER_TEMP/vercel"
+          echo "FROM $IMAGE_REF" > Dockerfile
+          echo '{ "framework": "container" }' > vercel.json
+          url="$(npx --yes "$VERCEL_CLI" deploy --prod --skip-domain --yes --token "$VERCEL_TOKEN")"
+          # Promotion explicite : après un retour arrière, Vercel n'attribue plus l'adresse publique tout seul.
+          npx --yes "$VERCEL_CLI" promote "$url" --yes --token "$VERCEL_TOKEN"
+
+      - name: Test de fumée en ligne
+        id: fumee
+        env:
+          SMOKE_WAIT_S: 60
+        run: scripts/smoke_test.sh "$VERCEL_URL_PUBLIQUE"
+
+      # Seulement si la nouvelle version est en ligne et refusée : un déploiement raté ne remplace rien.
+      - name: Revenir à la version précédente en cas d'échec
+        if: ${{ failure() && steps.fumee.outcome == 'failure' }}
+        run: npx --yes "$VERCEL_CLI" rollback --yes --token "$VERCEL_TOKEN"
