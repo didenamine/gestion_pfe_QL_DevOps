@@ -1,0 +1,40 @@
+# Scan de vulnérabilités de l'image Docker (Trivy). Bloque uniquement sur un CRITICAL corrigeable.
+name: Scan image
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trivy:
+    name: Scan de l'image (Trivy)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Trivy 0.71.1 (>=0.71.1 corrige GHSA-mcj4-mphf-j9ff ; !=0.69.4 compromis, voir GHSA-69fq-xp46-6x23/CVE-2026-33634). Image épinglée par digest.
+      TRIVY_IMAGE: aquasec/trivy:0.71.1@sha256:b5d1b07e61c375597a6e2086bc110257348bba9f9f9a3b30e6e67f3ba0b1aa06
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: image-tar
+
+      - name: Charger l'image testée
+        run: gzip -dc image.tar.gz | docker load
+
+      - name: Trivy - échec si vulnérabilité CRITICAL avec correctif disponible
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "$HOME/.cache/trivy:/root/.cache/" \
+            "$TRIVY_IMAGE" image --severity CRITICAL --ignore-unfixed --exit-code 1 --no-progress gestion-pfe:ci
+
+      - name: Trivy - rapport informatif HIGH (n'échoue pas)
+        if: always()
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "$HOME/.cache/trivy:/root/.cache/" \
+            "$TRIVY_IMAGE" image --severity HIGH --ignore-unfixed --exit-code 0 --no-progress gestion-pfe:ci | tail -n 40

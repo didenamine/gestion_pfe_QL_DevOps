@@ -1,0 +1,229 @@
+[dotenv@17.2.2] injecting env (0) from .env -- tip: 📡 version env with Radar: https://dotenvx.com/radar
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "USER_REGISTERED"
+[EventBus] Subscribed to "PASSWORD_RESET_REQUESTED"
+[EventBus] Subscribed to "PASSWORD_RESET_REQUESTED"
+[EventBus] Subscribed to "EMAIL_VERIFICATION_REQUESTED"
+[EventBus] Subscribed to "EMAIL_VERIFICATION_REQUESTED"
+[Bootstrap] Observer pattern initialized
+127.0.0.1 - - [29/Dec/2026:23:26:34 +0000] "GET /health HTTP/1.1" 200 36 "-" "node"
+✔ GET /health : l'application répond 200 quand MongoDB est connecté (261.170208ms)
+127.0.0.1 - - [29/Dec/2026:23:26:34 +0000] "GET /docs/ HTTP/1.1" 200 3060 "-" "node"
+✔ GET /docs/ : la documentation Swagger est servie (5.809ms)
+127.0.0.1 - - [29/Dec/2026:23:26:34 +0000] "POST /api/auth/login HTTP/1.1" 400 86 "-" "node"
+✔ POST /api/auth/login avec un corps vide : 400 et détail de validation (10.581333ms)
+Error: Access token is required
+    at authenticateToken (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/shared/middlewares/auth.middleware.js:13:21)
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:117:3)
+    at handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
+    at /private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:295:15
+    at processParams (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:582:12)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:291:5)
+    at Function.handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:186:3) {
+  status: 401
+}
+127.0.0.1 - - [29/Dec/2026:23:26:34 +0000] "GET /api/project HTTP/1.1" 401 52 "-" "node"
+✔ GET /api/project sans jeton : 401 (et non 500) (5.343416ms)
+Error: Invalid or expired access token
+    at authenticateToken (file:///private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/src/shared/middlewares/auth.middleware.js:30:21)
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/route.js:117:3)
+    at handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/lib/layer.js:152:17)
+    at /private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:295:15
+    at processParams (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:582:12)
+    at next (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:291:5)
+    at Function.handle (/private/var/folders/fv/8gprtmbn5n7f3ybplzdlkh4w0000gn/T/tmp.pzfMZB9VOk/wt/node_modules/router/index.js:186:3) {
+  status: 401
+}
+127.0.0.1 - - [29/Dec/2026:23:26:34 +0000] "GET /api/project HTTP/1.1" 401 59 "-" "node"
+✔ GET /api/project avec un jeton invalide : 401 (et non 500) (2.383833ms)
+[DB] connexion perdue
+✔ createTask : la tâche est créée et rattachée à la user story (182.306792ms)
+✔ createTask : aucune tâche ne reste si le rattachement échoue (9.405333ms)
+✔ createTask : codes 404 et 409 conservés (11.596291ms)
+✔ createTask : 10 créations simultanées sur la même user story réussissent (99.633125ms)
+✔ deleteTask : supprime la tâche, ses demandes et la référence (14.634292ms)
+✔ deleteTask : rien n'est supprimé si une écriture suivante échoue (12.351583ms)
+✔ deleteTask : code 404 conservé (4.870208ms)
+✔ validateTaskStatus : statut, historique et demande mis à jour ensemble (25.710959ms)
+✔ validateTaskStatus : rien n'est modifié si une écriture suivante échoue (18.021041ms)
+✔ validateTaskStatus : un refus est enregistré sans modifier la tâche (16.335958ms)
+✔ createMeeting : la réunion est créée et rattachée à l'étudiant (15.091708ms)
+✔ createMeeting : aucune réunion ne reste si le rattachement échoue (10.655958ms)
+✔ createMeeting : étudiant inexistant, code 404 et aucune réunion (11.018ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 578.318542
+ℹ start of coverage report
+ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ file                             | line % | branch % | funcs % | uncovered lines
+ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ src                              |        |          |         | 
+ℹ  app.js                          | 100.00 |   100.00 |  100.00 | 
+ℹ  events                          |        |          |         | 
+ℹ   EventBus.js                    |  51.35 |   100.00 |   50.00 | 15-18 21-34
+ℹ   IEventObserver.js              |  42.86 |   100.00 |    0.00 | 3-6
+ℹ   interfaces                     |        |          |         | 
+ℹ    IEmailObserver.js             |  46.67 |   100.00 |    0.00 | 5-8 11-14
+ℹ    ILogObserver.js               |  53.85 |   100.00 |    0.00 | 5-8 11-12
+ℹ    INotificationObserver.js      |  53.85 |   100.00 |    0.00 | 5-8 11-12
+ℹ   observers                      |        |          |         | 
+ℹ    EmailNotificationObserver.js  |  25.58 |   100.00 |    0.00 | 9-14 17-42
+ℹ    LogObserver.js                |  18.42 |   100.00 |    0.00 | 5-6 9-37
+ℹ    SMSObserver.js                |  18.92 |   100.00 |    0.00 | 5-6 9-36
+ℹ  factories                       |        |          |         | 
+ℹ   ProjectFactory.js              |  12.90 |   100.00 |    0.00 | 8-31 34-71 74-92
+ℹ   TaskFactory.js                 |  21.21 |   100.00 |    0.00 | 12-32 35-65
+ℹ  modules                         |        |          |         | 
+ℹ   Authentication                 |        |          |         | 
+ℹ    controllers                   |        |          |         | 
+ℹ     auth.controller.js           |  14.87 |   100.00 |    0.00 | 5-21 25-41 45-61 65-84 88-111 115-128 132-152 156-171 175-194
+ℹ     user.controller.js           |  21.21 |   100.00 |    0.00 | 5-23 27-39 43-52 56-65
+ℹ    index.js                      | 100.00 |   100.00 |  100.00 | 
+ℹ    models                        |        |          |         | 
+ℹ     compSupervisor.model.js      | 100.00 |   100.00 |  100.00 | 
+ℹ     student.model.js             | 100.00 |   100.00 |  100.00 | 
+ℹ     uniSupervisor.model.js       | 100.00 |   100.00 |  100.00 | 
+ℹ     user.models.js               | 100.00 |   100.00 |  100.00 | 
+ℹ    routes                        |        |          |         | 
+ℹ     auth.routes.js               | 100.00 |   100.00 |  100.00 | 
+ℹ     user.routes.js               | 100.00 |   100.00 |  100.00 | 
+ℹ    services                      |        |          |         | 
+ℹ     auth.service.js              |   8.32 |   100.00 |    0.00 | 17-175 179-243 247-309 313-325 329-404 408-442 446-449 453-475 479-503 507-528
+ℹ     user.service.js              |  19.44 |   100.00 |    0.00 | 8-35 39-74 79-99 103 107
+ℹ    utils                         |        |          |         | 
+ℹ     generateToken.js             |  80.00 |   100.00 |    0.00 | 4
+ℹ     hash.js                      |  83.33 |    50.00 |    0.00 | 7 11
+ℹ     jwt.js                       |  53.85 |   100.00 |    0.00 | 11 15-25
+ℹ    validators                    |        |          |         | 
+ℹ     auth.validator.js            |  91.49 |   100.00 |    0.00 | 76-79 90-93 101-104
+ℹ   facades                        |        |          |         | 
+ℹ    index.js                      | 100.00 |   100.00 |  100.00 | 
+ℹ    ProjectFacade.js              |  45.60 |   100.00 |    0.00 | 10-11 14-15 18-19 22-26 29-30 33-34 37-38 41-42 45-46 49-50 53-54 57-58 61-62 65-66 69-70 73-74 77-78 81-82 85-86 89-90 93-94 99-121
+ℹ   Team_A                         |        |          |         | 
+ℹ    controllers                   |        |          |         | 
+ℹ     dashboard.controller.js      |  13.86 |   100.00 |    0.00 | 5-17 21-32 36-66 70-100 104-123 127-144 148-165
+ℹ     project.controller.js        |  14.94 |   100.00 |    0.00 | 5-18 22-41 45-61 65-80 84-93 97-123 127-153
+ℹ     sprint.controller.js         |  21.43 |   100.00 |    0.00 | 6-19 23-37 41-53 57-69
+ℹ    index.js                      | 100.00 |   100.00 |  100.00 | 
+ℹ    models                        |        |          |         | 
+ℹ     project.model.js             | 100.00 |   100.00 |  100.00 | 
+ℹ     sprint.model.js              | 100.00 |   100.00 |  100.00 | 
+ℹ    routes                        |        |          |         | 
+ℹ     dashboard.routes.js          | 100.00 |   100.00 |  100.00 | 
+ℹ     project.routes.js            | 100.00 |   100.00 |  100.00 | 
+ℹ     sprint.routes.js             | 100.00 |   100.00 |  100.00 | 
+ℹ    services                      |        |          |         | 
+ℹ     dashboard.service.js         |   8.09 |   100.00 |    0.00 | 15-17 21-101 105-217 221-371 375-380 384-401 405-424 428-472 476-481
+ℹ     project.service.js           |   4.60 |   100.00 |    0.00 | 7-113 117-238 242-272 276-313 317-363 367-440 444-542
+ℹ     sprint.service.js            |   6.30 |   100.00 |    0.00 | 8-56 60-133 137-191 195-269
+ℹ    validators                    |        |          |         | 
+ℹ     project.validator.js         | 100.00 |   100.00 |  100.00 | 
+ℹ     sprint.validator.js          |  91.43 |   100.00 |    0.00 | 45-50
+ℹ   Team_B                         |        |          |         | 
+ℹ    controllers                   |        |          |         | 
+ℹ     Report.controller.js         |  28.95 |   100.00 |    0.00 | 7-22 27-40 46-52 57-65 70-82 88-100 105-113
+ℹ     UserStory.controller.js      |  21.74 |   100.00 |    0.00 | 6-19 24-35 40-55 61-74 78-94 98-114
+ℹ    index.js                      | 100.00 |   100.00 |  100.00 | 
+ℹ    middlewares                   |        |          |         | 
+ℹ     UploadReport.middleware.js   |  65.85 |    50.00 |    0.00 | 8-9 15-20 33-38
+ℹ    models                        |        |          |         | 
+ℹ     report.model.js              | 100.00 |   100.00 |  100.00 | 
+ℹ     UserStory.model.js           |  32.23 |   100.00 |    0.00 | 41-44 46-52 54-58 60-64 66-76 78-90 92-122 124-140 142-149 158-168 173-183 186-194 198-208
+ℹ    routes                        |        |          |         | 
+ℹ     Report.routes.js             | 100.00 |   100.00 |  100.00 | 
+ℹ     UserStory.routes.js          | 100.00 |   100.00 |  100.00 | 
+ℹ    services                      |        |          |         | 
+ℹ     Report.service.js            |   9.83 |   100.00 |    0.00 | 17-140 147-229 238-270 277-330 338-409 416-485 493-579
+ℹ     userStory.rules.js           |  20.41 |   100.00 |    0.00 | 5-6 9-14 17-22 25-49
+ℹ     UserStory.service.js         |   7.85 |   100.00 |    0.00 | 21-122 127-185 190-243 248-287 295-471 478-585
+ℹ    validators                    |        |          |         | 
+ℹ     Report.validator.js          | 100.00 |   100.00 |  100.00 | 
+ℹ     UserStory.validator.js       |  90.65 |   100.00 |    0.00 | 48-51 92-97
+ℹ   Team_C                         |        |          |         | 
+ℹ    controllers                   |        |          |         | 
+ℹ     task.controller.js           |  23.12 |   100.00 |    0.00 | 9-12 16-27 31-36 40-51 55-66 69-90 93-114 119-129 133-142 147-158 163-172 176-185
+ℹ     taskHistory.controller.js    |  30.00 |   100.00 |    0.00 | 4-10
+ℹ    index.js                      | 100.00 |   100.00 |  100.00 | 
+ℹ    models                        |        |          |         | 
+ℹ     task.model.js                | 100.00 |   100.00 |  100.00 | 
+ℹ     taskHistory.model.js         | 100.00 |   100.00 |  100.00 | 
+ℹ     taskValidator.model.js       | 100.00 |   100.00 |  100.00 | 
+ℹ    routes                        |        |          |         | 
+ℹ     task.routes.js               | 100.00 |   100.00 |  100.00 | 
+ℹ     taskHistory.routes.js        | 100.00 |   100.00 |  100.00 | 
+ℹ    services                      |        |          |         | 
+ℹ     task.service.js              |  45.92 |    85.19 |   52.94 | 26-29 52-53 58-71 75-88 94-100 135-141 146-164 170-173 176-179 210-213 228-285 289-330
+ℹ     taskHistory.service.js       |  57.14 |   100.00 |    0.00 | 5-7
+ℹ    validators                    |        |          |         | 
+ℹ     task.validator.js            | 100.00 |   100.00 |  100.00 | 
+ℹ   Team_D                         |        |          |         | 
+ℹ    controllers                   |        |          |         | 
+ℹ     meeting.controller.js        |  40.32 |   100.00 |    0.00 | 11-24 32-42 50-59 67-77 85-102 111-119 127-135 143-151 159-169 177-185
+ℹ     validation.controller.js     |  16.22 |   100.00 |    0.00 | 6-27 31-50 54-73
+ℹ    index.js                      | 100.00 |   100.00 |  100.00 | 
+ℹ    models                        |        |          |         | 
+ℹ     meeting.model.js             | 100.00 |   100.00 |  100.00 | 
+ℹ     validation.model.js          | 100.00 |   100.00 |  100.00 | 
+ℹ    routes                        |        |          |         | 
+ℹ     meeting.routes.js            | 100.00 |   100.00 |  100.00 | 
+ℹ     validation.routes.js         | 100.00 |   100.00 |  100.00 | 
+ℹ    services                      |        |          |         | 
+ℹ     meeting.service.js           |  35.81 |    50.00 |   18.18 | 19-24 30-36 49-53 56-57 94-135 143-164 172-195 203-225 233-243 251-261 269-297 305-343 351-362
+ℹ     validation.service.js        |  11.54 |   100.00 |    0.00 | 7-63 68-91 96-129
+ℹ    validators                    |        |          |         | 
+ℹ     meeting.validator.js         | 100.00 |   100.00 |  100.00 | 
+ℹ     validation.validator.js      | 100.00 |   100.00 |  100.00 | 
+ℹ  shared                          |        |          |         | 
+ℹ   config                         |        |          |         | 
+ℹ    index.js                      | 100.00 |   100.00 |  100.00 | 
+ℹ    nodemailer.js                 |  82.14 |   100.00 |    0.00 | 21-25
+ℹ    swagger.js                    | 100.00 |   100.00 |  100.00 | 
+ℹ   db                             |        |          |         | 
+ℹ    db_config.js                  |  54.84 |   100.00 |   40.00 | 17-30
+ℹ    transaction.js                | 100.00 |   100.00 |  100.00 | 
+ℹ   middlewares                    |        |          |         | 
+ℹ    auth.middleware.js            |  20.29 |    66.67 |   25.00 | 21-24 34-64 71-111 115-167 171-206
+ℹ    dbAvailability.middleware.js  |  87.50 |    40.00 |   75.00 | 17-18 25-26 35-36
+ℹ    error.middleware.js           |  61.11 |    25.00 |   50.00 | 11-14 18-21 25-28 32-33
+ℹ    taskAccess.middleware.js      |  32.65 |   100.00 |    0.00 | 11-13 19-48
+ℹ    validate.js                   |  81.82 |    80.00 |  100.00 | 9-10
+ℹ   services                       |        |          |         | 
+ℹ    email.service.js              |  11.76 |   100.00 |    0.00 | 7-50 54-84
+ℹ   utils                          |        |          |         | 
+ℹ    emailVerificationTemplate.js  |   2.65 |   100.00 |    0.00 | 4-230 234-263
+ℹ    resetPasswordTemplate.js      |   2.92 |   100.00 |    0.00 | 4-221 225-239
+ℹ  states                          |        |          |         | 
+ℹ   DoneState.js                   |  83.33 |   100.00 |   50.00 | 10-11
+ℹ   InProgressState.js             |  85.71 |   100.00 |   50.00 | 12-13
+ℹ   ITaskState.js                  |  53.85 |    60.00 |   50.00 | 4-5 10-11 14-15 19-24
+ℹ   StandbyState.js                |  85.71 |   100.00 |   50.00 | 12-13
+ℹ   TaskStateManager.js            |  70.13 |    50.00 |   80.00 | 17-20 26-29 32-35 48-51 64-70
+ℹ   taskStatuses.js                | 100.00 |   100.00 |  100.00 | 
+ℹ   ToDoState.js                   | 100.00 |   100.00 |  100.00 | 
+ℹ  validators                      |        |          |         | 
+ℹ   CompanyValidator.js            |  81.25 |    77.78 |   85.71 | 10-11 16-17 24-25
+ℹ   IValidator.js                  |  46.51 |    30.00 |   40.00 | 11-12 15-16 22-49 52-53 56-57 61-62 66-67 71-72 76-77 81-82
+ℹ   UniversityValidator.js         |  37.50 |   100.00 |    0.00 | 6-7 10-11 14-19 22-31
+ℹ   ValidatorFactory.js            |  88.24 |    80.00 |  100.00 | 12-13
+ℹ   validators.registry.js         | 100.00 |   100.00 |  100.00 | 
+ℹ tests                            |        |          |         | 
+ℹ  integration                     |        |          |         | 
+ℹ   api.int.js                     | 100.00 |   100.00 |  100.00 | 
+ℹ   transactions.int.js            | 100.00 |   100.00 |  100.00 | 
+ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                        |  50.85 |    82.68 |   25.76 | 
+ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report
+code_sortie=0

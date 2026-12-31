@@ -16,6 +16,8 @@ versions de rapports et dashboard d'avancement.
 - [Regles de contribution et de branches](#regles-de-contribution-et-de-branches)
 - [Execution et tests](#execution-et-tests)
 - [Docker Compose](#docker-compose-application-et-mongodb)
+- [Pipeline, securite et deploiement](#pipeline-securite-et-deploiement)
+- [Staging local et deploiement](#staging-local-et-deploiement)
 - [Documentation](#documentation)
 
 ## Contexte
@@ -328,9 +330,9 @@ Lancer les tests d'integration (MongoDB en replica set sur le port 27017, base
 npm run test:integration
 ```
 
-La CI GitHub Actions bloque sur le lint, les tests, la couverture de
-`src/states`, les tests d'integration et le deploiement avec test de fumee.
-SonarQube tourne en local ; avec `SONAR_TOKEN` dans l'environnement :
+Le pipeline GitHub Actions rejoue ces controles : voir
+[Pipeline, securite et deploiement](#pipeline-securite-et-deploiement).
+Pour une analyse sur un serveur SonarQube local, avec `SONAR_TOKEN` dans l'environnement :
 
 ```bash
 scripts/sonar_gate.sh
@@ -338,8 +340,8 @@ scripts/sonar_gate.sh
 
 ## Quality Gate
 
-Les seuils sont definis dans `docs/quality-gate.json` (reference prevue :
-`docs/contrat-qualite.md`) et appliques par `infra/scripts/quality-gate.mjs`.
+Les seuils sont definis dans `docs/quality-gate.json` (reference :
+[docs/contrat-qualite.md](docs/contrat-qualite.md)) et appliques par `infra/scripts/quality-gate.mjs`.
 Le gate est fail-closed : une mesure absente fait echouer la regle.
 
 ```bash
@@ -357,8 +359,7 @@ npm run quality-gate
 Le script attend dans `reports/` les fichiers `sonar-metrics.json`,
 `eslint.json` et `npm-audit.json` (et `image.json` si une mesure de taille
 d'image est fournie). Les seuils QG-01 et QG-02 sont cales sur les valeurs
-mesurees en v1 ; le contrat de qualite `docs/contrat-qualite.md` reste a
-fournir par l'equipe Qualite pour alignement.
+mesurees en v1. Changer un seuil passe par une pull request qui le justifie.
 
 ## Docker Compose (Application Et MongoDB)
 
@@ -398,6 +399,35 @@ Dans la CI, le workflow `image.yml` reconstruit et demarre cette pile sur une
 machine neuve, puis publie l'image testee (`image-tar`) et sa taille
 (`report-image`). Mesure locale : `infra/scripts/measure/30-image.sh`.
 
+## Pipeline, Securite Et Deploiement
+
+`.github/workflows/pipeline.yml` se lance a chaque pull request, a chaque push sur
+`develop` ou `main`, et a la main depuis l'onglet Actions.
+
+| Etape | Contenu | Bloquant |
+|---|---|---|
+| Build et packaging | installation, chargement de l'application, artefact `build-artifact` | oui |
+| Lint, tests unitaires et de securite, tests d'integration | ESLint, `node:test`, Jest, MongoDB en replica set, couverture publiee | oui |
+| Securite | `npm audit` (regle QG-05) et Gitleaks sur tout l'historique | oui |
+| Analyse statique | SonarQube, demarre dans le runner | par les seuils |
+| Staging ephemere | `scripts/deploy.sh`, puis retour arriere verifie avec une image defectueuse | oui |
+| Image et scan | image multi-stage, pile Compose, Trivy (CRITICAL corrigeable) | oui |
+| **Quality Gate** | toutes les etapes ci-dessus ; check exige pour fusionner dans `main` | oui |
+| CD, sur `main` seulement | publication dans GHCR, deploiement en staging, test de fumee | oui |
+
+Le CD ne reconstruit rien : il publie l'image testee et scannee par le pipeline.
+
+- `ghcr.io/didenamine/gestion_pfe_ql_devops:sha-<7>` : le commit ;
+- `...:1.0.<n>` : le numero d'execution du pipeline ;
+- `...:staging` : la derniere version qui a passe le test de fumee.
+
+Chaque deploiement est enregistre dans l'environnement GitHub `staging`, lu par
+`infra/scripts/dora.mjs`. Le runner est detruit a la fin : ce staging verifie la
+livraison, mais ne reste pas en ligne.
+
+Aucun secret n'est stocke dans le depot. GHCR utilise le jeton temporaire du workflow,
+et `deploy.sh` cree un `JWT_SECRET` aleatoire.
+
 ## Staging Local Et Deploiement
 
 Le staging tourne sur le poste local avec Docker Compose (API sur le port 3001,
@@ -411,6 +441,19 @@ Le script cree `.env.staging` au premier lancement (secret aleatoire, fichier
 ignore par Git), construit une image etiquetee avec le commit, la demarre et
 lance `scripts/smoke_test.sh`. En cas d'echec, il remet l'image precedente.
 Chaque deploiement est ajoute a `deploiements/staging.csv`.
+
+Deployer une image deja publiee, ou revenir a une version precise, sans rien
+reconstruire :
+
+```bash
+IMAGE_REF=ghcr.io/didenamine/gestion_pfe_ql_devops:sha-<7> scripts/deploy.sh
+```
+
+Verifier le retour arriere sur un staging en service :
+
+```bash
+infra/scripts/verify-rollback.sh
+```
 
 Arreter le staging en gardant ses donnees :
 

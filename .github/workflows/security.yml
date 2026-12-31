@@ -1,4 +1,4 @@
-# Contrôles DevSecOps : dépendances vulnérables (npm audit, informatif) et secrets commités (Gitleaks, bloquant).
+# Contrôles DevSecOps : dépendances vulnérables (npm audit) et secrets commités (Gitleaks, bloquant).
 name: Sécurité
 
 on:
@@ -10,20 +10,20 @@ permissions:
 
 jobs:
   npm-audit:
-    name: Audit des dépendances (npm audit, informatif)
+    name: Audit des dépendances (npm audit)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Installation des dépendances
         run: npm ci
 
-      # Non bloquant : des vulnérabilités critiques connues (mongodb, mongoose) restent à corriger.
+      # Ce job publie le rapport ; c'est la règle QG-05 du Quality Gate qui bloque sur une vulnérabilité critique.
       - name: npm audit sur les dépendances de production (rapport JSON)
         run: |
           mkdir -p reports
@@ -38,17 +38,17 @@ jobs:
               if(v.severity==='critical'||v.severity==='high') console.log(k, v.severity, \
                 '| via:', v.via.map(x=>typeof x==='string'?x:x.title).join('; '));}"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: report-npm-audit
           path: reports/npm-audit.json
-          if-no-files-found: ignore
+          if-no-files-found: error
 
   gitleaks:
     name: Détection de secrets (Gitleaks, bloquant)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -60,7 +60,7 @@ jobs:
             --gitleaks-ignore-path /repo/.gitleaksignore \
             --redact --no-banner --report-format json --report-path /repo/gitleaks-report.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: gitleaks-report
