@@ -1,0 +1,102 @@
+# Déploiement continu : publie dans GHCR l'image déjà testée et scannée, puis la déploie en staging.
+# Appelé par pipeline.yml sur main, après un Quality Gate vert. L'image n'est jamais reconstruite.
+name: CD
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publier l'image (GHCR)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image_ref: ${{ steps.tags.outputs.image_ref }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: image-tar
+
+      - name: Charger l'image validée par le pipeline
+        run: gzip -dc image.tar.gz | docker load
+
+      - name: Se connecter à GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      # sha-<7> et 1.0.<n> désignent ce commit et cette exécution. « latest » n'est pas utilisé.
+      - name: Publier les étiquettes de version
+        id: tags
+        shell: bash
+        run: |
+          set -euo pipefail
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          for tag in "sha-${GITHUB_SHA::7}" "1.0.${GITHUB_RUN_NUMBER}"; do
+            docker tag gestion-pfe:ci "$IMAGE:$tag"
+            docker push "$IMAGE:$tag"
+          done
+          echo "image_ref=$IMAGE:sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          { echo "### Image publiée"; echo "- \`$IMAGE:sha-${GITHUB_SHA::7}\`"; echo "- \`$IMAGE:1.0.${GITHUB_RUN_NUMBER}\`"; } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy-staging:
+    name: Déployer en staging
+    needs: [publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Chaque exécution crée un « deployment » GitHub, lu par infra/scripts/dora.mjs.
+    environment: staging
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE_REF: ${{ needs.publish.outputs.image_ref }}
+      COMPOSE_FILE: docker-compose.yml
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Se connecter à GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      # Le runner est neuf : on y remet d'abord la version en service, pour que la nouvelle la remplace
+      # réellement et qu'un retour arrière soit possible. Sans objet au premier déploiement.
+      - name: Remettre en place la version précédente
+        shell: bash
+        run: |
+          set -euo pipefail
+          CURRENT="${IMAGE_REF%:*}:staging"
+          if docker pull -q "$CURRENT"; then
+            IMAGE_REF="$CURRENT" scripts/deploy.sh || echo "::warning::La version précédente ne démarre plus : déploiement sans retour arrière possible."
+          else
+            echo "Aucune version précédente : premier déploiement."
+          fi
+
+      - name: Déployer et vérifier (un test de fumée en échec fait échouer le pipeline)
+        run: scripts/deploy.sh
+
+      # « staging » suit la dernière version qui a passé le test de fumée.
+      - name: Marquer la version en service
+        run: |
+          docker tag "$IMAGE_REF" "${IMAGE_REF%:*}:staging"
+          docker push "${IMAGE_REF%:*}:staging"
+
+      - name: Journal des déploiements
+        if: always()
+        run: |
+          { echo "### Déploiement en staging"; echo '```'; cat deploiements/staging.csv; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: journal-staging
+          path: deploiements/staging.csv
+
+      - name: Journaux de l'application en cas d'échec
+        if: failure()
+        run: docker compose logs --tail 100
+        env:
+          ENV_FILE: .env.example
